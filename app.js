@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -142,17 +142,16 @@
   };
   const INS = { C: { L: 0, S: 0 }, Eb: { L: 5, S: 9 }, Bb: { L: 1, S: 2 }, F: { L: 4, S: 7 } };
   const SAX = {
-    alto: { k: 'Eb', snd: -9, n: 'sax contralto', s: 'Sax contralto', bg: 'brass' },
-    bari: { k: 'Eb', snd: -21, n: 'sax baritono', s: 'Sax baritono', bg: 'brass' },
-    tenor: { k: 'Bb', snd: -14, n: 'sax tenore', s: 'Sax tenore', bg: 'brass' },
-    sop: { k: 'Bb', snd: -2, n: 'sax soprano', s: 'Sax soprano', bg: 'brass' },
-    piano: { k: 'C', snd: 0, n: 'pianoforte', s: 'Pianoforte', bg: 'piano', dia: 'piano' },
+    alto: { k: 'Eb', snd: -9, n: 'sax contralto', s: 'Sax contralto' },
+    bari: { k: 'Eb', snd: -21, n: 'sax baritono', s: 'Sax baritono' },
+    tenor: { k: 'Bb', snd: -14, n: 'sax tenore', s: 'Sax tenore' },
+    sop: { k: 'Bb', snd: -2, n: 'sax soprano', s: 'Sax soprano' },
+    piano: { k: 'C', snd: 0, n: 'pianoforte', s: 'Pianoforte', dia: 'piano' },
     guitar: {
       k: 'C',
       snd: -12,
       n: 'chitarra',
       s: 'Chitarra',
-      bg: 'guitar',
       clef: 'G8',
       dia: 'fret',
       tun: [40, 45, 50, 55, 59, 64],
@@ -163,7 +162,6 @@
       snd: -12,
       n: 'basso elettrico',
       s: 'Basso',
-      bg: 'bass',
       clef: 'F',
       dia: 'fret',
       tun: [28, 33, 38, 43],
@@ -174,7 +172,6 @@
       snd: 0,
       n: 'violino',
       s: 'Violino',
-      bg: 'violin',
       dia: 'fret',
       tun: [55, 62, 69, 76],
       fr: 7,
@@ -185,7 +182,6 @@
       snd: 0,
       n: 'viola',
       s: 'Viola',
-      bg: 'violin',
       clef: 'C',
       dia: 'fret',
       tun: [48, 55, 62, 69],
@@ -197,18 +193,17 @@
       snd: 0,
       n: 'violoncello',
       s: 'Violoncello',
-      bg: 'violin',
       clef: 'F',
       dia: 'fret',
       tun: [36, 43, 50, 57],
       fr: 7,
       nofret: 1,
     },
-    flute: { k: 'C', snd: 0, n: 'flauto', s: 'Flauto', bg: 'silver' },
-    clar: { k: 'Bb', snd: -2, n: 'clarinetto in Sib', s: 'Clarinetto', bg: 'clar' },
-    tpt: { k: 'Bb', snd: -2, n: 'tromba in Sib', s: 'Tromba', bg: 'brass' },
-    horn: { k: 'F', snd: -7, n: 'corno in Fa', s: 'Corno', bg: 'brass' },
-    tbn: { k: 'C', snd: 0, n: 'trombone', s: 'Trombone', bg: 'brass', clef: 'F' },
+    flute: { k: 'C', snd: 0, n: 'flauto', s: 'Flauto' },
+    clar: { k: 'Bb', snd: -2, n: 'clarinetto in Sib', s: 'Clarinetto' },
+    tpt: { k: 'Bb', snd: -2, n: 'tromba in Sib', s: 'Tromba' },
+    horn: { k: 'F', snd: -7, n: 'corno in Fa', s: 'Corno' },
+    tbn: { k: 'C', snd: 0, n: 'trombone', s: 'Trombone', clef: 'F' },
   };
   const PRE = [
     ['ii–V–I in Do', 'Dm7 G7 Cmaj7'],
@@ -288,6 +283,7 @@
     Condividi: 'Share',
     'Esporta brani': 'Export songs',
     'Importa brani': 'Import songs',
+    'Altre azioni': 'More actions',
     'Nome del brano': 'Song name',
     Salva: 'Save',
     'Suona la progressione': 'Play the progression',
@@ -301,8 +297,8 @@
     'Strumenti in Mib (sax contralto e baritono): 6ª maggiore sopra il suono reale. In Sib (sax tenore e soprano, clarinetto, tromba): 2ª maggiore sopra. In Fa (corno): 5ª giusta sopra. In Do (piano, chitarra, archi, flauto, trombone): nessun trasporto.':
       'E♭ instruments (alto and baritone sax): a major 6th above concert pitch. B♭ (tenor and soprano sax, clarinet, trumpet): a major 2nd above. F (horn): a perfect 5th above. C (piano, guitar, strings, flute, trombone): no transposition.',
     'Tutte le scale': 'All scales',
-    'Scegli la tonica: le note sono già quelle da leggere sul tuo strumento. In rosso la triade.':
-      'Choose the root: the notes are already the ones to read on your instrument. The triad is in red.',
+    'Scegli la tonica: le note sono già quelle da leggere sul tuo strumento. In evidenza la triade.':
+      'Choose the root: the notes are already the ones to read on your instrument. The triad is highlighted.',
     'Lo stesso tempo è usato per suonare le progressioni.': 'The same tempo is used to play progressions.',
     'Battiti al minuto': 'Beats per minute',
     'Avvia metronomo': 'Start metronome',
@@ -385,7 +381,7 @@
     Ascolta: 'Play',
     'fondam.': 'root',
     'Scale per improvvisare': 'Scales to improvise',
-    "in <i>rosso</i> e sottolineate le note dell'accordo": 'chord tones <i>red</i> and underlined',
+    "<i>evidenziate</i> le note dell'accordo": 'chord tones <i>highlighted</i>',
     Altre: 'Other',
     scale: 'scales',
     ' di ': ' on ',
@@ -588,7 +584,8 @@
     let n;
     while ((n = w.nextNode())) {
       const t = n.nodeValue.trim().replace(/\s+/g, ' ');
-      if (t && EN[t] !== undefined && n.parentElement.tagName !== 'SCRIPT') n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, EN[t]);
+      if (t && EN[t] !== undefined && n.parentElement.tagName !== 'SCRIPT')
+        n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, EN[t]);
     }
     root.querySelectorAll('[aria-label],[placeholder],optgroup[label]').forEach((el) => {
       for (const a of ['aria-label', 'placeholder', 'label']) {
@@ -815,7 +812,7 @@
         g += `<line x1="${x - 12}" x2="${x + 12}" y1="${y(l)}" y2="${y(l)}" stroke="var(--staff)" stroke-width=".9"/>`;
       g += outR(n)
         ? `<g opacity=".32">${wnote(x, y(v), 'var(--staff)')}</g>`
-        : wnote(x, y(v), i === ri ? 'var(--coral)' : 'var(--staff)');
+        : wnote(x, y(v), i === ri ? 'var(--hi)' : 'var(--staff)');
       if (n.A)
         g += `<text x="${x - 10}" y="${y(v) + 4}" text-anchor="end" font-family="'Noto Music'" font-size="15" fill="var(--staff)">${Math.abs(n.A) > 1 ? (n.A > 0 ? '𝄪' : '𝄫') : n.A > 0 ? '♯' : '♭'}</text>`;
     });
@@ -1511,11 +1508,20 @@
       html: `<article class="card glass" id="${id}"><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
   <button class="ibtn" data-p="${ci}" aria-label="${T('Ascolta')} ${esc(sym)}">${PLAY}</button></div>${staff(notes, B ? 1 : 0)}${dia(ns, B)}
   <div class="tones">${ns.map((x) => `<div class="tone${x.k === '1' ? ' r' : ''}"><b>${esc(nm(x.t))}</b><span>${x.k === '1' ? T('fondam.') : esc(x.k.replace('bb', '𝄫').replace('b', '♭').replace('#', '♯'))}</span>${odd(x.t) ? `<span> = ${esc(nm(simple(pcOf(x.t), Math.sign(x.t.A))))}</span>` : ''}</div>`).join('')}</div>
-  <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>· ${T("in <i>rosso</i> e sottolineate le note dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
+  <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>· ${T("<i>evidenziate</i> le note dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
   ${rows.length > 3 ? `<details><summary>${T('Altre')} ${rows.length - 3} ${T('scale')} ${ARR}</summary>${rows.slice(3).join('')}</details>` : ''}</div></article>`,
     };
   }
+  /* the chord box grows with the chart; browsers without CSS field-sizing get it from here */
+  const AUTOFIT = !(window.CSS && CSS.supports('field-sizing', 'content'));
+  function fitQ() {
+    const q = $('q');
+    if (!AUTOFIT || !q.offsetParent) return;
+    q.style.height = 'auto';
+    q.style.height = q.scrollHeight + 2 + 'px';
+  }
   function render() {
+    fitQ();
     const [dl, ds] = shift(),
       same = st.from === SAX[st.sax].k,
       P = chart(),
@@ -1538,7 +1544,7 @@
     if (!items.length)
       items.push({
         key: 'empty|' + st.lang,
-        html: `<div class="glass card empty"><div class="to" style="font-size:26px">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
+        html: `<div class="glass card empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><div class="et">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
       });
     patch($('out'), items);
     $('transport').style.display = P.length ? '' : 'none';
@@ -1656,10 +1662,10 @@
       ? songs
           .map(
             (s, i) =>
-              `<span class="chip" style="padding-right:8px"><button class="x" style="opacity:1;font-weight:700;font-size:14px" data-s="${i}">${esc(s.n)}</button><button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}">×</button></span>`,
+              `<span class="chip song"><button class="sname" data-s="${i}">${esc(s.n)}</button><button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`,
           )
           .join('')
-      : `<span class="muted" style="font-size:14px;margin-left:8px">${T('Nessun brano salvato')}</span>`;
+      : `<span class="none">${T('Nessun brano salvato')}</span>`;
   }
   $('pre').onclick = (e) => {
     const b = e.target.closest('button');
@@ -1765,6 +1771,14 @@
     toast(T('File dei brani scaricato'));
   };
   $('impbtn').onclick = () => $('impfile').click();
+  /* the ⋯ menu closes after a choice, on a tap outside it and on Esc */
+  const more = $('moremenu');
+  more.addEventListener('click', (e) => {
+    if (e.target.closest('.pop button')) more.open = false;
+  });
+  document.addEventListener('click', (e) => {
+    if (more.open && !more.contains(e.target)) more.open = false;
+  });
   $('impfile').onchange = async (e) => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -1883,14 +1897,14 @@
     }
     const mode = T(minor ? 'minore' : 'maggiore'),
       same = st.from === SAX[st.sax].k;
-    el.innerHTML = `<p class="kind" style="margin:0">${same ? T('Partitura già per il tuo strumento') : T('Brano in') + ' ' + esc(nm(r) + ' ' + mode) + ' · ' + esc(sig(fifths({ ...r, o: 4 }, minor)))}</p>
- <div class="big">${esc(nm(K) + ' ' + mode)}<br><small>${T('per')} ${esc(T(SAX[st.sax].n))}</small></div><p style="margin:10px 0 0">${T('Armatura')}: <b>${esc(sig(f))}</b></p>`;
+    el.innerHTML = `<p class="kfrom">${same ? T('Partitura già per il tuo strumento') : T('Brano in') + ' ' + esc(nm(r) + ' ' + mode) + ' · ' + esc(sig(fifths({ ...r, o: 4 }, minor)))}</p>
+ <div class="big">${esc(nm(K) + ' ' + mode)}<br><small>${T('per')} ${esc(T(SAX[st.sax].n))}</small></div><p class="ksig">${T('Armatura')}: <b>${esc(sig(f))}</b></p>`;
     const sc = spell({ ...K, o: 4 }, minor ? SC.eol[1] : SC.ion[1])
       .map((x) => nm(x.t))
       .join(' · ');
     const D = DIA[minor ? 'min' : 'maj'];
     $('diawrap').innerHTML =
-      `<h2 style="font-size:22px;margin-top:24px">${T('Accordi della tonalità')}</h2><p class="muted" style="margin:4px 0 0;font-size:14px">${T('Scala')}: <b style="color:var(--ink)">${esc(sc)}</b> </p><p class="muted" style="margin:2px 0 0;font-size:13px">${T('Tocca un accordo per aggiungerlo alla progressione')}${same ? '' : ' · ' + T("sotto, com'è scritto in partitura")}</p>
+      `<h3 class="h3">${T('Accordi della tonalità')}</h3><p class="kscale">${T('Scala')}: <b>${esc(sc)}</b></p><p class="khint">${T('Tocca un accordo per aggiungerlo alla progressione')}${same ? '' : ' · ' + T("sotto, com'è scritto in partitura")}</p>
  <div class="dia">${D.map(([rn, deg, q]) => {
    const a = addIv({ ...K, o: 4 }, IV[deg]),
      o = addIv({ ...r, o: 4 }, IV[deg]);
@@ -2082,7 +2096,7 @@
       (custom ? `<button aria-pressed="true">${st.sn}/${st.sd}<small>${T('pers.')}</small></button>` : '');
     $('mmark').innerHTML = MARKS.map(
       ([n, v]) =>
-        `<button class="chip${TN(st.bpm) === n ? ' on' : ''}" data-m="${v}">${n} <span style="opacity:.7;font-weight:500">${v}</span></button>`,
+        `<button class="chip${TN(st.bpm) === n ? ' on' : ''}" data-m="${v}">${n} <span class="v">${v}</span></button>`,
     ).join('');
     if (document.activeElement !== $('sn')) $('sn').value = st.sn;
     $('sd').value = String(st.sd);
@@ -2231,97 +2245,6 @@
     }
   };
 
-  /* ---------- instrument backgrounds ---------- */
-  const BGS = {
-    piano: () => {
-      let w = '',
-        b = '';
-      for (let i = 0; i < 28; i++) {
-        w += `<rect x="${i * 50 + 1}" y="578" width="48" height="430" rx="5" fill="url(#wk)"/>`;
-        if ([0, 1, 3, 4, 5].includes(i % 7) && i < 27)
-          b += `<rect x="${(i + 1) * 50 - 15}" y="574" width="30" height="270" rx="4" fill="url(#bk)"/><rect x="${(i + 1) * 50 - 11}" y="578" width="4" height="250" rx="2" fill="rgba(255,255,255,.16)"/>`;
-      }
-      return `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lq" x2="0" y2="1"><stop offset="0" stop-color="#211b17"/><stop offset=".55" stop-color="#0b0807"/><stop offset="1" stop-color="#000"/></linearGradient>
- <linearGradient id="wk" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d4"/><stop offset=".12" stop-color="#fbf8f1"/><stop offset=".92" stop-color="#fffdf9"/><stop offset="1" stop-color="#cfc6b6"/></linearGradient>
- <linearGradient id="bk" x2="0" y2="1"><stop offset="0" stop-color="#151110"/><stop offset=".85" stop-color="#2c2622"/><stop offset="1" stop-color="#0a0807"/></linearGradient>
- <linearGradient id="gl" x1="0" y1="0" x2="1" y2=".3"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <linearGradient id="sh" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
- <rect width="1400" height="1000" fill="url(#lq)"/><rect width="1400" height="560" fill="url(#gl)"/><rect y="530" width="1400" height="36" fill="#0e0b09"/><rect y="530" width="1400" height="2" fill="rgba(255,255,255,.18)"/><rect y="566" width="1400" height="12" fill="#7a1d14"/>${w}<rect y="578" width="1400" height="40" fill="url(#sh)"/>${b}</svg>`;
-    },
-    guitar: () => strings(6),
-    bass: () => strings(4),
-    violin:
-      () => `<svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="vn" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#e3913f"/><stop offset=".45" stop-color="#b5541c"/><stop offset=".85" stop-color="#5e220a"/><stop offset="1" stop-color="#2a0e04"/></radialGradient>
- <filter id="fl"><feTurbulence type="fractalNoise" baseFrequency=".0015 .035" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .12 0 0 0 0 .02 0 0 0 1.4 -.55"/></filter>
- <linearGradient id="eb" x1="0" x2="1"><stop offset="0" stop-color="#050404"/><stop offset=".5" stop-color="#211c19"/><stop offset="1" stop-color="#050404"/></linearGradient>
- <linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#8b8d90"/><stop offset=".5" stop-color="#f6f4ef"/><stop offset="1" stop-color="#7d7f83"/></linearGradient>
- <filter id="bl"><feGaussianBlur stdDeviation="10"/></filter></defs>
- <rect width="1000" height="1400" fill="url(#vn)"/><rect width="1000" height="1400" filter="url(#fl)" opacity=".8"/>
- ${[750]
-   .map((x, i) => {
-     const m = i ? -1 : 1;
-     return `<g fill="#1b0802" stroke="#1b0802"><circle cx="${x + 18 * m}" cy="430" r="15"/><circle cx="${x - 22 * m}" cy="1010" r="15"/><path d="M${x + 18 * m} 430 C ${x + 50 * m} 560, ${x - 60 * m} 640, ${x} 740 S ${x - 40 * m} 930, ${x - 22 * m} 1010" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M${x - 30} 720 l60 22" stroke-width="5"/></g>`;
-   })
-   .join('')}
- <path d="M440 0 L560 0 L610 860 Q500 900 390 860 Z" fill="#000" opacity=".45" filter="url(#bl)" transform="translate(18 18)"/><path d="M440 0 L560 0 L610 860 Q500 900 390 860 Z" fill="url(#eb)"/>
- <path d="M330 1100 Q500 1040 670 1100 L660 1130 Q500 1085 340 1130 Z" fill="#d8b47c"/>
- ${[
-   [3.2],
-   [2.7],
-   [2.2],
-   [1.8],
- ]
-   .map(
-     ([a, b2, w]) =>
-       `<path d="M${a} 0 L${b2} 1090 L${500 + (a - 500) * 0.9} 1400" stroke="url(#sg)" stroke-width="${w * 2}" fill="none"/>`,
-   )
-   .join('')}</svg>`,
-    silver:
-      () => `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ag" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#5d6269"/><stop offset=".18" stop-color="#cfd3d8"/><stop offset=".36" stop-color="#8b9097"/><stop offset=".52" stop-color="#f6f7f9"/><stop offset=".68" stop-color="#9ca1a8"/><stop offset=".84" stop-color="#e2e5e9"/><stop offset="1" stop-color="#666b72"/></linearGradient>
- <filter id="br"><feTurbulence type="fractalNoise" baseFrequency=".9 .004" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0"/></filter>
- <linearGradient id="tb" x2="0" y2="1"><stop offset="0" stop-color="#7b8087"/><stop offset=".3" stop-color="#fbfcfd"/><stop offset=".55" stop-color="#b9bec4"/><stop offset="1" stop-color="#5f646b"/></linearGradient></defs>
- <rect width="1400" height="1000" fill="url(#ag)"/><rect width="1400" height="1000" filter="url(#br)" opacity=".35"/><rect y="420" width="1400" height="160" fill="url(#tb)" opacity=".85"/><rect y="440" width="1400" height="6" fill="#fff" opacity=".6"/></svg>`,
-    clar: () => `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gw" x2="0" y2="1"><stop offset="0" stop-color="#0f0907"/><stop offset=".35" stop-color="#3a2820"/><stop offset=".5" stop-color="#4a3428"/><stop offset=".65" stop-color="#2a1b15"/><stop offset="1" stop-color="#0c0705"/></linearGradient>
- <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".002 .12" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .02 0 0 0 0 .01 0 0 0 1.2 -.4"/></filter>
- <linearGradient id="rg" x2="0" y2="1"><stop offset="0" stop-color="#6f747a"/><stop offset=".4" stop-color="#f7f8fa"/><stop offset=".7" stop-color="#a9aeb4"/><stop offset="1" stop-color="#5d6268"/></linearGradient></defs>
- <rect width="1400" height="1000" fill="url(#gw)"/><rect width="1400" height="1000" filter="url(#gr)" opacity=".9"/><rect y="250" width="1400" height="40" fill="url(#rg)"/><rect y="720" width="1400" height="40" fill="url(#rg)"/></svg>`,
-  };
-  function strings(n) {
-    const fx = (f) => 60 + 2200 * (1 - 2 ** (-f / 12)),
-      ys = [...Array(n)].map((_, i) => (n === 6 ? 150 + i * 140 : 230 + i * 180)),
-      wd = n === 6 ? [3, 3.8, 5, 6.4, 7.8, 9.4] : [8, 10, 12, 14];
-    let fr = '';
-    for (let f = 1; f <= 14; f++) fr += `<rect x="${fx(f) - 4}" width="8" height="1000" fill="url(#fw)"/>`;
-    const mid = (f) => (fx(f) + fx(f - 1)) / 2;
-    let inl =
-      [3, 5, 7, 9].map((f) => `<circle cx="${mid(f)}" cy="500" r="22" fill="url(#pe)"/>`).join('') +
-      `<circle cx="${mid(12)}" cy="330" r="22" fill="url(#pe)"/><circle cx="${mid(12)}" cy="670" r="22" fill="url(#pe)"/>`;
-    const st2 = ys
-      .map((y, i) => {
-        const w = wd[i],
-          wound = n === 4 || i > 1;
-        return `<rect x="0" y="${y + 6}" width="1400" height="${w}" fill="#000" opacity=".45" filter="url(#sb)"/><rect x="0" y="${y - w / 2}" width="1400" height="${w}" fill="url(#${wound && n === 6 ? 'ws' : 'ps'})"/>${wound ? `<rect x="0" y="${y - w / 2}" width="1400" height="${w}" fill="url(#wd)" opacity=".35"/>` : ''}`;
-      })
-      .join('');
-    return `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rw" x2="0" y2="1"><stop offset="0" stop-color="#1a0c05"/><stop offset=".5" stop-color="#3b1f0f"/><stop offset="1" stop-color="#160a04"/></linearGradient>
- <filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".0025 .09" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .12 0 0 0 1.3 -.5"/></filter>
- <linearGradient id="fw" x1="0" x2="1"><stop offset="0" stop-color="#8d8f93"/><stop offset=".5" stop-color="#f6f7f8"/><stop offset="1" stop-color="#7f8185"/></linearGradient>
- <radialGradient id="pe" cx=".4" cy=".35"><stop offset="0" stop-color="#fffdf6"/><stop offset=".5" stop-color="#e6ddea"/><stop offset="1" stop-color="#b9adc6"/></radialGradient>
- <linearGradient id="ps" x2="0" y2="1"><stop offset="0" stop-color="#8a8d91"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#6f7276"/></linearGradient>
- <linearGradient id="ws" x2="0" y2="1"><stop offset="0" stop-color="#7a5a2e"/><stop offset=".45" stop-color="#f3d9a6"/><stop offset="1" stop-color="#6a4a22"/></linearGradient>
- <pattern id="wd" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><rect width="1.4" height="4" fill="#000"/></pattern>
- <filter id="sb"><feGaussianBlur stdDeviation="3"/></filter></defs>
- <rect width="1400" height="1000" fill="url(#rw)"/><rect width="1400" height="1000" filter="url(#gn)" opacity=".85"/>${inl}${fr}<rect x="38" width="26" height="1000" fill="#eee4cf"/><rect x="38" width="4" height="1000" fill="#fff" opacity=".5"/>${st2}</svg>`;
-  }
-  let curBg = '';
-  function setBg(k) {
-    if (k === curBg) return;
-    curBg = k;
-    document.documentElement.dataset.bg = k;
-    const sky = document.querySelector('.sky');
-    sky.querySelector('svg')?.remove();
-    if (BGS[k]) sky.insertAdjacentHTML('afterbegin', BGS[k]());
-  }
   /* ---------- settings, tabs ---------- */
   function sync() {
     for (const [id, k] of [
@@ -2338,6 +2261,11 @@
     $('tloop').setAttribute('aria-pressed', st.loop);
     if (st.theme === 'light' || st.theme === 'dark') document.documentElement.dataset.theme = st.theme;
     else delete document.documentElement.dataset.theme;
+    /* the browser bar follows a forced theme; in automatic mode the two media-tagged metas apply */
+    document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
+      m.dataset.auto ??= m.content;
+      m.content = st.theme === 'auto' ? m.dataset.auto : st.theme === 'dark' ? '#0c0d10' : '#f4f1ea';
+    });
     $('lang')
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === LANG));
@@ -2348,7 +2276,6 @@
       ] +
       ' → ' +
       T(SAX[st.sax].s);
-    setBg(SAX[st.sax].bg);
     kbRender();
     render();
     keyRender();
@@ -2425,6 +2352,11 @@
       closeSheet();
       return;
     }
+    if (e.key === 'Escape' && more.open) {
+      more.open = false;
+      more.querySelector('summary').focus();
+      return;
+    }
     if (
       e.code !== 'Space' ||
       e.repeat ||
@@ -2454,7 +2386,9 @@
     $('tabs')
       .querySelectorAll('button')
       .forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+    fitQ();
   }
+  window.addEventListener('resize', fitQ);
   $('tabs').onclick = (e) => {
     const b = e.target.closest('button');
     if (b) {

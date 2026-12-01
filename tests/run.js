@@ -79,6 +79,21 @@ function check(name, got, want) {
   await page.click('[data-del="0"]'); await page.click('.tact');
   check('undo delete', await page.$$eval('[data-s]', (e) => e.map((x) => x.textContent)), ['Uno']);
 
+  // ⋯ menu, growing chord box, browser bar colour following a forced theme
+  await page.click('#moremenu summary');
+  check('more menu opens', await page.$eval('#moremenu', (d) => d.open), true);
+  await page.click('.edhead .lab');
+  check('more menu closes on a tap outside', await page.$eval('#moremenu', (d) => d.open), false);
+  await page.fill('#q', 'Dm7 G7 | Cmaj7 | Am7 D7 | Gmaj7 | Em7 A7 | Dm7 G7 | Cmaj7');
+  check('chord box grows with the chart', await page.$eval('#q', (q) => q.offsetHeight > 70), true);
+  await page.click('#instbtn');
+  await page.click('#theme [data-v=dark]');
+  check('forced theme sets the browser bar', await page.$$eval('meta[name=theme-color]', (m) => m.map((x) => x.content)), [
+    '#0c0d10',
+    '#0c0d10',
+  ]);
+  await page.keyboard.press('Escape');
+
   // English interface
   const en = await (await browser.newContext({ locale: 'en-US' })).newPage();
   await en.goto(BASE);

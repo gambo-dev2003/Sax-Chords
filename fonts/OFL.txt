@@ -1,5 +1,4 @@
-Fonts bundled with Tonica, all under the SIL Open Font License 1.1 (text below):
-- Fraunces: Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Fonts bundled with Tonica under the SIL Open Font License 1.1 (text below). The sharp and flat signs come from DejaVu Sans: see DejaVu-LICENSE.txt.
 - Plus Jakarta Sans: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
 - Noto Music: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/music)
 

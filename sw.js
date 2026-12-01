@@ -1,5 +1,5 @@
 // Tonica service worker: works offline, picks up new versions as soon as it is online.
-const VERSION = 'tonica-1.1.0';
+const VERSION = 'tonica-1.2.0';
 const SHELL = [
   './',
   './index.html',
@@ -12,8 +12,7 @@ const SHELL = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon-32.png',
-  './fonts/fraunces-latin.woff2',
-  './fonts/fraunces-latin-ext.woff2',
+  './fonts/accidentals.woff2',
   './fonts/jakarta-latin.woff2',
   './fonts/jakarta-latin-ext.woff2',
   './fonts/noto-music.woff2',

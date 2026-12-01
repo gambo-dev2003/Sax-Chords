@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Tonica</title>
     <meta name="description" content="Tonica: accordi, scale, trasporto e metronomo per ogni strumento." />
-    <meta name="theme-color" content="#2a1808" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,20 +19,96 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="sky" aria-hidden="true"><div class="shine"></div></div>
     <div class="wrap">
-      <header class="glass appbar">
-        <div class="logo" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 32 32">
-            <circle cx="16" cy="16" r="13" fill="#fbf1e0" stroke="#fff" stroke-width=".8" />
-            <g transform="translate(6.2 5.4) scale(.82)" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l11-2v13" fill="none" stroke="#2a1606" stroke-width="2.3" />
-              <circle cx="6" cy="18" r="3" fill="#2a1606" />
-              <circle cx="17" cy="16" r="3" fill="#c8402a" />
+      <header class="appbar">
+        <div class="brand">
+          <svg class="logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgbg" x2="0" y2="1">
+                <stop offset="0" stop-color="#2b2c32" />
+                <stop offset="1" stop-color="#0d0e11" />
+              </linearGradient>
+              <linearGradient id="lgau" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd58a" />
+                <stop offset="1" stop-color="#e8902a" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="15" fill="url(#lgbg)" />
+            <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".1" />
+            <g transform="translate(9.2 9.6) scale(1.9)">
+              <path
+                d="M9 18V5l12-2v13"
+                fill="none"
+                stroke="#f3eee6"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="6" cy="18" r="3.2" fill="#f3eee6" />
+              <circle cx="18" cy="16" r="3.2" fill="url(#lgau)" />
             </g>
           </svg>
+          <div class="ttl">Tonica<small>Accordi, scale e trasporto per ogni strumento</small></div>
         </div>
-        <div class="ttl">Tonica<small>Accordi, scale e trasporto per ogni strumento</small></div>
+        <nav class="tabs" id="tabs" aria-label="Sezioni">
+          <button data-v="accordi">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M9 18V5l11-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="17" cy="16" r="3" /></svg
+            >Accordi
+          </button>
+          <button data-v="tonalita">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M10 3 8 21M16 3l-2 18M4 9h16M3 15h16" /></svg
+            >Tonalità
+          </button>
+          <button data-v="scale">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M3 20h4v-4h4v-4h4V8h4V4" /></svg
+            >Scale
+          </button>
+          <button data-v="metronomo">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 3h6l4 18H5z" />
+              <path d="M12 15l5-9" />
+              <path d="M7.5 15h9" /></svg
+            >Metronomo
+          </button>
+        </nav>
         <button class="inst" id="instbtn" aria-label="Impostazioni strumento">
           <span class="dot"></span><span id="instlab"></span
           ><svg
@@ -48,231 +125,185 @@
         </button>
       </header>
 
-      <nav class="glass tabs" id="tabs" aria-label="Sezioni">
-        <button data-v="accordi">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M9 18V5l11-2v13" />
-            <circle cx="6" cy="18" r="3" />
-            <circle cx="17" cy="16" r="3" /></svg
-          >Accordi
-        </button>
-        <button data-v="tonalita">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M10 3 8 21M16 3l-2 18M4 9h16M3 15h16" /></svg
-          >Tonalità
-        </button>
-        <button data-v="scale">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M3 20h4v-4h4v-4h4V8h4V4" /></svg
-          >Scale
-        </button>
-        <button data-v="metronomo">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M9 3h6l4 18H5z" />
-            <path d="M12 15l5-9" />
-            <path d="M7.5 15h9" /></svg
-          >Metronomo
-        </button>
-      </nav>
-
       <!-- ACCORDI -->
       <section class="view" id="v-accordi">
-        <div class="glass panel">
-          <div class="inp">
-            <input
-              id="q"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              aria-label="Accordi della partitura"
-              placeholder="Scrivi o tocca gli accordi…"
-            />
-            <button class="ibtn" id="clr" aria-label="Cancella tutto">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              >
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
-          <div class="kb" id="kb">
-            <div class="roots" id="kbroots"></div>
-            <div class="q hscroll" id="kbq"></div>
-            <div class="act" id="kbact">
-              <button class="acc" data-acc="-1" aria-label="Bemolle">♭</button
-              ><button class="acc" data-acc="1" aria-label="Diesis">♯</button
-              ><button data-a="bar" aria-label="Barra di battuta">|</button><button data-a="sp">spazio</button
-              ><button data-a="del" aria-label="Cancella ultimo carattere">
+        <div class="cols">
+          <div class="glass panel editor">
+            <div class="edhead">
+              <label class="lab" for="q">Accordi della partitura</label>
+              <div class="tools">
+                <button class="tbtn" id="copybtn" aria-label="Copia trasposti">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2.5" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg
+                  ><span>Copia trasposti</span>
+                </button>
+                <button class="tbtn" id="sharebtn" aria-label="Condividi">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 15V3M7 8l5-5 5 5" />
+                    <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg
+                  ><span>Condividi</span>
+                </button>
+                <details class="menu" id="moremenu">
+                  <summary class="tbtn" aria-label="Altre azioni">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="5" cy="12" r="2" />
+                      <circle cx="12" cy="12" r="2" />
+                      <circle cx="19" cy="12" r="2" />
+                    </svg>
+                  </summary>
+                  <div class="pop">
+                    <button id="expbtn">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg
+                      >Esporta brani
+                    </button>
+                    <button id="impbtn">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 21V9M7 14l5-5 5 5M5 3h14" /></svg
+                      >Importa brani
+                    </button>
+                  </div>
+                </details>
+                <input type="file" id="impfile" accept=".json,application/json" hidden />
+              </div>
+            </div>
+            <div class="inp">
+              <textarea
+                id="q"
+                rows="1"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Scrivi o tocca gli accordi…"
+              ></textarea>
+              <button class="ibtn" id="clr" aria-label="Cancella tutto">
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="2.4"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
                 >
-                  <path d="M21 5H9l-6 7 6 7h12z" />
-                  <path d="M12 9l6 6M18 9l-6 6" />
+                  <path d="M6 6l12 12M18 6 6 18" />
                 </svg>
               </button>
             </div>
-          </div>
-          <div class="lib-row">
-            <span class="lab">Esempi</span>
-            <div class="hscroll" id="pre"></div>
-            <span class="lab">I miei brani <span style="font-weight: 500">· salvati su questo dispositivo</span></span>
-            <div class="hscroll" id="songs"></div>
-            <div class="row">
-              <button class="chip" id="savebtn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M19 21H5V3h11l3 3z" />
-                  <path d="M8 3v6h7" /></svg
-                >Salva brano
-              </button>
-              <button class="chip" id="copybtn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <rect x="9" y="9" width="12" height="12" rx="2" />
-                  <path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg
-                >Copia trasposti
-              </button>
-              <button class="chip" id="sharebtn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></svg
-                >Condividi
-              </button>
-              <button class="chip" id="expbtn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg
-                >Esporta brani
-              </button>
-              <button class="chip" id="impbtn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 21V9M7 14l5-5 5 5M5 3h14" /></svg
-                >Importa brani
-              </button>
-              <input type="file" id="impfile" accept=".json,application/json" hidden />
+            <div class="kb" id="kb">
+              <div class="roots" id="kbroots"></div>
+              <div class="q hscroll" id="kbq"></div>
+              <div class="act" id="kbact">
+                <button class="acc" data-acc="-1" aria-label="Bemolle">♭</button
+                ><button class="acc" data-acc="1" aria-label="Diesis">♯</button
+                ><button data-a="bar" aria-label="Barra di battuta">|</button><button data-a="sp">spazio</button
+                ><button data-a="del" aria-label="Cancella ultimo carattere">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M21 5H9l-6 7 6 7h12z" />
+                    <path d="M12 9l6 6M18 9l-6 6" />
+                  </svg>
+                </button>
+              </div>
             </div>
-            <form class="savebox" id="saveform" hidden>
-              <input id="savename" placeholder="Nome del brano" aria-label="Nome del brano" /><button class="prim">
-                Salva
-              </button>
-            </form>
-          </div>
-        </div>
-        <div class="chords">
-          <div class="glass transport" id="transport">
-            <button class="pbtn" id="tplay" aria-label="Suona la progressione"></button>
-            <div class="tempo">
-              <button id="tminus" aria-label="Più lento">−</button><b id="tbpm"></b
-              ><button id="tplus" aria-label="Più veloce">+</button>
+            <div class="lib-row">
+              <div class="lrh">
+                <span class="lab">I miei brani <span class="sub">· salvati su questo dispositivo</span></span>
+                <button class="tbtn add" id="savebtn">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 5v14M5 12h14" /></svg
+                  ><span>Salva brano</span>
+                </button>
+              </div>
+              <form class="savebox" id="saveform" hidden>
+                <input id="savename" placeholder="Nome del brano" aria-label="Nome del brano" /><button class="prim">
+                  Salva
+                </button>
+              </form>
+              <div class="hscroll" id="songs"></div>
+              <span class="lab">Esempi</span>
+              <div class="hscroll" id="pre"></div>
             </div>
-            <div class="hscroll" id="tchips"></div>
-            <button class="ibtn loop" id="tloop" aria-label="Ripeti" aria-pressed="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M17 2l4 4-4 4" />
-                <path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4" />
-                <path d="M21 13v2a3 3 0 0 1-3 3H3" />
-              </svg>
-            </button>
           </div>
-          <main class="grid" id="out"></main>
+          <div class="chords">
+            <div class="glass transport" id="transport">
+              <button class="pbtn" id="tplay" aria-label="Suona la progressione"></button>
+              <div class="tempo">
+                <button id="tminus" aria-label="Più lento">−</button><b id="tbpm"></b
+                ><button id="tplus" aria-label="Più veloce">+</button>
+              </div>
+              <div class="hscroll" id="tchips"></div>
+              <button class="ibtn loop" id="tloop" aria-label="Ripeti" aria-pressed="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M17 2l4 4-4 4" />
+                  <path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4" />
+                  <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+                </svg>
+              </button>
+            </div>
+            <main class="grid" id="out"></main>
+          </div>
         </div>
       </section>
 
@@ -304,7 +335,7 @@
         <div class="glass panel">
           <h2>Tutte le scale</h2>
           <p class="muted" style="margin: 8px 0 0">
-            Scegli la tonica: le note sono già quelle da leggere sul tuo strumento. In rosso la triade.
+            Scegli la tonica: le note sono già quelle da leggere sul tuo strumento. In evidenza la triade.
           </p>
           <div class="rootsel" id="roots"></div>
           <div class="hscroll" id="grps"></div>
@@ -331,7 +362,7 @@
               <input type="range" id="mslider" min="30" max="260" aria-label="Battiti al minuto" />
               <div class="mrow">
                 <button class="ibtn" data-d="-5">−5</button><button class="ibtn" data-d="-1">−1</button>
-                <button class="pbtn" id="mplay" style="width: 64px; height: 64px" aria-label="Avvia metronomo"></button>
+                <button class="pbtn xl" id="mplay" aria-label="Avvia metronomo"></button>
                 <button class="ibtn" data-d="1">+1</button><button class="ibtn" data-d="5">+5</button>
               </div>
               <div style="margin-top: 18px">

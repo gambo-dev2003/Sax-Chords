@@ -41,7 +41,7 @@ Il codice di una web app è sempre leggibile da chi la apre nel browser: la prot
 | `sw.js` | Funzionamento offline e aggiornamenti |
 | `manifest.webmanifest` | Nome, icone, scorciatoie e screenshot per l'installazione |
 | `privacy.html` | Informativa sulla privacy (italiano e inglese) |
-| `fonts/` | Caratteri Fraunces, Plus Jakarta Sans e Noto Music (licenza SIL OFL, vedi `fonts/OFL.txt`) |
+| `fonts/` | Caratteri Plus Jakarta Sans e Noto Music (licenza SIL OFL, `fonts/OFL.txt`) e i segni ♯ ♭ da DejaVu Sans (`fonts/DejaVu-LICENSE.txt`) |
 | `store/` | Icona, grafica e screenshot per il Play Store |
 | `tests/run.js` | Test automatici |
 
