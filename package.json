@@ -4,7 +4,8 @@
   "private": true,
   "description": "Accordi, scale, tonalità, trasporto e metronomo per ogni strumento",
   "scripts": {
-    "test": "node tests/run.js"
+    "test": "node tests/run.js",
+    "single": "node tools/single-file.js"
   },
   "devDependencies": {
     "playwright": "^1.48.2"
