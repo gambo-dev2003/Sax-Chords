@@ -1,30 +1,85 @@
-// Tonica – service worker: works offline after the first visit
-const VERSION = 'tonica-v3';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
+// Tonica service worker: works offline, picks up new versions as soon as it is online.
+const VERSION = 'tonica-1.1.0';
+const SHELL = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.webmanifest',
+  './privacy.html',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
+  './fonts/fraunces-latin.woff2',
+  './fonts/fraunces-latin-ext.woff2',
+  './fonts/jakarta-latin.woff2',
+  './fonts/jakarta-latin-ext.woff2',
+  './fonts/noto-music.woff2',
+];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches
+      .open(VERSION)
+      .then((c) => c.addAll(SHELL))
+      .then(() => self.skipWaiting()),
+  );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
 });
 
-self.addEventListener('fetch', e => {
+// Network first (with a short timeout) so updates arrive immediately; the cached copy when offline or slow.
+function networkFirst(req, key) {
+  return new Promise((resolve) => {
+    let done = false;
+    const fallback = () => caches.match(key || req).then((hit) => hit && !done && ((done = true), resolve(hit)));
+    const timer = setTimeout(fallback, 3500);
+    fetch(req)
+      .then((r) => {
+        if (r && r.ok) {
+          const copy = r.clone();
+          caches.open(VERSION).then((c) => c.put(key || req, copy));
+        }
+        clearTimeout(timer);
+        if (!done) {
+          done = true;
+          resolve(r);
+        }
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        caches.match(key || req).then((hit) => {
+          if (!done) {
+            done = true;
+            resolve(hit || Response.error());
+          }
+        });
+      });
+  });
+}
+
+self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Pages: network first, so updates arrive; cached copy when offline
+  if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return r; })
-      .catch(() => caches.match('./index.html')));
+    e.respondWith(networkFirst(req, './index.html'));
     return;
   }
-  // Fonts and app files: cache first, refresh in background
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.match(req).then(hit => {
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; }).catch(() => hit);
-      return hit || net;
-    }));
+  // Fonts never change: cache first
+  if (url.pathname.includes('/fonts/')) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+    return;
   }
+  e.respondWith(networkFirst(req));
 });

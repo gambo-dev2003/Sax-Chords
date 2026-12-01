@@ -1,28 +1,50 @@
 # Tonica
 
-**Accordi, scale, tonalità, trasporto e metronomo per ogni strumento.**
+**Accordi, scale, tonalità, trasporto e metronomo per ogni strumento.** Interfaccia in italiano e inglese.
 
-Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già trasposte per il tuo strumento, con pentagramma, diagrammi e scale per improvvisare.
+Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già trasposte per il tuo strumento, con pentagramma, diteggiature e scale per improvvisare.
 
 ## Funzioni
-- **Accordi**: trasposizione automatica (Do, Mib, Sib, Fa), pentagramma con la chiave giusta, diagramma per piano, chitarra, basso e archi, 2–9 scale per ogni accordo, riproduzione della progressione a tempo, brani salvati (con «Annulla» se ne elimini uno per sbaglio).
+- **Accordi**: trasposizione automatica (Do, Mib, Sib, Fa), pentagramma con la chiave giusta e controllo dell'estensione dello strumento, 2–9 scale per ogni accordo.
+- **Diagrammi**: tastiera per il piano; per chitarra e basso tre diteggiature suonabili in posizioni diverse più tutte le note sul manico; prima posizione per gli archi.
+- **Scrittura da partitura**: `|` stanghetta, `/` tieni l'accordo, `%` ripeti, `N.C.` pausa, `|: … :|` ritornello e `x3` per il numero di ripetizioni. Esempio: `|: Dm7 / G7 / | Cmaj7 :| x2 N.C. | %`.
+- **Riproduzione**: piano elettrico con riverbero, a tempo, con o senza click; schermo sempre acceso mentre suona.
+- **Brani**: salvati sul dispositivo, condivisibili con un link, esportabili e importabili come file (backup); «Annulla» dopo un'eliminazione.
 - **Tonalità**: tonalità e armatura per il tuo strumento e accordi della tonalità.
-- **Scale**: 31 scale su qualsiasi tonica (modi, minore melodica e armonica, pentatoniche, blues, bebop, simmetriche).
-- **Metronomo**: tutti i tempi (anche dispari e composti), tempo personalizzato con accenti, andamenti da Grave a Prestissimo, tap tempo.
-- **Comodità**: barra spaziatrice per avviare e fermare progressione o metronomo, schermo sempre acceso mentre suona, tema automatico, chiaro o scuro.
+- **Scale**: 31 scale su qualsiasi tonica.
+- **Metronomo**: tutti i tempi (anche dispari e composti) e accenti personalizzati, suddivisioni, tre suoni, volume, lampeggio dello schermo, tap tempo.
+- **Comodità**: barra spaziatrice per avviare e fermare, tema automatico/chiaro/scuro, effetti grafici ridotti automaticamente sui telefoni meno potenti.
 - **Strumenti**: sax contralto, baritono, tenore e soprano, pianoforte, chitarra, basso, violino, viola, violoncello, flauto, clarinetto, tromba, corno, trombone.
+- **Privacy**: nessun dato raccolto, nessun servizio esterno; i caratteri sono inclusi. Vedi `privacy.html`.
 
-## Installare l'app
-1. Pubblica il repository con GitHub Pages: **Settings → Pages → Branch `main` / `(root)` → Save**.
-2. Apri `https://<utente>.github.io/<repository>/` con Chrome su Android.
-3. Menu ⋮ → **Installa app**. Tonica compare tra le app, si apre a schermo intero e funziona offline.
+## Pubblicare l'app
+**Netlify Drop (gratis, il codice resta privato):** trascina la cartella su https://app.netlify.com/drop e ottieni un indirizzo `https://….netlify.app`.
 
-Per pubblicarla sul Play Store si può generare il pacchetto Android da [PWABuilder](https://www.pwabuilder.com) partendo dallo stesso indirizzo.
+**GitHub Pages:** richiede un repository pubblico (o GitHub Pro). Settings → Pages → scegli il branch e `(root)` → Save.
 
-## File
+Poi apri l'indirizzo con Chrome su Android → menu ⋮ → **Installa app**: Tonica si apre a schermo intero e funziona offline.
+
+## Vendere sul Play Store
+1. Pubblica l'app su un indirizzo `https://` (vedi sopra).
+2. Su [PWABuilder](https://www.pwabuilder.com) inserisci l'indirizzo e scarica il pacchetto Android. PWABuilder genera anche il file `assetlinks.json`: va messo in `.well-known/assetlinks.json` sul sito, altrimenti l'app mostra la barra dell'indirizzo.
+3. In Google Play Console crea l'app come **a pagamento** e carica il pacchetto.
+4. Per la scheda dello store usa i file in `store/`: `play-icon-512.png`, `feature-graphic.png` (1024×500) e gli screenshot (1080×1920, in italiano e inglese). Come informativa sulla privacy indica l'indirizzo di `privacy.html`, dopo aver inserito il tuo indirizzo email al posto di `[il tuo indirizzo email]`.
+
+Il codice di una web app è sempre leggibile da chi la apre nel browser: la protezione vera è vendere il pacchetto sul Play Store e non pubblicizzare l'indirizzo web.
+
+## Sviluppo
 | File | A cosa serve |
 |---|---|
-| `index.html` | L'app |
-| `manifest.webmanifest` | Nome, icone e colori per l'installazione |
-| `sw.js` | Funzionamento offline |
-| `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png` | Icone |
+| `index.html` | Struttura della pagina |
+| `styles.css` | Aspetto (colori chiari e scuri come variabili, compatibili con browser non recenti) |
+| `app.js` | Logica: accordi, trasposizione, diteggiature, audio, metronomo, brani, traduzione inglese |
+| `sw.js` | Funzionamento offline e aggiornamenti |
+| `manifest.webmanifest` | Nome, icone, scorciatoie e screenshot per l'installazione |
+| `privacy.html` | Informativa sulla privacy (italiano e inglese) |
+| `fonts/` | Caratteri Fraunces, Plus Jakarta Sans e Noto Music (licenza SIL OFL, vedi `fonts/OFL.txt`) |
+| `store/` | Icona, grafica e screenshot per il Play Store |
+| `tests/run.js` | Test automatici |
+
+**Test:** `npm install`, `npx playwright install chromium`, poi `npm test`. Controlla trasposizione, accordi, sintassi della partitura, tonalità, diteggiature, riproduzione, brani, inglese e funzionamento offline.
+
+**Nuova versione:** aggiorna `APP_VERSION` in `app.js` e `VERSION` in `sw.js`; chi ha l'app installata vede «Nuova versione disponibile · Aggiorna».

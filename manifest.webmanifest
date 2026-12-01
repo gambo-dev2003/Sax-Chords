@@ -1,7 +1,7 @@
 {
   "name": "Tonica – Accordi, scale e trasporto",
   "short_name": "Tonica",
-  "description": "Accordi, scale, tonalità, trasporto e metronomo per sax, piano, chitarra, archi e fiati.",
+  "description": "Accordi, scale, tonalità, trasporto e metronomo per sax, piano, chitarra, archi e fiati. Funziona offline.",
   "lang": "it",
   "id": "./",
   "start_url": "./",
@@ -75,6 +75,36 @@
           "sizes": "192x192"
         }
       ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/screenshot-it-1-accordi.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Scrivi gli accordi"
+    },
+    {
+      "src": "store/screenshot-it-2-scheda.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Note già trasposte per il tuo strumento"
+    },
+    {
+      "src": "store/screenshot-it-3-chitarra.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Diteggiature per chitarra"
+    },
+    {
+      "src": "store/screenshot-it-4-metronomo.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Metronomo"
     }
   ]
 }
