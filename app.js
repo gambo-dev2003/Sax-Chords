@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.3.0';
+  const APP_VERSION = '1.4.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -230,6 +230,7 @@
     grp: 'all',
     sub: 1,
     tone: 'inst',
+    ref: 440,
     flash: false,
     vol: 0.8,
     snd: 'wood',
@@ -244,6 +245,8 @@
   if (![1, 2, 3, 4].includes(st.sub)) st.sub = 1;
   if (!['wood', 'click', 'beep'].includes(st.snd)) st.snd = 'wood';
   if (!['inst', 'piano'].includes(st.tone)) st.tone = 'inst';
+  st.ref = Math.round(Number(st.ref));
+  if (!(st.ref >= 415 && st.ref <= 466)) st.ref = 440;
   st.vol = Math.min(1, Math.max(0, Number(st.vol)));
   if (isNaN(st.vol)) st.vol = 0.8;
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
@@ -269,6 +272,27 @@
     Tonalità: 'Keys',
     Scale: 'Scales',
     Metronomo: 'Metronome',
+    Accordatore: 'Tuner',
+    "Suona una nota lunga: la vedi già com'è scritta per il tuo strumento.":
+      'Play a long note: you see it already as written for your instrument.',
+    "Avvia l'accordatore": 'Start the tuner',
+    "Ferma l'accordatore": 'Stop the tuner',
+    'La di riferimento': 'Reference A',
+    'La più basso': 'Lower A',
+    'La più alto': 'Higher A',
+    'Suona la nota di riferimento': 'Play the reference note',
+    "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
+      'The microphone is used only while the tuner is on: the sound is analysed on the device and is never recorded or sent.',
+    'Suona una nota…': 'Play a note…',
+    intonato: 'in tune',
+    crescente: 'sharp',
+    calante: 'flat',
+    suona: 'sounds',
+    "L'accordatore ha bisogno del microfono, che il browser concede solo alle pagine sicure: apri Tonica dal suo indirizzo https o installata.":
+      'The tuner needs the microphone, which browsers only allow on secure pages: open Tonica from its https address or installed.',
+    'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.':
+      'Permission denied: allow the microphone in the site settings, then try again.',
+    'Nessun microfono trovato.': 'No microphone found.',
     'Accordi della partitura': 'Chords from the score',
     'Scrivi o tocca gli accordi…': 'Type or tap the chords…',
     'Cancella tutto': 'Clear all',
@@ -2637,9 +2661,171 @@
       $(v === 'accordi' ? 'tplay' : 'mplay').click();
     }
   });
+  /* ---------- tuner: microphone → YIN pitch → note written for the instrument ---------- */
+  /* YIN: the lag where the signal best matches itself; returns Hz, or 0 when there is no clear note */
+  function pitchOf(buf, sr) {
+    const n = buf.length,
+      W = n >> 1;
+    let e = 0;
+    for (let i = 0; i < n; i++) e += buf[i] * buf[i];
+    if (Math.sqrt(e / n) < 0.01) return 0;
+    const lo = Math.floor(sr / 2600),
+      hi = Math.min(W - 2, Math.floor(sr / 38)),
+      d = new Float32Array(hi + 2);
+    for (let tau = 1; tau <= hi + 1; tau++) {
+      let s = 0;
+      for (let i = 0; i < W; i++) {
+        const x = buf[i] - buf[i + tau];
+        s += x * x;
+      }
+      d[tau] = s;
+    }
+    let run = 0,
+      tau = -1;
+    for (let t = 1; t <= hi + 1; t++) {
+      run += d[t];
+      d[t] = run ? (d[t] * t) / run : 1;
+    }
+    for (let t = lo; t <= hi; t++)
+      if (d[t] < 0.12) {
+        while (t + 1 <= hi && d[t + 1] < d[t]) t++;
+        tau = t;
+        break;
+      }
+    if (tau < 0) return 0;
+    /* measure several periods at once: the sub-sample error shrinks by that many times */
+    const k = Math.max(1, Math.min(8, Math.floor(hi / tau)));
+    let t = k * tau;
+    for (let j = k * tau - k; j <= k * tau + k; j++) if (j > 0 && j <= hi && d[j] < d[t]) t = j;
+    if (t >= hi) t = hi - 1;
+    const a = d[t - 1],
+      b = d[t],
+      c = d[t + 1],
+      den = a - 2 * b + c;
+    return (sr * k) / (t + (den ? (a - c) / (2 * den) : 0));
+  }
+  const tn = { on: false };
+  $('tscale').innerHTML =
+    Array.from({ length: 21 }, (_, i) => {
+      const c = (i - 10) * 5,
+        a = ((c * 1.1 - 90) * Math.PI) / 180,
+        big = i % 5 === 0,
+        r1 = 138,
+        r2 = big ? 122 : 129;
+      return `<line x1="${(150 + r1 * Math.cos(a)).toFixed(1)}" y1="${(158 + r1 * Math.sin(a)).toFixed(1)}" x2="${(150 + r2 * Math.cos(a)).toFixed(1)}" y2="${(158 + r2 * Math.sin(a)).toFixed(1)}" class="${c === 0 ? 'z' : big ? 'b' : ''}"/>${big && c ? `<text x="${(150 + 108 * Math.cos(a)).toFixed(1)}" y="${(162 + 108 * Math.sin(a)).toFixed(1)}">${c > 0 ? '+' + c : c}</text>` : ''}`;
+    }).join('') +
+    '<g class="needle" id="tneedle"><line x1="150" y1="158" x2="150" y2="30"/><circle cx="150" cy="158" r="7"/></g>';
+  function tunerShow(f) {
+    const dial = $('tdial');
+    if (!f) {
+      dial.classList.remove('ok', 'live');
+      $('tnote').textContent = '–';
+      $('tcents').textContent = tn.on ? T('Suona una nota…') : ' ';
+      $('tneedle').style.transform = 'rotate(0deg)';
+      return;
+    }
+    const mc = 69 + 12 * Math.log2(f / st.ref),
+      m = Math.round(mc),
+      cents = Math.round((mc - m) * 100),
+      w = m - SAX[st.sax].snd,
+      n = simple(((w % 12) + 12) % 12, 1),
+      concert = simple(((m % 12) + 12) % 12, 1),
+      same = SAX[st.sax].snd % 12 === 0;
+    $('tnote').innerHTML = `${esc(nm(n))}<sub>${Math.floor(w / 12) - 1}</sub>`;
+    $('tcents').textContent =
+      (Math.abs(cents) < 5
+        ? T('intonato')
+        : (cents > 0 ? '+' : '') + cents + ' cent · ' + T(cents > 0 ? 'crescente' : 'calante')) +
+      (same ? '' : ' · ' + T('suona') + ' ' + nm(concert)) +
+      ' · ' +
+      f.toFixed(1) +
+      ' Hz';
+    $('tneedle').style.transform = `rotate(${Math.max(-50, Math.min(50, cents)) * 1.1}deg)`;
+    dial.classList.add('live');
+    dial.classList.toggle('ok', Math.abs(cents) < 5);
+  }
+  function tunerLoop() {
+    if (!tn.on) return;
+    tn.an.getFloatTimeDomainData(tn.buf);
+    const f = pitchOf(tn.buf, ctx.sampleRate);
+    if (f) {
+      tn.hist.push(f);
+      if (tn.hist.length > 5) tn.hist.shift();
+      tn.miss = 0;
+      tunerShow([...tn.hist].sort((a, b) => a - b)[tn.hist.length >> 1]);
+    } else if (++tn.miss > 8) {
+      tn.hist = [];
+      tunerShow(0);
+    }
+    tn.timer = setTimeout(tunerLoop, 50);
+  }
+  async function tunerStart() {
+    const msg = $('tmsg');
+    msg.textContent = '';
+    if (!navigator.mediaDevices?.getUserMedia) {
+      msg.textContent = T(
+        "L'accordatore ha bisogno del microfono, che il browser concede solo alle pagine sicure: apri Tonica dal suo indirizzo https o installata.",
+      );
+      return;
+    }
+    try {
+      tn.stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+    } catch (e) {
+      msg.textContent = T(
+        e.name === 'NotFoundError'
+          ? 'Nessun microfono trovato.'
+          : 'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.',
+      );
+      return;
+    }
+    ac();
+    tn.src = ctx.createMediaStreamSource(tn.stream);
+    tn.an = ctx.createAnalyser();
+    tn.an.fftSize = 4096;
+    tn.buf = new Float32Array(tn.an.fftSize);
+    tn.src.connect(tn.an);
+    tn.on = true;
+    tn.hist = [];
+    tn.miss = 0;
+    tunerUi();
+    tunerShow(0);
+    tunerLoop();
+  }
+  function tunerStop() {
+    if (!tn.on) return;
+    tn.on = false;
+    clearTimeout(tn.timer);
+    tn.src.disconnect();
+    tn.stream.getTracks().forEach((t) => t.stop());
+    tunerUi();
+    tunerShow(0);
+  }
+  function tunerUi() {
+    $('tmic').textContent = T(tn.on ? "Ferma l'accordatore" : "Avvia l'accordatore");
+    $('refv').innerHTML = `${st.ref}<small>Hz</small>`;
+  }
+  $('tmic').onclick = () => (tn.on ? tunerStop() : tunerStart());
+  const setRef = (v) => {
+    st.ref = Math.max(415, Math.min(466, v));
+    tunerUi();
+    save();
+  };
+  $('refm').onclick = () => setRef(st.ref - 1);
+  $('refp').onclick = () => setRef(st.ref + 1);
+  $('tref').onclick = () => {
+    ac();
+    const down = st.tone === 'piano' ? 0 : { bass: -24, cello: -12, bari: -12, tbn: -12 }[st.sax] || 0;
+    voice(69 + 12 * Math.log2(st.ref / 440) + down, ctx.currentTime + 0.05, 2, 0.35);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) tunerStop();
+  });
+  tunerUi();
   /* phones with few cores or little memory get the light effects automatically */
   const LOWEND = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
-  const VIEWS = ['accordi', 'tonalita', 'scale', 'metronomo'];
+  const VIEWS = ['accordi', 'tonalita', 'scale', 'metronomo', 'accordatore'];
   function curView() {
     const h = location.hash.slice(1);
     return VIEWS.includes(h) ? h : 'accordi';
@@ -2647,6 +2833,7 @@
   function route() {
     const v = curView();
     VIEWS.forEach((x) => ($('v-' + x).hidden = x !== v));
+    if (v !== 'accordatore') tunerStop();
     $('tabs')
       .querySelectorAll('button')
       .forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
@@ -2708,7 +2895,7 @@
   route();
   ui();
   /* hooks for the automated tests in tests/ */
-  window.__tonica = { chart, timeline, chord, cards: () => cards, st };
+  window.__tonica = { chart, timeline, chord, cards: () => cards, st, pitchOf };
   /* installable app (PWA) */
   let deferredInstall = null;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

@@ -9,6 +9,7 @@ Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già t
 - **Diagrammi**: tastiera per il piano; per chitarra e basso tre diteggiature suonabili in posizioni diverse più tutte le note sul manico; prima posizione per gli archi.
 - **Scrittura da partitura**: `|` stanghetta, `/` tieni l'accordo, `%` ripeti, `N.C.` pausa, `|: … :|` ritornello e `x3` per il numero di ripetizioni. Esempio: `|: Dm7 / G7 / | Cmaj7 :| x2 N.C. | %`.
 - **Riproduzione**: ogni strumento con il suo timbro (sax, chitarra e basso pizzicati, archi, ottoni, flauto, clarinetto, pianoforte), oppure sempre pianoforte dalle impostazioni; riverbero, a tempo, con o senza click; schermo sempre acceso mentre suona.
+- **Accordatore**: dal microfono, mostra la nota già scritta per il tuo strumento, i centesimi di scarto e la frequenza; La di riferimento regolabile (415–466 Hz) e nota di riferimento da ascoltare.
 - **Brani**: salvati sul dispositivo, condivisibili con un link, esportabili e importabili come file (backup); «Annulla» dopo un'eliminazione.
 - **Tonalità**: tonalità e armatura per il tuo strumento e accordi della tonalità.
 - **Scale**: 31 scale su qualsiasi tonica.

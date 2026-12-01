@@ -108,6 +108,22 @@
               <path d="M7.5 15h9" /></svg
             >Metronomo
           </button>
+          <button data-v="accordatore">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 17a8 8 0 0 1 16 0" />
+              <path d="M12 17l4-6" />
+              <circle cx="12" cy="17" r="1.2" fill="currentColor" /></svg
+            >Accordatore
+          </button>
         </nav>
         <button class="inst" id="instbtn" aria-label="Impostazioni strumento">
           <span class="dot"></span><span id="instlab"></span
@@ -438,6 +454,43 @@
                 </div>
               </div>
               <button class="prim" id="mtap" style="width: 100%; margin-top: 16px; min-height: 56px">Tap tempo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCORDATORE -->
+      <section class="view" id="v-accordatore" hidden>
+        <div class="glass panel">
+          <div class="tuner">
+            <div class="tdial" id="tdial">
+              <svg class="tscale" id="tscale" viewBox="0 0 300 170" aria-hidden="true"></svg>
+              <div class="tread" aria-live="polite">
+                <div class="tnote" id="tnote">–</div>
+                <div class="tcents" id="tcents">&nbsp;</div>
+              </div>
+            </div>
+            <div>
+              <h2>Accordatore</h2>
+              <p class="muted" style="margin: 6px 0 16px">
+                Suona una nota lunga: la vedi già com'è scritta per il tuo strumento.
+              </p>
+              <button class="prim" id="tmic" style="width: 100%; min-height: 56px">Avvia l'accordatore</button>
+              <p class="hint" id="tmsg"></p>
+              <div style="margin-top: 16px">
+                <span class="lab">La di riferimento</span>
+                <div class="row">
+                  <div class="tempo">
+                    <button id="refm" aria-label="La più basso">−</button><b id="refv"></b
+                    ><button id="refp" aria-label="La più alto">+</button>
+                  </div>
+                  <button class="chip" id="tref">Suona la nota di riferimento</button>
+                </div>
+              </div>
+              <p class="note">
+                Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non
+                viene registrato né inviato.
+              </p>
             </div>
           </div>
         </div>

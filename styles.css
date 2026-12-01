@@ -359,7 +359,7 @@ h2 {
     flex: none;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .ttl small {
     display: block;
   }
@@ -1992,5 +1992,132 @@ details[open] > summary .ar {
   .tabs,
   .transport {
     background: var(--solid);
+  }
+}
+
+/* ---------- tuner ---------- */
+.tuner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.tdial {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 18px 18px 22px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 100%, var(--surface), var(--surface-2) 75%);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.tscale {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tscale line {
+  stroke: var(--mute);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.tscale line.b {
+  stroke-width: 2;
+  opacity: 0.8;
+}
+.tscale line.z {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  opacity: 1;
+}
+.tscale text {
+  fill: var(--mute);
+  font:
+    700 11px 'Plus Jakarta Sans',
+    sans-serif;
+  text-anchor: middle;
+}
+.needle {
+  transform-box: view-box;
+  transform-origin: 150px 158px;
+  transition: transform 0.12s ease-out;
+}
+.needle line {
+  stroke: var(--mute);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+.needle circle {
+  fill: var(--mute);
+}
+.tdial.live .needle line {
+  stroke: var(--ink);
+  opacity: 1;
+}
+.tdial.live .needle circle {
+  fill: var(--ink);
+}
+.tdial.ok {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    var(--glowsh);
+}
+.tdial.ok .needle line {
+  stroke: var(--accent);
+}
+.tdial.ok .needle circle {
+  fill: var(--accent);
+}
+.tread {
+  margin-top: 8px;
+  text-align: center;
+}
+.tnote {
+  font-size: clamp(64px, 9vw, 92px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.tnote sub {
+  margin-left: 2px;
+  font-size: 0.32em;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: baseline;
+  color: var(--mute);
+}
+.tdial.ok .tnote {
+  color: var(--accent-ink);
+}
+.tcents {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+#v-accordatore .tempo {
+  order: 0;
+  padding: 4px;
+}
+#v-accordatore .tempo b {
+  min-width: 56px;
+}
+@media (max-width: 760px) {
+  .tuner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .tabs button {
+    font-size: 10.5px;
+  }
+  .tabs svg {
+    padding: 3px 10px;
   }
 }
