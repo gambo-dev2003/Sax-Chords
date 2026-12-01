@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.4.0';
+  const APP_VERSION = '1.5.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -231,6 +231,7 @@
     sub: 1,
     tone: 'inst',
     ref: 440,
+    refn: {},
     flash: false,
     vol: 0.8,
     snd: 'wood',
@@ -247,6 +248,7 @@
   if (!['inst', 'piano'].includes(st.tone)) st.tone = 'inst';
   st.ref = Math.round(Number(st.ref));
   if (!(st.ref >= 415 && st.ref <= 466)) st.ref = 440;
+  if (!st.refn || typeof st.refn !== 'object' || Array.isArray(st.refn)) st.refn = {};
   st.vol = Math.min(1, Math.max(0, Number(st.vol)));
   if (isNaN(st.vol)) st.vol = 0.8;
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
@@ -281,6 +283,8 @@
     'La più basso': 'Lower A',
     'La più alto': 'Higher A',
     'Suona la nota di riferimento': 'Play the reference note',
+    'Nota di riferimento': 'Reference note',
+    '· scritta per il tuo strumento': '· as written for your instrument',
     "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
       'The microphone is used only while the tuner is on: the sound is analysed on the device and is never recorded or sent.',
     'Suona una nota…': 'Play a note…',
@@ -1092,12 +1096,19 @@
 
   /* ---------- audio: FM electric piano + soft bass through a small room reverb; clicks stay dry ---------- */
   let ctx, master, out, noise;
+  /* iOS: 'playback' plays even with the silent switch on, but it gives no microphone:
+     while the tuner listens the session must be 'play-and-record' */
+  let session = 'playback';
+  function setSession(type) {
+    session = type;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = type;
+    } catch (e) {}
+  }
   function ac() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      try {
-        if (navigator.audioSession) navigator.audioSession.type = 'playback';
-      } catch (e) {} /* iOS: play even with the silent switch on */
+      setSession(session);
       out = ctx.createGain();
       out.gain.value = st.vol;
       const comp = ctx.createDynamicsCompressor();
@@ -1109,7 +1120,8 @@
       rev.buffer = room(1.6);
       rg.gain.value = 0.2;
       master.connect(rev).connect(rg).connect(out);
-      noise = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
+      /* long enough that the looped breath of sax and flute never sounds like a repeating buzz */
+      noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const nd = noise.getChannelData(0);
       for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     }
@@ -1177,7 +1189,7 @@
     bp.Q.value = q;
     env(g, t, 0.03, v, d, 0.06);
     n.connect(bp).connect(g).connect(to);
-    n.start(t);
+    n.start(t, Math.random() * noise.duration);
     n.stop(t + d + 0.5);
   }
   /* reeds, brass, flute and bowed strings: an oscillator shaped by filters and an envelope */
@@ -1307,11 +1319,18 @@
       o.stop(t + d + P.rel * 6);
     });
   }
-  /* plucked strings: Karplus-Strong, computed once per note and kept */
+  /* plucked strings: Karplus-Strong, computed once per note and kept for the most recent notes only
+     (each buffer is about half a megabyte: 24 of them cover a song's chords in ~12 MB) */
+  const KS_MAX = 24;
   const ksCache = new Map();
   function ksBuf(m, bass) {
     const key = m + (bass ? 'b' : 'g');
-    if (ksCache.has(key)) return ksCache.get(key);
+    if (ksCache.has(key)) {
+      const hit = ksCache.get(key);
+      ksCache.delete(key);
+      ksCache.set(key, hit);
+      return hit;
+    }
     const sr = ctx.sampleRate,
       N = Math.max(2, Math.round(sr / mtof(m))),
       len = Math.floor(sr * (bass ? 2.6 : 2.2)),
@@ -1330,7 +1349,7 @@
     for (let i = 0; i < len; i++) y[i] /= mx || 1;
     const r = { b, rate: ((N + 0.5) * mtof(m)) / sr };
     ksCache.set(key, r);
-    if (ksCache.size > 120) ksCache.delete(ksCache.keys().next().value);
+    while (ksCache.size > KS_MAX) ksCache.delete(ksCache.keys().next().value);
     return r;
   }
   function pluck(m, t, d, v, bass) {
@@ -1479,12 +1498,25 @@
     while (Math.max(...ms) > hi && Math.min(...ms) - 12 >= lo) ms = ms.map((m) => m - 12);
     return ms;
   }
+  /* the electric bass never plays a close chord down low (it turns to mud): in the progression it plays the
+     root (or the slash bass), on a card an arpeggio up from it, then the root again */
+  function bassPlan(ms, arp) {
+    let r = ms[0];
+    while (r > 39) r -= 12;
+    while (r < 28) r += 12;
+    return arp ? ms.slice(0, 4).map((m) => r + m - ms[0]).concat(r) : [r];
+  }
   /* a card plays its notes one by one, then together; plucked strings strum, the piano adds a left-hand bass */
   function playChord(notes, t, d, arp) {
     const ms = sounding(notes),
       k = timbre(),
       v = 0.3 / Math.sqrt(ms.length),
-      step = k === 'guitar' || k === 'bass' ? 0.022 : 0.01;
+      step = k === 'guitar' ? 0.022 : 0.01;
+    if (k === 'bass') {
+      const line = bassPlan(ms, arp);
+      line.forEach((m, i) => voice(m, t + i * 0.22, i === line.length - 1 ? d : 0.42, 0.32));
+      return;
+    }
     if (arp) {
       ms.forEach((m, i) => voice(m, t + i * 0.22, 0.42, v * 1.5));
       t += ms.length * 0.22 + 0.1;
@@ -2388,7 +2420,13 @@
         .querySelectorAll('button')
         .forEach((b) => b.setAttribute('aria-pressed', b.dataset.v == String(st[k])));
     $('mvol').value = st.vol;
+    fillRange($('mslider'));
+    fillRange($('mvol'));
     $('flashsw').setAttribute('aria-checked', !!st.flash);
+  }
+  /* sliders paint their brass fill up to the knob */
+  function fillRange(el) {
+    el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%');
   }
   $('dial').insertAdjacentHTML(
     'afterbegin',
@@ -2474,6 +2512,7 @@
     }
   };
   $('mvol').oninput = (e) => {
+    fillRange(e.target);
     setVol(Number(e.target.value));
     save();
   };
@@ -2543,12 +2582,16 @@
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === LANG));
     document.documentElement.classList.toggle('lite', st.fx === 'lite' || (st.fx === 'auto' && LOWEND));
-    $('instlab').textContent =
-      (st.names === 'it' ? { C: 'Do', Eb: 'Mib', Bb: 'Sib', F: 'Fa' } : { C: 'C', Eb: 'E♭', Bb: 'B♭', F: 'F' })[
-        st.from
-      ] +
-      ' → ' +
-      T(SAX[st.sax].s);
+    /* the arrow is drawn: the bundled font has no → and the system one looks out of place */
+    $('instlab').innerHTML =
+      esc(
+        (st.names === 'it' ? { C: 'Do', Eb: 'Mib', Bb: 'Sib', F: 'Fa' } : { C: 'C', Eb: 'E♭', Bb: 'B♭', F: 'F' })[
+          st.from
+        ],
+      ) +
+      '<svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="→"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' +
+      esc(T(SAX[st.sax].s));
+    tunerUi();
     kbRender();
     render();
     keyRender();
@@ -2705,7 +2748,16 @@
     return (sr * k) / (t + (den ? (a - c) / (2 * den) : 0));
   }
   const tn = { on: false };
+  /* a point on the dial: c cents (±50) at radius r around the needle's pivot */
+  const tpt = (c, r) => {
+    const a = ((c * 1.1 - 90) * Math.PI) / 180;
+    return `${(150 + r * Math.cos(a)).toFixed(1)} ${(158 + r * Math.sin(a)).toFixed(1)}`;
+  };
+  const tarc = (c0, c1, r) => `M${tpt(c0, r)}A${r} ${r} 0 0 1 ${tpt(c1, r)}`;
   $('tscale').innerHTML =
+    '<defs><linearGradient id="tarc" x1="0" x2="1"><stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s0"/></linearGradient>' +
+    '<filter id="tglow" filterUnits="userSpaceOnUse" x="0" y="-20" width="300" height="200"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
+    `<path class="arc" d="${tarc(-50, 50, 146)}"/><path class="glow" filter="url(#tglow)" d="${tarc(-5, 5, 146)}"/><path class="zone" d="${tarc(-5, 5, 146)}"/>` +
     Array.from({ length: 21 }, (_, i) => {
       const c = (i - 10) * 5,
         a = ((c * 1.1 - 90) * Math.PI) / 180,
@@ -2715,9 +2767,19 @@
       return `<line x1="${(150 + r1 * Math.cos(a)).toFixed(1)}" y1="${(158 + r1 * Math.sin(a)).toFixed(1)}" x2="${(150 + r2 * Math.cos(a)).toFixed(1)}" y2="${(158 + r2 * Math.sin(a)).toFixed(1)}" class="${c === 0 ? 'z' : big ? 'b' : ''}"/>${big && c ? `<text x="${(150 + 108 * Math.cos(a)).toFixed(1)}" y="${(162 + 108 * Math.sin(a)).toFixed(1)}">${c > 0 ? '+' + c : c}</text>` : ''}`;
     }).join('') +
     '<g class="needle" id="tneedle"><line x1="150" y1="158" x2="150" y2="30"/><circle cx="150" cy="158" r="7"/></g>';
+  /* the black keys as players read them: C♯ E♭ F♯ A♭ B♭ on B♭, E♭ and F instruments, sharps on C instruments */
+  const USUAL = [0, 1, 0, -1, 0, 0, 1, 0, -1, 0, -1, 0];
+  const tunerName = (pc) => simple(pc, SAX[st.sax].k === 'C' ? 1 : USUAL[pc] || 1);
+  /* screen readers hear the note only when it changes, not the 20 readings a second */
+  function tunerSay(s) {
+    if (s === tn.said) return;
+    tn.said = s;
+    $('tsay').textContent = s;
+  }
   function tunerShow(f) {
     const dial = $('tdial');
     if (!f) {
+      tunerSay('');
       dial.classList.remove('ok', 'live');
       $('tnote').textContent = '–';
       $('tcents').textContent = tn.on ? T('Suona una nota…') : ' ';
@@ -2728,10 +2790,11 @@
       m = Math.round(mc),
       cents = Math.round((mc - m) * 100),
       w = m - SAX[st.sax].snd,
-      n = simple(((w % 12) + 12) % 12, 1),
-      concert = simple(((m % 12) + 12) % 12, 1),
+      n = tunerName(((w % 12) + 12) % 12),
+      concert = tunerName(((m % 12) + 12) % 12),
       same = SAX[st.sax].snd % 12 === 0;
     $('tnote').innerHTML = `${esc(nm(n))}<sub>${Math.floor(w / 12) - 1}</sub>`;
+    tunerSay(nm(n) + (Math.floor(w / 12) - 1));
     $('tcents').textContent =
       (Math.abs(cents) < 5
         ? T('intonato')
@@ -2768,11 +2831,13 @@
       );
       return;
     }
+    setSession('play-and-record');
     try {
       tn.stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch (e) {
+      setSession('playback');
       msg.textContent = T(
         e.name === 'NotFoundError'
           ? 'Nessun microfono trovato.'
@@ -2799,13 +2864,45 @@
     clearTimeout(tn.timer);
     tn.src.disconnect();
     tn.stream.getTracks().forEach((t) => t.stop());
+    setSession('playback');
     tunerUi();
     tunerShow(0);
   }
   function tunerUi() {
     $('tmic').textContent = T(tn.on ? "Ferma l'accordatore" : "Avvia l'accordatore");
     $('refv').innerHTML = `${st.ref}<small>Hz</small>`;
+    const p = refPc();
+    $('trefn').innerHTML = REFS.map(
+      (pc) => `<button data-v="${pc}" aria-pressed="${pc === p}">${esc(nm(simple(pc, -1)))}</button>`,
+    ).join('');
   }
+  /* the reference note, written for the instrument: saxophones tune on their G, the others on A;
+     each instrument remembers its own choice */
+  const REFS = [10, 0, 2, 3, 5, 7, 9];
+  function refPc() {
+    const v = st.refn[st.sax];
+    return REFS.includes(v) ? v : ['alto', 'bari', 'tenor', 'sop'].includes(st.sax) ? 7 : 9;
+  }
+  /* as it sounds: the written note above middle C, moved by octaves into the instrument's range, at the chosen A */
+  function refMidi() {
+    let m = 60 + refPc() + SAX[st.sax].snd;
+    const [lo, hi] = st.tone === 'piano' ? [48, 84] : RANGE[st.sax] || [52, 86];
+    while (m > hi - 4) m -= 12;
+    while (m < lo) m += 12;
+    return m + 12 * Math.log2(st.ref / 440);
+  }
+  function playRef() {
+    ac();
+    voice(refMidi(), ctx.currentTime + 0.05, 2, 0.35);
+  }
+  $('trefn').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    st.refn = { ...st.refn, [st.sax]: Number(b.dataset.v) };
+    tunerUi();
+    save();
+    playRef();
+  };
   $('tmic').onclick = () => (tn.on ? tunerStop() : tunerStart());
   const setRef = (v) => {
     st.ref = Math.max(415, Math.min(466, v));
@@ -2814,11 +2911,7 @@
   };
   $('refm').onclick = () => setRef(st.ref - 1);
   $('refp').onclick = () => setRef(st.ref + 1);
-  $('tref').onclick = () => {
-    ac();
-    const down = st.tone === 'piano' ? 0 : { bass: -24, cello: -12, bari: -12, tbn: -12 }[st.sax] || 0;
-    voice(69 + 12 * Math.log2(st.ref / 440) + down, ctx.currentTime + 0.05, 2, 0.35);
-  };
+  $('tref').onclick = playRef;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) tunerStop();
   });
@@ -2833,13 +2926,29 @@
   function route() {
     const v = curView();
     VIEWS.forEach((x) => ($('v-' + x).hidden = x !== v));
+    document.body.classList.remove('bars-off');
     if (v !== 'accordatore') tunerStop();
+    else if (eng) stop(); /* the microphone would hear the app's own playback */
     $('tabs')
       .querySelectorAll('button')
       .forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     fitQ();
   }
   window.addEventListener('resize', fitQ);
+  /* phones: the tab bar slides away while you scroll down and comes back as soon as you scroll up */
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY,
+        d = y - lastY;
+      if (Math.abs(d) < 6) return;
+      document.body.classList.toggle('bars-off', d > 0 && y > 120);
+      lastY = y;
+    },
+    { passive: true },
+  );
+  $('tabs').addEventListener('focusin', () => document.body.classList.remove('bars-off'));
   $('tabs').onclick = (e) => {
     const b = e.target.closest('button');
     if (b) {
@@ -2895,7 +3004,19 @@
   route();
   ui();
   /* hooks for the automated tests in tests/ */
-  window.__tonica = { chart, timeline, chord, cards: () => cards, st, pitchOf };
+  window.__tonica = {
+    chart,
+    timeline,
+    chord,
+    cards: () => cards,
+    st,
+    pitchOf,
+    tunerShow,
+    refMidi,
+    sounding,
+    bassPlan,
+    audio: () => (ac(), { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }),
+  };
   /* installable app (PWA) */
   let deferredInstall = null;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

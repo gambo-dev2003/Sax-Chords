@@ -1,11 +1,12 @@
 {
   "name": "tonica",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
-  "description": "Accordi, scale, tonalità, trasporto e metronomo per ogni strumento",
+  "description": "Accordi, scale, tonalità, trasporto, metronomo e accordatore per ogni strumento",
   "scripts": {
     "test": "node tests/run.js",
-    "single": "node tools/single-file.js"
+    "single": "node tools/single-file.js",
+    "screenshots": "node tools/screenshots.js"
   },
   "devDependencies": {
     "playwright": "^1.48.2"

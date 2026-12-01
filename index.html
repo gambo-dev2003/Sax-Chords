@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Tonica</title>
-    <meta name="description" content="Tonica: accordi, scale, trasporto e metronomo per ogni strumento." />
+    <meta
+      name="description"
+      content="Tonica: accordi, scale, trasporto, metronomo e accordatore per ogni strumento."
+    />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -465,10 +468,11 @@
           <div class="tuner">
             <div class="tdial" id="tdial">
               <svg class="tscale" id="tscale" viewBox="0 0 300 170" aria-hidden="true"></svg>
-              <div class="tread" aria-live="polite">
+              <div class="tread">
                 <div class="tnote" id="tnote">–</div>
                 <div class="tcents" id="tcents">&nbsp;</div>
               </div>
+              <div class="srtxt" id="tsay" aria-live="polite" aria-atomic="true"></div>
             </div>
             <div>
               <h2>Accordatore</h2>
@@ -486,6 +490,10 @@
                   </div>
                   <button class="chip" id="tref">Suona la nota di riferimento</button>
                 </div>
+              </div>
+              <div style="margin-top: 14px">
+                <span class="lab">Nota di riferimento <span class="sub">· scritta per il tuo strumento</span></span>
+                <div class="seg" id="trefn"></div>
               </div>
               <p class="note">
                 Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non

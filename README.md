@@ -1,6 +1,6 @@
 # Tonica
 
-**Accordi, scale, tonalità, trasporto e metronomo per ogni strumento.** Interfaccia in italiano e inglese.
+**Accordi, scale, tonalità, trasporto, metronomo e accordatore per ogni strumento.** Interfaccia in italiano e inglese.
 
 Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già trasposte per il tuo strumento, con pentagramma, diteggiature e scale per improvvisare.
 
@@ -9,7 +9,7 @@ Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già t
 - **Diagrammi**: tastiera per il piano; per chitarra e basso tre diteggiature suonabili in posizioni diverse più tutte le note sul manico; prima posizione per gli archi.
 - **Scrittura da partitura**: `|` stanghetta, `/` tieni l'accordo, `%` ripeti, `N.C.` pausa, `|: … :|` ritornello e `x3` per il numero di ripetizioni. Esempio: `|: Dm7 / G7 / | Cmaj7 :| x2 N.C. | %`.
 - **Riproduzione**: ogni strumento con il suo timbro (sax, chitarra e basso pizzicati, archi, ottoni, flauto, clarinetto, pianoforte), oppure sempre pianoforte dalle impostazioni; riverbero, a tempo, con o senza click; schermo sempre acceso mentre suona.
-- **Accordatore**: dal microfono, mostra la nota già scritta per il tuo strumento, i centesimi di scarto e la frequenza; La di riferimento regolabile (415–466 Hz) e nota di riferimento da ascoltare.
+- **Accordatore**: dal microfono, mostra la nota già scritta per il tuo strumento (con le alterazioni abituali: Fa♯, Do♯, Si♭, Mi♭, La♭ sugli strumenti traspositori), i centesimi di scarto e la frequenza; La di riferimento regolabile (415–466 Hz) e nota di riferimento da ascoltare a scelta (Sol per i sax, La per gli altri strumenti, modificabile).
 - **Brani**: salvati sul dispositivo, condivisibili con un link, esportabili e importabili come file (backup); «Annulla» dopo un'eliminazione.
 - **Tonalità**: tonalità e armatura per il tuo strumento e accordi della tonalità.
 - **Scale**: 31 scale su qualsiasi tonica.
@@ -29,7 +29,7 @@ Poi apri l'indirizzo con Chrome su Android → menu ⋮ → **Installa app**: To
 1. Pubblica l'app su un indirizzo `https://` (vedi sopra).
 2. Su [PWABuilder](https://www.pwabuilder.com) inserisci l'indirizzo e scarica il pacchetto Android. PWABuilder genera anche il file `assetlinks.json`: va messo in `.well-known/assetlinks.json` sul sito, altrimenti l'app mostra la barra dell'indirizzo.
 3. In Google Play Console crea l'app come **a pagamento** e carica il pacchetto.
-4. Per la scheda dello store usa i file in `store/`: `play-icon-512.png`, `feature-graphic.png` (1024×500) e gli screenshot (1080×1920, in italiano e inglese). Come informativa sulla privacy indica l'indirizzo di `privacy.html`, dopo aver inserito il tuo indirizzo email al posto di `[il tuo indirizzo email]`.
+4. Per la scheda dello store usa i file in `store/`: `play-icon-512.png`, `feature-graphic.png` (1024×500) e gli screenshot (1080×1920, in italiano e inglese). Come informativa sulla privacy indica l'indirizzo di `privacy.html`.
 
 Il codice di una web app è sempre leggibile da chi la apre nel browser: la protezione vera è vendere il pacchetto sul Play Store e non pubblicizzare l'indirizzo web.
 
@@ -47,5 +47,7 @@ Il codice di una web app è sempre leggibile da chi la apre nel browser: la prot
 | `tests/run.js` | Test automatici |
 
 **Test:** `npm install`, `npx playwright install chromium`, poi `npm test`. Controlla trasposizione, accordi, sintassi della partitura, tonalità, diteggiature, riproduzione, brani, inglese e funzionamento offline.
+
+**Screenshot dello store:** `npm run screenshots` rigenera i 14 screenshot in `store/` (7 in italiano e 7 in inglese) dall'app vera.
 
 **Nuova versione:** aggiorna `APP_VERSION` in `app.js` e `VERSION` in `sw.js`; chi ha l'app installata vede «Nuova versione disponibile · Aggiorna».

@@ -75,6 +75,18 @@
   --toast-act: #f4ae45;
   --hero: linear-gradient(160deg, #fde6c4, #fdf5e9 70%);
   --hero-line: #f0d2a2;
+  /* polished brass for what plays, a lit top edge for every surface, a recess for every track */
+  --brass: linear-gradient(180deg, #f8c977 0%, #eb9b36 48%, #d07a1e 100%);
+  --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(122, 58, 0, 0.2);
+  --surface-hi: #ffffff;
+  --surface-lo: #fdfbf7;
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --inset: inset 0 1px 2px rgba(60, 40, 10, 0.1);
+  --key-edge: inset 0 -2px 0 rgba(60, 40, 10, 0.09);
+  --ring: rgba(232, 150, 47, 0.42);
+  --grain-op: 0.045;
+  --shade: rgba(140, 90, 20, 0.08);
+  --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23946a2c' stroke-opacity='.13' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -115,6 +127,17 @@
     --toast-act: #96500a;
     --hero: linear-gradient(160deg, rgba(244, 174, 69, 0.2), rgba(244, 174, 69, 0.04) 70%);
     --hero-line: rgba(244, 174, 69, 0.26);
+    --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
+    --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
+    --surface-hi: #1a1b20;
+    --surface-lo: #141519;
+    --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+    --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
+    --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+    --ring: rgba(244, 174, 69, 0.5);
+    --grain-op: 0.06;
+    --shade: rgba(0, 0, 0, 0.32);
+    --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23f4ae45' stroke-opacity='.085' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 :root[data-theme='dark'] {
@@ -155,6 +178,17 @@
   --toast-act: #96500a;
   --hero: linear-gradient(160deg, rgba(244, 174, 69, 0.2), rgba(244, 174, 69, 0.04) 70%);
   --hero-line: rgba(244, 174, 69, 0.26);
+  --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
+  --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
+  --surface-hi: #1a1b20;
+  --surface-lo: #141519;
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
+  --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+  --ring: rgba(244, 174, 69, 0.5);
+  --grain-op: 0.06;
+  --shade: rgba(0, 0, 0, 0.32);
+  --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23f4ae45' stroke-opacity='.085' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ---------- base ---------- */
@@ -170,8 +204,12 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
+  /* a brass spotlight from above and a stave drawn across the top of the page */
   background:
+    var(--staff-art) 50% -36px / 1800px 300px no-repeat,
     radial-gradient(1100px 520px at 50% -160px, var(--glow), transparent 70%) no-repeat,
+    radial-gradient(700px 500px at 100% 100%, color-mix(in srgb, var(--glow) 50%, transparent), transparent 70%) fixed
+      no-repeat,
     var(--bg);
   font:
     500 16px/1.5 'Plus Jakarta Sans',
@@ -183,7 +221,26 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* film grain over everything: paper by day, a velvet stage by night */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain-op);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+html {
+  scrollbar-color: var(--surface-3) transparent;
+}
 .wrap {
+  position: relative;
+  z-index: 1;
   max-width: 1240px;
   margin: 0 auto;
   padding: env(safe-area-inset-top) max(3vw, 14px, env(safe-area-inset-right)) 48px
@@ -197,34 +254,38 @@ button {
   color: inherit;
   cursor: pointer;
   transition:
-    background-color 0.15s,
-    color 0.15s,
-    box-shadow 0.15s,
-    transform 0.1s;
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.18s,
+    filter 0.18s,
+    transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 button:active {
   transform: scale(0.96);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 h2 {
   margin: 0;
-  font-size: clamp(24px, 3vw, 30px);
+  font-size: clamp(25px, 3vw, 31px);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 .muted {
   color: var(--mute);
+  text-wrap: pretty;
 }
 .glass {
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
   border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
+  border-radius: 26px;
+  box-shadow:
+    var(--rim),
+    var(--shadow);
 }
 .panel {
   padding: clamp(16px, 2.6vw, 28px);
@@ -251,12 +312,15 @@ h2 {
   flex: none;
   display: block;
   border-radius: 10px;
-  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--line),
+    0 8px 24px -10px var(--ring);
 }
 .ttl {
   font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -278,21 +342,31 @@ h2 {
   padding: 0 14px 0 13px;
   border: 1px solid var(--line);
   border-radius: 99px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
+  box-shadow:
+    var(--rim),
+    var(--shadow);
   font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .inst .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brass);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 10px var(--ring);
 }
 .inst svg {
   color: var(--mute);
+}
+.inst .arr {
+  margin: 0 5px;
+  vertical-align: -2px;
+  color: var(--accent-ink);
 }
 .tabs {
   display: flex;
@@ -301,6 +375,7 @@ h2 {
   border-radius: 99px;
   background: var(--surface-2);
   border: 1px solid var(--line);
+  box-shadow: var(--inset);
 }
 .tabs button {
   display: flex;
@@ -325,10 +400,13 @@ h2 {
 .tabs button[aria-current='page'] {
   background: var(--seg-on);
   color: var(--ink);
-  box-shadow: var(--seg-shadow);
+  box-shadow:
+    var(--rim),
+    var(--seg-shadow);
 }
 .tabs button[aria-current='page'] svg {
   color: var(--accent-ink);
+  filter: drop-shadow(0 0 6px var(--ring));
 }
 @media (min-width: 761px) {
   .appbar {
@@ -385,9 +463,11 @@ h2 {
     padding: 6px;
     border-radius: 24px;
     background: var(--bar);
-    -webkit-backdrop-filter: blur(20px) saturate(1.5);
-    backdrop-filter: blur(20px) saturate(1.5);
-    box-shadow: var(--shadow-lg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow:
+      var(--rim),
+      var(--shadow-lg);
   }
   .tabs button {
     flex: 1;
@@ -411,6 +491,15 @@ h2 {
   }
   .tabs button[aria-current='page'] svg {
     background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+    filter: none;
+  }
+  /* scrolling down hides the tab bar; the transport drops into its place */
+  .tabs {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bars-off .tabs {
+    transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom)));
   }
   body {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -423,9 +512,22 @@ h2 {
   margin: 0 0 8px 2px;
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
+}
+/* a short brass rule before every section label, like a cue mark on a part */
+.lab::before,
+.sh::before,
+.grp h3::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  margin: 0 7px 0 0;
+  border-radius: 2px;
+  background: var(--brass);
+  vertical-align: 0.3em;
 }
 .lab .sub,
 .lab span {
@@ -443,8 +545,9 @@ h2 {
   display: flex;
   gap: 2px;
   padding: 3px;
-  border-radius: 13px;
+  border-radius: 14px;
   background: var(--surface-2);
+  box-shadow: var(--inset);
 }
 .seg button {
   flex: 1;
@@ -460,7 +563,9 @@ h2 {
 .seg button[aria-pressed='true'] {
   background: var(--seg-on);
   color: var(--ink);
-  box-shadow: var(--seg-shadow);
+  box-shadow:
+    var(--rim),
+    var(--seg-shadow);
 }
 select,
 input[type='text'],
@@ -472,6 +577,7 @@ input:not([type]) {
   border: 1px solid transparent;
   border-radius: 14px;
   background: var(--surface-2);
+  box-shadow: var(--inset);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -487,7 +593,9 @@ input:focus {
   outline: none;
   border-color: var(--accent);
   background: var(--surface);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  box-shadow:
+    0 0 0 4px var(--accent-soft),
+    0 8px 24px -12px var(--ring);
 }
 select {
   appearance: none;
@@ -524,6 +632,7 @@ input::placeholder {
 .chip.on {
   background: var(--sel);
   color: var(--onsel);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
 }
 .chip .v {
   font-weight: 500;
@@ -538,8 +647,13 @@ input::placeholder {
   border: 0;
   border-radius: 50%;
   background: var(--surface-2);
+  box-shadow:
+    var(--rim),
+    var(--key-edge);
 }
+/* polished brass: a lit top edge, a darker lip, a warm glow under it */
 .prim {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -547,13 +661,18 @@ input::placeholder {
   min-height: 48px;
   padding: 0 22px;
   border: 0;
-  border-radius: 14px;
-  background: var(--accent);
+  border-radius: 15px;
+  background: var(--brass);
   color: var(--onaccent);
   font-weight: 800;
-  box-shadow: var(--glowsh);
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    var(--brass-hi),
+    var(--glowsh);
 }
 .pbtn {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
@@ -561,13 +680,32 @@ input::placeholder {
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--brass);
   color: var(--onaccent);
-  box-shadow: var(--glowsh);
+  box-shadow:
+    var(--brass-hi),
+    var(--glowsh);
+}
+/* the big play keys look like a sax key cup: a pearl inside a brass ring */
+.pbtn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.pbtn svg {
+  position: relative;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.3));
 }
 .pbtn.xl {
-  width: 72px;
-  height: 72px;
+  width: 76px;
+  height: 76px;
+}
+.pbtn.xl::before {
+  inset: 6px;
 }
 .pbtn.xl svg {
   width: 26px;
@@ -596,6 +734,7 @@ input::placeholder {
   border: 0;
   border-radius: 99px;
   background: var(--surface-3);
+  box-shadow: var(--inset);
 }
 .sw::after {
   content: '';
@@ -605,12 +744,17 @@ input::placeholder {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.4, 1);
+  background: linear-gradient(180deg, #ffffff, #ece8e1);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.26s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .sw[aria-checked='true'] {
-  background: var(--accent);
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 4px 14px -6px var(--ring);
 }
 .sw[aria-checked='true']::after {
   transform: translateX(20px);
@@ -626,11 +770,73 @@ input::placeholder {
   font-size: 15px;
   font-weight: 600;
 }
+/* sliders: a recessed groove filled with brass up to a polished knob (--p is set by the app) */
 input[type='range'] {
+  --p: 50%;
   width: 100%;
   min-height: 44px;
   margin: 0;
-  accent-color: var(--accent);
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 99px;
+  background:
+    linear-gradient(90deg, #f8c977, var(--accent)) 0 / var(--p) 100% no-repeat,
+    var(--surface-3);
+  box-shadow: var(--inset);
+}
+input[type='range']::-moz-range-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  box-shadow: var(--inset);
+}
+input[type='range']::-moz-range-progress {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f8c977, var(--accent));
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 0 0 5px var(--accent-soft),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.18s;
+}
+input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 0 0 5px var(--accent-soft),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+}
+input[type='range']:active::-webkit-slider-thumb {
+  box-shadow:
+    var(--brass-hi),
+    0 0 0 9px var(--accent-soft),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+}
+input[type='range']:focus {
+  outline: none;
+}
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ---------- chords: editor ---------- */
@@ -641,8 +847,16 @@ input[type='range'] {
   gap: 8px;
   margin-bottom: 10px;
 }
+.edhead {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
 .edhead .lab {
   margin: 0 0 0 2px;
+  white-space: nowrap;
+}
+.edhead .tools {
+  margin-left: auto;
 }
 .tools {
   display: flex;
@@ -686,10 +900,12 @@ input[type='range'] {
   display: grid;
   min-width: 210px;
   padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
   background: var(--solid);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    var(--rim),
+    var(--shadow-lg);
 }
 .pop button {
   display: flex;
@@ -717,14 +933,16 @@ input[type='range'] {
   max-height: 168px;
   padding: 16px 58px 16px 20px;
   border: 1px solid transparent;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--surface-2);
+  box-shadow: var(--inset);
   color: var(--ink);
+  caret-color: var(--accent);
   font: inherit;
   font-size: 23px;
   font-weight: 800;
   line-height: 30px;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   resize: none;
   field-sizing: content;
   transition:
@@ -755,16 +973,33 @@ input[type='range'] {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
+/* keycaps: a lit top, a darker lip, and they sink a pixel when pressed */
 .kb button {
   min-height: 46px;
   padding: 0 4px;
   border: 0;
-  border-radius: 12px;
-  background: var(--surface-2);
+  border-radius: 13px;
+  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
+  box-shadow:
+    var(--rim),
+    var(--key-edge);
   font-size: 16px;
   font-weight: 800;
 }
+.kb button:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: var(--inset);
+}
+.kb .roots button {
+  font-size: 16.5px;
+  letter-spacing: -0.01em;
+}
+/* chord qualities: two rows that scroll sideways, so the cut-off edge of both rows shows there are more */
 .kb .q {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, 46px);
+  grid-auto-columns: max-content;
   padding-left: 0;
 }
 .kb .q button {
@@ -795,6 +1030,7 @@ input[type='range'] {
 .kb button.acc[aria-pressed='true'] {
   background: var(--accent-soft);
   color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .lib-row {
   display: grid;
@@ -871,11 +1107,13 @@ input[type='range'] {
   gap: 8px;
   margin-bottom: 16px;
   padding: 7px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--bar);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
-  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow:
+    var(--rim),
+    var(--shadow-lg);
 }
 .transport .hscroll {
   flex: 1;
@@ -893,8 +1131,11 @@ input[type='range'] {
   letter-spacing: -0.01em;
 }
 .transport .hscroll button.now {
-  background: var(--accent);
+  background: var(--brass);
   color: var(--onaccent);
+  box-shadow:
+    var(--brass-hi),
+    0 6px 16px -8px var(--ring);
 }
 .transport .hscroll .bar {
   flex: none;
@@ -921,8 +1162,9 @@ input[type='range'] {
   display: flex;
   align-items: center;
   padding: 3px;
-  border-radius: 13px;
+  border-radius: 14px;
   background: var(--surface-2);
+  box-shadow: var(--inset);
 }
 .tempo button {
   width: 32px;
@@ -958,6 +1200,7 @@ input[type='range'] {
 .loop[aria-pressed='true'] {
   background: var(--accent-soft);
   color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 @media (max-width: 760px) {
   #v-accordi {
@@ -973,6 +1216,10 @@ input[type='range'] {
     padding: 6px;
     border-radius: 22px;
     border: 1px solid var(--line);
+    transition: bottom 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bars-off .transport {
+    bottom: calc(10px + env(safe-area-inset-bottom));
   }
   .transport .pbtn {
     width: 44px;
@@ -1017,12 +1264,6 @@ input[type='range'] {
     scrollbar-width: thin;
     margin-bottom: 0;
   }
-  .kb .q {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(2, 46px);
-    grid-auto-columns: max-content;
-  }
 }
 .tools .tbtn span {
   display: none;
@@ -1050,17 +1291,35 @@ input[type='range'] {
   align-items: start;
 }
 .card {
-  padding: 20px 20px 16px;
+  position: relative;
+  padding: 22px 22px 18px;
   scroll-margin-top: 92px;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
 }
+/* the card that is sounding: brass edge, warm glow, and a brass rule across its top */
 .card.now {
   border-color: var(--accent);
   box-shadow:
+    var(--rim),
     0 0 0 1px var(--accent),
-    var(--glowsh);
+    0 18px 44px -18px var(--ring);
+}
+.card.now::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--brass);
+  box-shadow: 0 2px 12px var(--ring);
+}
+.card.now .to {
+  color: var(--accent-ink);
 }
 .hd {
   display: flex;
@@ -1070,18 +1329,20 @@ input[type='range'] {
 .orig {
   display: inline-block;
   margin-bottom: 8px;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 99px;
   background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
   font-size: 12px;
   font-weight: 700;
   color: var(--mute);
 }
 .to {
-  font-size: clamp(38px, 4vw, 46px);
+  font-size: clamp(40px, 4.2vw, 50px);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
+  transition: color 0.25s;
 }
 .cs sup {
   margin-left: 0.03em;
@@ -1098,11 +1359,13 @@ input[type='range'] {
 }
 .hd .ibtn {
   margin-left: auto;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   background: var(--accent-soft);
   color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
+/* the staff sits on a sheet of manuscript paper set into the card */
 svg.staff {
   display: block;
   width: 100%;
@@ -1110,8 +1373,11 @@ svg.staff {
   max-height: 150px;
   margin: 16px 0 12px;
   padding: 8px 6px;
-  border-radius: 16px;
-  background: var(--surface-2);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--surface-3) 45%, transparent), transparent 70%),
+    var(--surface-2);
+  box-shadow: var(--inset);
 }
 .rng {
   margin: -6px 0 12px;
@@ -1126,9 +1392,10 @@ svg.staff {
   gap: 6px;
 }
 .tone {
-  padding: 8px 4px 7px;
-  border-radius: 12px;
+  padding: 9px 4px 8px;
+  border-radius: 14px;
   background: var(--surface-2);
+  box-shadow: var(--rim);
   text-align: center;
 }
 .tone b {
@@ -1143,7 +1410,8 @@ svg.staff {
   color: var(--mute);
 }
 .tone.r {
-  background: var(--accent-soft);
+  background: linear-gradient(180deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 40%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 .tone.r b,
 .tone.r span {
@@ -1158,7 +1426,7 @@ svg.staff {
   margin: 0 0 4px 2px;
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -1204,6 +1472,7 @@ svg.staff {
   padding: 2px 8px;
   border-radius: 99px;
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--accent-ink);
   font-size: 10px;
   font-weight: 800;
@@ -1218,10 +1487,11 @@ svg.staff {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 42px;
   margin-top: 8px;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface-2);
+  box-shadow: var(--rim);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--mute);
@@ -1262,9 +1532,11 @@ details[open] > summary .ar {
 }
 .note {
   margin: 14px 0 0;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: var(--surface-2);
+  padding: 13px 16px 13px 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 14px / 3px calc(100% - 28px) no-repeat,
+    var(--surface-2);
   font-size: 13px;
   line-height: 1.55;
   color: var(--mute);
@@ -1274,8 +1546,9 @@ details[open] > summary .ar {
 .cd {
   margin: 0 0 12px;
   padding: 12px 10px 8px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface-2);
+  box-shadow: var(--inset);
 }
 .cd svg {
   display: block;
@@ -1405,11 +1678,31 @@ details[open] > summary .ar {
 .keyrow > div > .muted {
   margin: 0 0 12px;
 }
+/* the answer card: brass-tinted, with a large treble clef engraved in its corner */
 .keyres {
-  padding: 22px 22px 20px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 24px 24px 22px;
   border: 1px solid var(--hero-line);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--hero);
+  box-shadow:
+    var(--rim),
+    0 22px 48px -26px var(--ring);
+}
+.keyres::after {
+  content: '\1D11E';
+  position: absolute;
+  z-index: -1;
+  right: -6px;
+  bottom: -58px;
+  font:
+    400 190px/1 'Noto Music',
+    serif;
+  color: var(--accent);
+  opacity: 0.11;
+  pointer-events: none;
 }
 .kfrom {
   margin: 0;
@@ -1419,10 +1712,10 @@ details[open] > summary .ar {
 }
 .big {
   margin-top: 6px;
-  font-size: clamp(34px, 4.6vw, 46px);
+  font-size: clamp(36px, 4.8vw, 50px);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
 .big small {
   font-size: 15px;
@@ -1465,8 +1758,11 @@ details[open] > summary .ar {
 .dia button {
   padding: 12px 4px 10px;
   border: 0;
-  border-radius: 16px;
-  background: var(--surface-2);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
+  box-shadow:
+    var(--rim),
+    var(--key-edge);
   text-align: center;
 }
 .dia em {
@@ -1510,11 +1806,14 @@ details[open] > summary .ar {
   margin: 18px 0 12px;
 }
 .rootsel button {
-  min-height: 44px;
+  min-height: 46px;
   padding: 0 2px;
   border: 0;
-  border-radius: 12px;
-  background: var(--surface-2);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
+  box-shadow:
+    var(--rim),
+    var(--key-edge);
   font-size: 15px;
   font-weight: 750;
   white-space: nowrap;
@@ -1522,6 +1821,7 @@ details[open] > summary .ar {
 .rootsel button[aria-pressed='true'] {
   background: var(--sel);
   color: var(--onsel);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
 }
 .lib {
   columns: 3 300px;
@@ -1531,15 +1831,16 @@ details[open] > summary .ar {
 .grp {
   break-inside: avoid;
   margin-bottom: 14px;
-  padding: 14px 16px 6px;
-  border-radius: 18px;
+  padding: 16px 18px 8px;
+  border-radius: 20px;
   background: var(--surface-2);
+  box-shadow: var(--rim);
 }
 .grp h3 {
   margin: 0 2px 2px;
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -1569,15 +1870,52 @@ details[open] > summary .ar {
   margin: 0 auto;
   border-radius: 50%;
   text-align: center;
-  background: radial-gradient(circle at 50% 30%, var(--surface), var(--surface-2) 70%);
+  background:
+    radial-gradient(circle at 50% 28%, var(--surface-hi), var(--surface-2) 72%),
+    var(--surface-2);
   border: 1px solid var(--line);
   box-shadow:
-    inset 0 0 0 10px var(--surface-2),
-    inset 0 0 0 11px var(--line),
+    inset 0 0 0 12px var(--surface-2),
+    inset 0 0 0 13px var(--line),
+    inset 0 18px 40px -20px rgba(255, 255, 255, 0.08),
+    0 30px 60px -30px rgba(0, 0, 0, 0.55),
     var(--shadow);
+}
+/* a brushed brass bezel catching the light */
+.dial::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    #b8742a,
+    #ffe2a6 12%,
+    #e7a443 25%,
+    #8c5a1f 42%,
+    #f4ae45 60%,
+    #ffe9bd 72%,
+    #c98530 86%,
+    #b8742a
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.8;
+  pointer-events: none;
 }
 .dial > div {
   position: relative;
+}
+@media (min-width: 761px) {
+  /* the dial stays in sight while the settings beside it scroll */
+  .metro > div:first-child {
+    position: sticky;
+    top: 24px;
+  }
 }
 .dial .bezel {
   position: absolute;
@@ -1589,11 +1927,15 @@ details[open] > summary .ar {
   pointer-events: none;
 }
 .dial .n {
-  font-size: clamp(76px, 11vw, 104px);
+  font-size: clamp(80px, 11vw, 110px);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--ink) 55%, color-mix(in srgb, var(--ink) 62%, var(--mute)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .dial .nm {
   margin-top: 4px;
@@ -1602,15 +1944,16 @@ details[open] > summary .ar {
   color: var(--mute);
 }
 .dial.pulse {
-  animation: pulse 0.2s ease-out;
+  animation: pulse 0.24s ease-out;
 }
 @keyframes pulse {
   from {
     box-shadow:
-      inset 0 0 0 10px var(--surface-2),
-      inset 0 0 0 11px var(--accent),
-      0 0 0 6px var(--accent-soft),
-      var(--shadow);
+      inset 0 0 0 12px var(--surface-2),
+      inset 0 0 0 13px var(--accent),
+      inset 0 0 40px -10px var(--ring),
+      0 0 0 8px var(--accent-soft),
+      0 0 50px -6px var(--ring);
   }
 }
 .dots {
@@ -1628,8 +1971,10 @@ details[open] > summary .ar {
   height: 12px;
   border-radius: 50%;
   background: var(--surface-3);
+  box-shadow: var(--inset);
   transition:
     background-color 0.08s,
+    box-shadow 0.08s,
     transform 0.08s;
 }
 .dots i.gs {
@@ -1641,8 +1986,11 @@ details[open] > summary .ar {
   box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 .dots i.on {
-  background: var(--accent);
-  transform: scale(1.25);
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 0 12px var(--ring);
+  transform: scale(1.3);
 }
 .dots .gap {
   width: 4px;
@@ -1671,10 +2019,13 @@ details[open] > summary .ar {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  min-height: 48px;
+  min-height: 50px;
   border: 0;
-  border-radius: 12px;
-  background: var(--surface-2);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
+  box-shadow:
+    var(--rim),
+    var(--key-edge);
   font-size: 15px;
   font-weight: 800;
   line-height: 1;
@@ -1687,6 +2038,7 @@ details[open] > summary .ar {
 .sigs button[aria-pressed='true'] {
   background: var(--sel);
   color: var(--onsel);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
 }
 .sigs button[aria-pressed='true'] small {
   color: inherit;
@@ -1773,6 +2125,8 @@ details[open] > summary .ar {
   justify-content: center;
   padding: 12px;
   background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .sheet {
   display: grid;
@@ -1785,8 +2139,31 @@ details[open] > summary .ar {
   border-radius: 26px;
 }
 :root .scrim .sheet.glass {
-  background: var(--solid);
-  box-shadow: var(--shadow-lg);
+  position: relative;
+  background:
+    var(--staff-art) 50% -70px / 1100px 183px no-repeat,
+    var(--solid);
+  border-color: var(--line-2);
+  box-shadow:
+    var(--rim),
+    var(--shadow-lg);
+}
+@media (max-width: 760px) {
+  /* a grab handle, as on any bottom sheet */
+  :root .scrim .sheet.glass {
+    padding-top: 30px;
+  }
+  .sheet::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 99px;
+    background: var(--line-2);
+  }
 }
 .sheet h2 {
   font-size: 24px;
@@ -1804,8 +2181,9 @@ details[open] > summary .ar {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--accent-soft);
+  border-radius: 18px;
+  background: var(--hero);
+  box-shadow: inset 0 0 0 1px var(--hero-line);
 }
 .appbox b {
   display: block;
@@ -1841,10 +2219,12 @@ details[open] > summary .ar {
   max-width: calc(100vw - 32px);
   padding: 12px 18px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--toast-bg);
   color: var(--toast-ink);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    var(--shadow-lg);
   font-size: 14px;
   font-weight: 700;
   opacity: 0;
@@ -1934,7 +2314,22 @@ details[open] > summary .ar {
   .hd .ibtn:hover,
   .prim:hover,
   .pbtn:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.07) saturate(1.05);
+  }
+  .prim:hover,
+  .pbtn:hover {
+    box-shadow:
+      var(--brass-hi),
+      0 10px 30px -8px var(--ring);
+  }
+  .card:not(.now):hover {
+    border-color: var(--line-2);
+  }
+  .kb button:hover,
+  .rootsel button:not([aria-pressed='true']):hover,
+  .sigs button:not([aria-pressed='true']):hover,
+  .dia button:hover {
+    transform: translateY(-1px);
   }
   .loop[aria-pressed='true']:hover,
   .kb button.acc[aria-pressed='true']:hover {
@@ -1952,12 +2347,55 @@ details[open] > summary .ar {
     }
   }
   .card.fresh {
-    animation: in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* a new chart arrives card by card */
+  .card.fresh:nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .card.fresh:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .card.fresh:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .card.fresh:nth-child(n + 5) {
+    animation-delay: 0.16s;
   }
   @keyframes in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(12px) scale(0.985);
+    }
+  }
+  /* switching tab: the section rises into place */
+  .view:not([hidden]) > .glass {
+    animation: view 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  /* the chords view holds the fixed transport: fade only, a transform would unfix it */
+  .view:not([hidden]) > .cols {
+    animation: fade 0.36s ease-out backwards;
+  }
+  @keyframes view {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .tdial.ok {
+    animation: tok 0.5s ease-out;
+  }
+  @keyframes tok {
+    from {
+      box-shadow:
+        0 0 0 1px var(--accent),
+        0 0 0 10px var(--accent-soft),
+        0 24px 60px -24px var(--ring);
     }
   }
   .menu[open] .pop {
@@ -1977,8 +2415,18 @@ details[open] > summary .ar {
   background: var(--solid);
 }
 :root.lite .card.fresh,
-:root.lite .sheet {
+:root.lite .sheet,
+:root.lite .view > .glass,
+:root.lite .view > .cols,
+:root.lite .tdial.ok {
   animation: none;
+}
+:root.lite body::before {
+  display: none;
+}
+:root.lite .scrim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 @media (prefers-reduced-transparency: reduce) {
   .tabs,
@@ -2006,18 +2454,25 @@ details[open] > summary .ar {
   position: relative;
   max-width: 440px;
   margin: 0 auto;
-  padding: 18px 18px 22px;
-  border-radius: 28px;
-  background: radial-gradient(circle at 50% 100%, var(--surface), var(--surface-2) 75%);
+  padding: 18px 18px 24px;
+  border-radius: 30px;
+  background:
+    radial-gradient(70% 55% at 50% 62%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 70%),
+    radial-gradient(circle at 50% 100%, var(--surface-hi), var(--surface-2) 75%);
   border: 1px solid var(--line);
+  box-shadow:
+    var(--rim),
+    inset 0 -30px 60px -40px var(--shade),
+    var(--shadow);
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 .tscale {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 .tscale line {
   stroke: var(--mute);
@@ -2041,10 +2496,45 @@ details[open] > summary .ar {
     sans-serif;
   text-anchor: middle;
 }
+/* the arc under the ticks: muted at the ends, brass in the middle; the in-tune window glows */
+.tscale .arc {
+  fill: none;
+  stroke: url(#tarc);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tscale .zone,
+.tscale .glow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+.tscale .glow {
+  stroke-width: 12;
+  opacity: 0;
+}
+.tdial.ok .tscale .zone {
+  opacity: 1;
+}
+.tdial.ok .tscale .glow {
+  opacity: 0.8;
+}
+.tscale .s0 {
+  stop-color: var(--mute);
+  stop-opacity: 0.15;
+}
+.tscale .s1 {
+  stop-color: var(--accent);
+  stop-opacity: 0.9;
+}
 .needle {
   transform-box: view-box;
   transform-origin: 150px 158px;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.14s cubic-bezier(0.3, 0.8, 0.4, 1);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
 }
 .needle line {
   stroke: var(--mute);
@@ -2065,8 +2555,9 @@ details[open] > summary .ar {
 .tdial.ok {
   border-color: var(--accent);
   box-shadow:
+    var(--rim),
     0 0 0 1px var(--accent),
-    var(--glowsh);
+    0 24px 60px -24px var(--ring);
 }
 .tdial.ok .needle line {
   stroke: var(--accent);
@@ -2079,10 +2570,13 @@ details[open] > summary .ar {
   text-align: center;
 }
 .tnote {
-  font-size: clamp(64px, 9vw, 92px);
+  font-size: clamp(68px, 9vw, 96px);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
+  transition:
+    color 0.25s,
+    text-shadow 0.25s;
 }
 .tnote sub {
   margin-left: 2px;
@@ -2094,6 +2588,7 @@ details[open] > summary .ar {
 }
 .tdial.ok .tnote {
   color: var(--accent-ink);
+  text-shadow: 0 0 28px var(--ring);
 }
 .tcents {
   margin-top: 8px;
@@ -2101,6 +2596,15 @@ details[open] > summary .ar {
   font-weight: 650;
   color: var(--mute);
   font-variant-numeric: tabular-nums;
+}
+@media (min-width: 761px) and (min-height: 700px) {
+  /* a short view: the instrument sits in the middle of the page, not under a strip of emptiness */
+  #v-accordatore {
+    display: grid;
+    align-content: center;
+    min-height: calc(100vh - 150px);
+    padding-bottom: 40px;
+  }
 }
 #v-accordatore .tempo {
   order: 0;
@@ -2119,5 +2623,99 @@ details[open] > summary .ar {
   }
   .tabs svg {
     padding: 3px 10px;
+  }
+}
+/* read by screen readers, not shown */
+.srtxt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- very narrow phones (320–380 px): five tab labels and the transport must still fit ---------- */
+@media (max-width: 380px) {
+  .tabs {
+    left: 6px;
+    right: 6px;
+    padding: 4px;
+    gap: 0;
+  }
+  .tabs button {
+    min-width: 0;
+    padding: 0 1px;
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+  }
+  .tabs svg {
+    padding: 3px 8px;
+  }
+  /* transport on two rows: play, tempo and repeat above, the chord chips get the full width below */
+  #v-accordi {
+    padding-bottom: 120px;
+  }
+  .transport {
+    left: 6px;
+    right: 6px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .transport .hscroll {
+    order: 5;
+    flex: 1 0 100%;
+  }
+  .loop {
+    margin-left: auto;
+  }
+}
+
+/* ---------- phones in landscape: chords beside the keypad, not below it ---------- */
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 600px) and (max-width: 999px) {
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .editor {
+    margin-bottom: 0;
+  }
+  /* the editor column is narrow: icons only */
+  .tools .tbtn span {
+    display: none;
+  }
+  .tools .tbtn {
+    width: 38px;
+    padding: 0;
+  }
+}
+/* landscape phones are short: the bottom bars lie flat so they cover less of the screen */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 760px) {
+  .tabs {
+    padding: 4px;
+  }
+  .tabs button {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 40px;
+    font-size: 12px;
+  }
+  .tabs svg {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+  }
+  .transport {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    padding: 4px;
+  }
+  .transport .pbtn {
+    width: 40px;
+    height: 40px;
+  }
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }

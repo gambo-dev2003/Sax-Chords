@@ -1,7 +1,7 @@
 {
   "name": "Tonica – Accordi, scale e trasporto",
   "short_name": "Tonica",
-  "description": "Accordi, scale, tonalità, trasporto e metronomo per sax, piano, chitarra, archi e fiati. Funziona offline.",
+  "description": "Accordi, scale, tonalità, trasporto, metronomo e accordatore per sax, piano, chitarra, archi e fiati. Funziona offline.",
   "lang": "it",
   "id": "./",
   "start_url": "./",
@@ -75,6 +75,16 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "Accordatore",
+      "url": "./#accordatore",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
   "screenshots": [
@@ -105,6 +115,13 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Metronomo"
+    },
+    {
+      "src": "store/screenshot-it-7-accordatore.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Accordatore"
     }
   ]
 }
