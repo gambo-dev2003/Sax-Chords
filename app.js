@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.3.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -229,6 +229,7 @@
     click: true,
     grp: 'all',
     sub: 1,
+    tone: 'inst',
     flash: false,
     vol: 0.8,
     snd: 'wood',
@@ -242,6 +243,7 @@
   if (!SAX[st.sax]) st.sax = 'alto';
   if (![1, 2, 3, 4].includes(st.sub)) st.sub = 1;
   if (!['wood', 'click', 'beep'].includes(st.snd)) st.snd = 'wood';
+  if (!['inst', 'piano'].includes(st.tone)) st.tone = 'inst';
   st.vol = Math.min(1, Math.max(0, Number(st.vol)));
   if (isNaN(st.vol)) st.vol = 0.8;
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
@@ -331,6 +333,7 @@
     Sib: 'B♭',
     Fa: 'F',
     'Il mio strumento': 'My instrument',
+    'Suono degli accordi': 'Chord sound',
     Sassofoni: 'Saxophones',
     'Sax contralto (Mib)': 'Alto sax (E♭)',
     'Sax baritono (Mib)': 'Baritone sax (E♭)',
@@ -1103,36 +1106,275 @@
     st.vol = v;
     if (out) out.gain.setTargetAtTime(v, ctx.currentTime, 0.02);
   };
-  function voice(m, t, d, v) {
-    const f = 440 * 2 ** ((m - 69) / 12),
-      car = ctx.createOscillator(),
-      mod = ctx.createOscillator(),
-      mg = ctx.createGain(),
-      tine = ctx.createOscillator(),
-      tg = ctx.createGain(),
-      g = ctx.createGain();
-    car.frequency.value = f;
-    mod.frequency.value = f;
-    tine.frequency.value = f * 14;
-    car.detune.value = (Math.random() - 0.5) * 4;
-    const ix = f * Math.max(0.6, 2.2 - (m - 48) / 30);
-    mg.gain.setValueAtTime(ix, t);
-    mg.gain.exponentialRampToValueAtTime(ix * 0.12, t + 0.7);
-    mod.connect(mg).connect(car.frequency);
-    tg.gain.setValueAtTime(f * 1.4, t);
-    tg.gain.exponentialRampToValueAtTime(0.5, t + 0.06);
-    tine.connect(tg).connect(car.frequency);
-    const dk = Math.min(0.9, d * 0.8);
+  /* ---------- instrument timbres, all synthesised (works offline, no samples) ---------- */
+  const mtof = (m) => 440 * 2 ** ((m - 69) / 12);
+  const TIMBRE = {
+    alto: 'sax',
+    bari: 'sax',
+    tenor: 'sax',
+    sop: 'sax',
+    piano: 'piano',
+    guitar: 'guitar',
+    bass: 'bass',
+    violin: 'bow',
+    viola: 'bow',
+    cello: 'bow',
+    flute: 'flute',
+    clar: 'clar',
+    tpt: 'brass',
+    horn: 'horn',
+    tbn: 'brass',
+  };
+  /* sounding range each family is heard in (MIDI) */
+  const RANGE = { bass: [28, 60], cello: [36, 72], guitar: [40, 79], bari: [36, 72], tbn: [40, 72], horn: [41, 77] };
+  const timbre = () => (st.tone === 'piano' ? 'piano' : TIMBRE[st.sax] || 'piano');
+  function env(g, t, a, v, d, rel) {
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(v, t + 0.005);
-    g.gain.exponentialRampToValueAtTime(v * 0.38, t + dk);
-    g.gain.setTargetAtTime(0, t + d, 0.12);
-    car.connect(g).connect(master);
-    const end = t + d + 0.9;
-    [car, mod, tine].forEach((o) => {
+    g.gain.linearRampToValueAtTime(v, t + a);
+    g.gain.setTargetAtTime(0, t + Math.max(d, a), rel);
+  }
+  function vibrato(o, t, rate, cents, delay) {
+    const l = ctx.createOscillator(),
+      lg = ctx.createGain();
+    l.frequency.value = rate * (0.97 + Math.random() * 0.06);
+    lg.gain.setValueAtTime(0, t);
+    lg.gain.linearRampToValueAtTime(cents, t + delay + 0.3);
+    l.connect(lg).connect(o.detune);
+    return l;
+  }
+  function breath(t, d, f, q, v, to) {
+    const n = ctx.createBufferSource(),
+      bp = ctx.createBiquadFilter(),
+      g = ctx.createGain();
+    n.buffer = noise;
+    n.loop = true;
+    bp.type = 'bandpass';
+    bp.frequency.value = f;
+    bp.Q.value = q;
+    env(g, t, 0.03, v, d, 0.06);
+    n.connect(bp).connect(g).connect(to);
+    n.start(t);
+    n.stop(t + d + 0.5);
+  }
+  /* reeds, brass, flute and bowed strings: an oscillator shaped by filters and an envelope */
+  const WIND = {
+    sax: {
+      w: 'sawtooth',
+      lp: [2, 7, 4.5],
+      q: 1.5,
+      a: 0.045,
+      vib: [5.2, 14, 0.22],
+      br: [2400, 1.2, 0.05],
+      fm: [
+        [650, 1.3, 6],
+        [1700, 1.8, 5],
+      ],
+      v: 0.55,
+      rel: 0.09,
+    },
+    clar: {
+      w: 'square',
+      lp: [2.5, 5, 3.5],
+      q: 0.8,
+      a: 0.05,
+      vib: [0, 0, 0],
+      br: [3000, 1, 0.02],
+      fm: [[1500, 1.5, 3]],
+      v: 0.42,
+      rel: 0.08,
+    },
+    flute: {
+      w: 'triangle',
+      lp: [3, 4, 3],
+      q: 0.5,
+      a: 0.07,
+      vib: [5, 12, 0.18],
+      br: [0, 2.5, 0.16],
+      fm: [],
+      v: 0.9,
+      rel: 0.1,
+    },
+    brass: {
+      w: 'sawtooth',
+      lp: [1, 10, 6],
+      q: 2,
+      a: 0.03,
+      vib: [5.5, 5, 0.3],
+      br: [1800, 1, 0.02],
+      fm: [[1200, 1.2, 4]],
+      v: 0.5,
+      rel: 0.07,
+      scoop: 40,
+    },
+    horn: {
+      w: 'sawtooth',
+      lp: [1.2, 4, 3],
+      q: 0.9,
+      a: 0.08,
+      vib: [0, 0, 0],
+      br: [900, 1, 0.015],
+      fm: [[450, 1, 5]],
+      v: 0.6,
+      rel: 0.14,
+    },
+    bow: {
+      w: 'sawtooth',
+      lp: [3, 7, 6],
+      q: 0.7,
+      a: 0.16,
+      vib: [5.6, 18, 0.28],
+      br: [3500, 0.8, 0.02],
+      fm: [
+        [300, 1.2, 5],
+        [2500, 1.4, 4],
+      ],
+      v: 0.45,
+      rel: 0.22,
+      chorus: 7,
+    },
+  };
+  function wind(P, m, t, d, v) {
+    const f = mtof(m),
+      lp = ctx.createBiquadFilter(),
+      g = ctx.createGain(),
+      oscs = [],
+      cap = (x) => Math.min(x * f, 15000);
+    lp.type = 'lowpass';
+    lp.Q.value = P.q;
+    lp.frequency.setValueAtTime(cap(P.lp[0]), t);
+    lp.frequency.exponentialRampToValueAtTime(cap(P.lp[1]), t + P.a * 1.6);
+    lp.frequency.setTargetAtTime(cap(P.lp[2]), t + P.a * 1.6, 0.25);
+    let node = lp;
+    for (const [ff, qq, gg] of P.fm) {
+      const pk = ctx.createBiquadFilter();
+      pk.type = 'peaking';
+      pk.frequency.value = ff;
+      pk.Q.value = qq;
+      pk.gain.value = gg;
+      node.connect(pk);
+      node = pk;
+    }
+    node.connect(g).connect(master);
+    for (const det of P.chorus ? [-P.chorus, P.chorus] : [0]) {
+      const o = ctx.createOscillator();
+      o.type = P.w;
+      o.frequency.value = f;
+      o.detune.value = det + (Math.random() - 0.5) * 4;
+      if (P.scoop) {
+        o.detune.setValueAtTime(det - P.scoop, t);
+        o.detune.linearRampToValueAtTime(det, t + 0.06);
+      }
+      o.connect(lp);
+      oscs.push(o);
+      if (P.vib[0]) oscs.push(vibrato(o, t, P.vib[0], P.vib[1], P.vib[2]));
+    }
+    if (P.w === 'triangle') {
+      const o2 = ctx.createOscillator(),
+        g2 = ctx.createGain();
+      o2.frequency.value = f * 2;
+      g2.gain.value = 0.18;
+      o2.connect(g2).connect(lp);
+      oscs.push(o2);
+    }
+    env(g, t, P.a, v * P.v * (P.chorus ? 0.7 : 1), d, P.rel);
+    breath(t, d, P.br[0] || f * 2, P.br[1], v * P.br[2], master);
+    oscs.forEach((o) => {
       o.start(t);
-      o.stop(end);
+      o.stop(t + d + P.rel * 6);
     });
+  }
+  /* plucked strings: Karplus-Strong, computed once per note and kept */
+  const ksCache = new Map();
+  function ksBuf(m, bass) {
+    const key = m + (bass ? 'b' : 'g');
+    if (ksCache.has(key)) return ksCache.get(key);
+    const sr = ctx.sampleRate,
+      N = Math.max(2, Math.round(sr / mtof(m))),
+      len = Math.floor(sr * (bass ? 2.6 : 2.2)),
+      b = ctx.createBuffer(1, len, sr),
+      y = b.getChannelData(0),
+      keep = 1 - (bass ? 0.0006 : 0.0011) * Math.max(1, (m - 40) / 12);
+    let p = 0;
+    for (let i = 0; i < N; i++) {
+      p += (Math.random() * 2 - 1 - p) * (bass ? 0.35 : 0.7);
+      y[i] = p;
+    }
+    y[N] = y[0];
+    for (let i = N + 1; i < len; i++) y[i] = keep * 0.5 * (y[i - N] + y[i - N - 1]);
+    let mx = 0;
+    for (let i = 0; i < len; i++) mx = Math.max(mx, Math.abs(y[i]));
+    for (let i = 0; i < len; i++) y[i] /= mx || 1;
+    const r = { b, rate: ((N + 0.5) * mtof(m)) / sr };
+    ksCache.set(key, r);
+    if (ksCache.size > 120) ksCache.delete(ksCache.keys().next().value);
+    return r;
+  }
+  function pluck(m, t, d, v, bass) {
+    const { b, rate } = ksBuf(m, bass),
+      s = ctx.createBufferSource(),
+      body = ctx.createBiquadFilter(),
+      lp = ctx.createBiquadFilter(),
+      g = ctx.createGain();
+    s.buffer = b;
+    s.playbackRate.value = rate;
+    body.type = 'peaking';
+    body.frequency.value = bass ? 90 : 180;
+    body.Q.value = 1;
+    body.gain.value = 4;
+    lp.type = 'lowpass';
+    lp.frequency.value = bass ? 2200 : 5500;
+    g.gain.setValueAtTime(v * (bass ? 1.6 : 1.4), t);
+    g.gain.setTargetAtTime(0, t + Math.min(d + 0.4, 2), 0.15);
+    s.connect(body).connect(lp).connect(g).connect(master);
+    s.start(t);
+    s.stop(t + Math.min(d + 1.2, 2.6));
+  }
+  /* acoustic piano: slightly stretched partials, each fading at its own pace, two strings a little apart */
+  function piano(m, t, d, v) {
+    const f = mtof(m),
+      g = ctx.createGain(),
+      oscs = [],
+      top = Math.max(3, Math.min(8, Math.floor(9000 / f)));
+    for (let k = 1; k <= top; k++) {
+      const fk = f * k * Math.sqrt(1 + 0.0004 * k * k);
+      for (const det of k <= 2 ? [-1.5, 1.5] : [0]) {
+        const o = ctx.createOscillator(),
+          pg = ctx.createGain(),
+          a = (0.6 / k ** 1.25) * (k <= 2 ? 0.6 : 1) * (1 + (m - 60) / 120);
+        o.frequency.value = fk;
+        o.detune.value = det;
+        pg.gain.setValueAtTime(a, t);
+        pg.gain.setTargetAtTime(a * 0.25, t + 0.01, 0.35 / k ** 0.7);
+        pg.gain.setTargetAtTime(0, t + 0.6, 1.4 / k);
+        o.connect(pg).connect(g);
+        oscs.push(o);
+      }
+    }
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(v * 1.1, t + 0.004);
+    g.gain.setTargetAtTime(0, t + d, 0.15);
+    g.connect(master);
+    const n = ctx.createBufferSource(),
+      hb = ctx.createBiquadFilter(),
+      hg = ctx.createGain();
+    n.buffer = noise;
+    hb.type = 'bandpass';
+    hb.frequency.value = Math.min(f * 6, 5000);
+    hg.gain.setValueAtTime(v * 0.12, t);
+    hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    n.connect(hb).connect(hg).connect(master);
+    n.start(t);
+    n.stop(t + 0.05);
+    oscs.forEach((o) => {
+      o.start(t);
+      o.stop(t + d + 1);
+    });
+  }
+  function voice(m, t, d, v) {
+    const k = timbre();
+    if (k === 'piano') piano(m, t, d, v);
+    else if (k === 'guitar' || k === 'bass') pluck(m, t, d, v, k === 'bass');
+    else wind(WIND[k], m, t, d, v);
   }
   function bassV(m, t, d, v) {
     const f = 440 * 2 ** ((m - 69) / 12),
@@ -1207,22 +1449,28 @@
     f.className = 'flash go' + (acc ? ' acc' : '');
   }
   function sounding(notes) {
+    const [lo, hi] = st.tone === 'piano' ? [48, 84] : RANGE[st.sax] || [52, 86];
     let ms = notes.map((n) => (n.o + 1) * 12 + PC[n.L] + n.A + SAX[st.sax].snd);
-    while (Math.min(...ms) < 52) ms = ms.map((m) => m + 12);
-    while (Math.max(...ms) > 86) ms = ms.map((m) => m - 12);
+    while (Math.min(...ms) < lo) ms = ms.map((m) => m + 12);
+    while (Math.max(...ms) > hi && Math.min(...ms) - 12 >= lo) ms = ms.map((m) => m - 12);
     return ms;
   }
+  /* a card plays its notes one by one, then together; plucked strings strum, the piano adds a left-hand bass */
   function playChord(notes, t, d, arp) {
     const ms = sounding(notes),
-      v = 0.3 / Math.sqrt(ms.length);
+      k = timbre(),
+      v = 0.3 / Math.sqrt(ms.length),
+      step = k === 'guitar' || k === 'bass' ? 0.022 : 0.01;
     if (arp) {
-      ms.forEach((m, i) => voice(m, t + i * 0.2, 0.45, v * 1.5));
-      t += ms.length * 0.2 + 0.08;
+      ms.forEach((m, i) => voice(m, t + i * 0.22, 0.42, v * 1.5));
+      t += ms.length * 0.22 + 0.1;
     }
-    ms.forEach((m, i) => voice(m, t + i * 0.01, d, v));
-    let b = ms[0];
-    while (b > 47) b -= 12;
-    bassV(b, t, d * 0.9, 0.3);
+    ms.forEach((m, i) => voice(m, t + i * step, d, v));
+    if (k === 'piano') {
+      let b = ms[0];
+      while (b > 47) b -= 12;
+      bassV(b, t, d * 0.9, 0.3);
+    }
   }
   /* scheduler: one engine for progression and metronome */
   let eng = null,
@@ -2252,6 +2500,7 @@
       ['names', 'names'],
       ['theme', 'theme'],
       ['fx', 'fx'],
+      ['tone', 'tone'],
     ])
       $(id)
         .querySelectorAll('button')
@@ -2313,6 +2562,20 @@
       sync();
     }
   };
+  $('tone').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) {
+      st.tone = b.dataset.v;
+      sync();
+      preview();
+    }
+  };
+  /* a short taste of the chosen sound: the first chord, or C major */
+  function preview() {
+    ac();
+    const n = cards[0]?.notes || [0, 2, 4].map((L) => ({ L, A: 0, o: 4 }));
+    playChord(n, ctx.currentTime + 0.05, 1.2, false);
+  }
   $('theme').onclick = (e) => {
     const b = e.target.closest('button');
     if (b) {
@@ -2323,6 +2586,7 @@
   $('sax').onchange = (e) => {
     st.sax = e.target.value;
     sync();
+    if (st.tone === 'inst') preview();
   };
   $('clicksw').onclick = () => {
     st.click = !st.click;
