@@ -731,6 +731,33 @@ input::placeholder {
 .hscroll::-webkit-scrollbar {
   display: none;
 }
+/* with a mouse, a thin scrollbar shows there is more to the side (the wheel scrolls it too) */
+@media (hover: hover) and (pointer: fine) {
+  .hscroll {
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
+  .hscroll::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+  }
+  .hscroll::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: var(--surface-3);
+  }
+}
+/* where there is room, tempo markings and scale groups wrap instead of hiding half their items */
+@media (min-width: 761px) {
+  #mmark,
+  #grps {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 2px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 .hscroll > * {
   flex: none;
 }
@@ -965,10 +992,10 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 .inp .ibtn {
   position: absolute;
-  top: 12px;
+  top: 10px;
   right: 10px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: var(--surface-3);
   color: var(--mute);
 }
@@ -1262,8 +1289,8 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   .loop {
     order: 4;
     margin-left: 0;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   .transport .hscroll button {
     padding: 0 9px;
@@ -2780,6 +2807,55 @@ details[open] > summary .ar {
     gap: 22px;
   }
 }
+/* ---------- touch targets: at least 44 px, as Apple and Google ask ---------- */
+.chip,
+.tbtn,
+.chip.song .sname {
+  min-height: 44px;
+}
+/* the editor tools: 44 px each, side by side; the row reaches into the panel's padding so it stays on the
+   label's line on a phone */
+.tools {
+  gap: 0;
+}
+.tools .tbtn {
+  width: 44px;
+}
+.edhead .tools {
+  margin-right: -12px;
+}
+@media (max-width: 380px) {
+  .edhead .lab {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .edhead .lab::before {
+    display: none;
+  }
+}
+.chip.song .x {
+  width: 36px;
+  height: 36px;
+}
+/* the small − / + keep their look; an invisible margin makes them 44 × 44 to the finger */
+.tempo button {
+  position: relative;
+  height: 44px;
+}
+.tempo button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  margin-left: -22px;
+}
+.sw::before {
+  content: '';
+  position: absolute;
+  inset: -7px -2px;
+}
 /* read by screen readers, not shown */
 .srtxt {
   position: absolute;
@@ -2823,9 +2899,13 @@ details[open] > summary .ar {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .transport .pbtn {
-    width: 42px;
-    height: 42px;
+  .transport .pbtn,
+  .transport .loop {
+    width: 44px;
+    height: 44px;
+  }
+  .transport .tempo {
+    padding: 0 3px;
   }
   .transport .tempo button {
     width: 24px;
@@ -2930,8 +3010,8 @@ details[open] > summary .ar {
     padding: 4px;
   }
   .transport .pbtn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   body {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));

@@ -541,6 +541,74 @@ async function section(name, fn) {
       await p.context().close();
     });
 
+    await section('Touch targets, keyboard, undo', async () => {
+      /* a finger 21 px off the centre in any direction still hits the control */
+      const hit = (p, sel) =>
+        p.$eval(sel, (el) => {
+          el.scrollIntoView({ block: 'center', inline: 'center' });
+          const r = el.getBoundingClientRect(),
+            cx = r.left + r.width / 2,
+            cy = r.top + r.height / 2;
+          return [
+            [cx - 21, cy],
+            [cx + 21, cy],
+            [cx, cy - 21],
+            [cx, cy + 21],
+          ].every(([x, y]) => el.contains(document.elementFromPoint(x, y)));
+        });
+      const p = await open({ viewport: { width: 390, height: 844 } });
+      await fresh(p, { q: 'Dm7 G7 | Cmaj7' });
+      for (const sel of ['#tminus', '#tplus', '#tloop', '#tplay', '#copybtn', '#sharebtn', '#moremenu summary', '#clr', '#pre .chip'])
+        check(`44 px to the finger: ${sel}`, await hit(p, sel), true);
+      check(
+        '390 px: editor tools on the label line',
+        await p.$eval('.edhead', (h) => h.getBoundingClientRect().height <= 46),
+        true,
+      );
+      await p.goto(BASE + '#accordatore');
+      for (const sel of ['#refm', '#refp']) check(`44 px to the finger: ${sel}`, await hit(p, sel), true);
+      await p.goto(BASE + '#metronomo');
+      for (const sel of ['#flashsw', '#mmark .chip']) check(`44 px to the finger: ${sel}`, await hit(p, sel), true);
+
+      await fresh(p, { q: 'Dm7 G7 | Cmaj7' });
+      await p.click('#clr');
+      check('clear all empties the chart', await p.inputValue('#q'), '');
+      await p.click('.tact');
+      check('… and Undo brings it back', await p.inputValue('#q'), 'Dm7 G7 | Cmaj7');
+
+      await p.click('#instbtn');
+      const inside = [];
+      for (let i = 0; i < 30; i++) {
+        await p.keyboard.press(i % 3 ? 'Tab' : 'Shift+Tab');
+        inside.push(await p.evaluate(() => !!document.activeElement.closest('.sheet')));
+      }
+      check('Tab stays inside the settings', inside.every(Boolean), true);
+      await p.keyboard.press('Escape');
+      await p.context().close();
+
+      const d = await open({ viewport: { width: 1280, height: 800 } });
+      await fresh(d, { q: 'Dm7 G7' });
+      const kb = await d.$('#kbq');
+      await kb.hover();
+      const before = await kb.evaluate((e) => e.scrollLeft);
+      await d.mouse.wheel(0, 200);
+      await d.waitForTimeout(200);
+      check('mouse wheel scrolls the keypad row', (await kb.evaluate((e) => e.scrollLeft)) > before, true);
+      await d.goto(BASE + '#metronomo');
+      check(
+        'desktop: every tempo marking in view',
+        await d.$$eval('#mmark .chip', (c) => {
+          const box = c[0].parentElement.getBoundingClientRect();
+          return c.every((x) => {
+            const r = x.getBoundingClientRect();
+            return r.left >= box.left - 1 && r.right <= box.right + 1;
+          });
+        }),
+        true,
+      );
+      await d.context().close();
+    });
+
     await section('Large screens', async () => {
       const cols = (p) =>
         p.$eval('#out', (g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter((x) => x.endsWith('px')).length);

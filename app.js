@@ -461,6 +461,7 @@
     'Nessun brano salvato': 'No saved songs',
     Elimina: 'Delete',
     'Brano eliminato': 'Song deleted',
+    'Accordi cancellati': 'Chords cleared',
     'ii–V–I in Do': 'ii–V–I in C',
     'ii–V–I in Sib': 'ii–V–I in B♭',
     'Blues in Fa': 'Blues in F',
@@ -798,6 +799,7 @@
     'Nessun brano salvato': 'Ninguna canción guardada',
     Elimina: 'Eliminar',
     'Brano eliminato': 'Canción eliminada',
+    'Accordi cancellati': 'Acordes borrados',
     'ii–V–I in Do': 'ii–V–I en Do',
     'ii–V–I in Sib': 'ii–V–I en Si♭',
     'Blues in Fa': 'Blues en Fa',
@@ -3026,10 +3028,42 @@
   sheet.onclick = (e) => {
     if (e.target === sheet) closeSheet();
   };
+  /* a mouse wheel scrolls the sideways rows (chips, keypad, mini-player); at either end the page scrolls on */
+  document.addEventListener(
+    'wheel',
+    (e) => {
+      const r = e.target.closest('.hscroll, .cd.shapes .boxes');
+      if (!r || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || r.scrollWidth <= r.clientWidth + 1) return;
+      const max = r.scrollWidth - r.clientWidth,
+        d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      if ((d > 0 && r.scrollLeft >= max - 1) || (d < 0 && r.scrollLeft <= 0)) return;
+      e.preventDefault();
+      r.scrollLeft += d;
+    },
+    { passive: false },
+  );
   /* Esc closes settings; Space plays/stops the progression or the metronome */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !sheet.hidden) {
       closeSheet();
+      return;
+    }
+    /* the settings sheet is modal: Tab and Shift+Tab cycle inside it */
+    if (e.key === 'Tab' && !sheet.hidden) {
+      const f = [...sheet.querySelectorAll('button, select, input, a[href], [tabindex]:not([tabindex="-1"])')].filter(
+        (x) => !x.disabled && x.offsetParent,
+      );
+      if (!f.length) return;
+      const first = f[0],
+        last = f[f.length - 1],
+        inside = sheet.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
       return;
     }
     if (e.key === 'Escape' && more.open) {
@@ -3316,12 +3350,25 @@
     render();
     save();
   };
+  /* clearing can be undone: one wrong tap must not lose a long chart */
   $('clr').onclick = () => {
+    const was = st.q;
     st.q = '';
     $('q').value = '';
     render();
     save();
     $('q').focus();
+    if (was.trim())
+      toast(T('Accordi cancellati'), {
+        l: T('Annulla'),
+        f: () => {
+          st.q = was;
+          $('q').value = was;
+          render();
+          save();
+          fitQ();
+        },
+      });
   };
   $('key').oninput = (e) => {
     st.key = e.target.value;
