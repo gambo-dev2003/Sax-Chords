@@ -26,6 +26,7 @@ const SHOTS = [
     file: '1-accordi',
     it: ['Scrivi gli accordi.<br>Leggili già <em>trasposti</em>.', 'Per sax, tromba, clarinetto, corno e ogni strumento'],
     en: ['Type the chords.<br>Read them <em>transposed</em>.', 'For sax, trumpet, clarinet, horn and every instrument'],
+    es: ['Escribe los acordes.<br>Léelos <em>transportados</em>.', 'Para saxo, trompeta, clarinete, trompa y cualquier instrumento'],
     st: { sax: 'alto', q: CHART },
     hash: 'accordi',
   },
@@ -33,6 +34,7 @@ const SHOTS = [
     file: '2-scheda',
     it: ['Ogni accordo,<br><em>nota per nota</em>', 'Pentagramma, gradi e le scale per improvvisare'],
     en: ['Every chord,<br><em>note by note</em>', 'Staff, chord tones and scales to improvise on'],
+    es: ['Cada acorde,<br><em>nota a nota</em>', 'Pentagrama, grados y escalas para improvisar'],
     st: { sax: 'alto', q: CHART },
     hash: 'accordi',
     prep: toCard,
@@ -41,6 +43,7 @@ const SHOTS = [
     file: '3-chitarra',
     it: ['Diteggiature<br><em>pronte da suonare</em>', 'Chitarra, basso, pianoforte e archi'],
     en: ['Shapes<br><em>ready to play</em>', 'Guitar, bass, piano and strings'],
+    es: ['Digitaciones<br><em>listas para tocar</em>', 'Guitarra, bajo, piano y cuerdas'],
     st: { sax: 'guitar', q: 'Am7' },
     hash: 'accordi',
     prep: toCard,
@@ -49,6 +52,7 @@ const SHOTS = [
     file: '4-metronomo',
     it: ['Un metronomo<br>da <em>professionista</em>', 'Ogni metrica, con accenti e suddivisioni'],
     en: ['A metronome<br>for <em>professionals</em>', 'Any time signature, with accents and subdivisions'],
+    es: ['Un metrónomo<br><em>profesional</em>', 'Cualquier compás, con acentos y subdivisiones'],
     st: { sax: 'alto', bpm: 96 },
     hash: 'metronomo',
   },
@@ -56,6 +60,7 @@ const SHOTS = [
     file: '5-scale',
     it: ['Tutte le scale,<br>sul <em>tuo strumento</em>', 'Modi, bebop, pentatoniche e simmetriche'],
     en: ['Every scale,<br>on <em>your instrument</em>', 'Modes, bebop, pentatonic and symmetric'],
+    es: ['Todas las escalas,<br>en <em>tu instrumento</em>', 'Modos, bebop, pentatónicas y simétricas'],
     st: { sax: 'tenor' },
     hash: 'scale',
     prep: (f) =>
@@ -65,21 +70,23 @@ const SHOTS = [
     file: '6-tonalita',
     it: ['Che tonalità<br>è <em>per me</em>?', 'Armatura e accordi della tonalità, già trasposti'],
     en: ['What key<br>is it <em>for me</em>?', 'Key signature and chords, already transposed'],
+    es: ['¿Qué tonalidad<br><em>me toca</em>?', 'Armadura y acordes de la tonalidad, ya transportados'],
     st: { sax: 'alto' },
-    stLang: { it: { key: 'Sib' }, en: { key: 'Bb' } },
+    stLang: { it: { key: 'Sib' }, en: { key: 'Bb' }, es: { key: 'Si♭' } },
     hash: 'tonalita',
   },
   {
     file: '7-accordatore',
     it: ["L'accordatore<br>che <em>legge come te</em>", 'La nota già scritta per il tuo strumento'],
     en: ['A tuner that<br><em>reads like you</em>', 'The note as written for your instrument'],
+    es: ['Un afinador<br>que <em>lee como tú</em>', 'La nota ya escrita para tu instrumento'],
     st: { sax: 'tenor' },
     hash: 'accordatore',
     /* a tenor sax playing its written B♭ (concert A♭3), 3 cents sharp, with the tuner on */
     prep: (f, lang) =>
       f.evaluate((lang) => {
         __tonica.tunerShow(207.65 * 2 ** (3 / 1200));
-        document.getElementById('tmic').textContent = lang === 'it' ? "Ferma l'accordatore" : 'Stop the tuner';
+        document.getElementById('tmic').textContent = { it: "Ferma l'accordatore", en: 'Stop the tuner', es: 'Detener el afinador' }[lang];
       }, lang),
   },
 ];
@@ -113,9 +120,9 @@ iframe{border:0;width:400px;height:860px;display:block}
   await new Promise((r) => server.listen(0, 'localhost', r));
   const BASE = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
-  for (const lang of ['it', 'en']) {
+  for (const lang of ['it', 'en', 'es']) {
     const ctx = await browser.newContext({
-      locale: lang === 'it' ? 'it-IT' : 'en-US',
+      locale: { it: 'it-IT', en: 'en-US', es: 'es-ES' }[lang],
       viewport: { width: 540, height: 960 },
       deviceScaleFactor: 2,
       colorScheme: 'dark',
@@ -128,7 +135,7 @@ iframe{border:0;width:400px;height:860px;display:block}
       await page.route(BASE + '__shot.html', (r) => r.fulfill({ contentType: 'text/html', body: html }));
       await page.goto(BASE + '__shot.html');
       await page.unroute(BASE + '__shot.html');
-      const state = { from: 'C', names: lang, theme: 'dark', lang, ...s.st, ...(s.stLang?.[lang] || {}) };
+      const state = { from: 'C', names: lang === 'en' ? 'en' : 'it', theme: 'dark', lang, ...s.st, ...(s.stLang?.[lang] || {}) };
       await page.evaluate((st) => {
         localStorage.clear();
         localStorage.setItem('saxst', JSON.stringify(st));

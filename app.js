@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.5.0';
+  const APP_VERSION = '1.6.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -287,7 +287,9 @@
     '· scritta per il tuo strumento': '· as written for your instrument',
     "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
       'The microphone is used only while the tuner is on: the sound is analysed on the device and is never recorded or sent.',
-    'Suona una nota…': 'Play a note…',
+    'Suona una nota': 'Play a note',
+    'Ti sto ascoltando…': 'Listening…',
+    "Avvia l'accordatore e suona una nota lunga.": 'Start the tuner and play a long note.',
     intonato: 'in tune',
     crescente: 'sharp',
     calante: 'flat',
@@ -298,7 +300,7 @@
       'Permission denied: allow the microphone in the site settings, then try again.',
     'Nessun microfono trovato.': 'No microphone found.',
     'Accordi della partitura': 'Chords from the score',
-    'Scrivi o tocca gli accordi…': 'Type or tap the chords…',
+    'Scrivi gli accordi…': 'Type the chords…',
     'Cancella tutto': 'Clear all',
     Bemolle: 'Flat',
     Diesis: 'Sharp',
@@ -600,28 +602,373 @@
     Versione: 'Version',
     Privacy: 'Privacy',
   };
+  /* ---------- Spanish interface: same keys as EN, plus the few words English shares with Italian ---------- */
+  const ES = {
+    'Accordi, scale e trasporto per ogni strumento': 'Acordes, escalas y transporte para cada instrumento',
+    'Impostazioni strumento': 'Ajustes del instrumento',
+    Sezioni: 'Secciones',
+    Accordi: 'Acordes',
+    Tonalità: 'Tonalidad',
+    Scale: 'Escalas',
+    Metronomo: 'Metrónomo',
+    Accordatore: 'Afinador',
+    "Suona una nota lunga: la vedi già com'è scritta per il tuo strumento.":
+      'Toca una nota larga: la ves ya escrita para tu instrumento.',
+    "Avvia l'accordatore": 'Iniciar el afinador',
+    "Ferma l'accordatore": 'Detener el afinador',
+    'La di riferimento': 'La de referencia',
+    'La più basso': 'La más grave',
+    'La più alto': 'La más agudo',
+    'Suona la nota di riferimento': 'Tocar la nota de referencia',
+    'Nota di riferimento': 'Nota de referencia',
+    '· scritta per il tuo strumento': '· escrita para tu instrumento',
+    "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
+      'El micrófono solo se usa mientras el afinador está encendido: el sonido se analiza en el dispositivo y nunca se graba ni se envía.',
+    'Suona una nota': 'Toca una nota',
+    'Ti sto ascoltando…': 'Escuchando…',
+    "Avvia l'accordatore e suona una nota lunga.": 'Inicia el afinador y toca una nota larga.',
+    intonato: 'afinado',
+    crescente: 'alto',
+    calante: 'bajo',
+    suona: 'suena',
+    "L'accordatore ha bisogno del microfono, che il browser concede solo alle pagine sicure: apri Tonica dal suo indirizzo https o installata.":
+      'El afinador necesita el micrófono, y el navegador solo lo permite en páginas seguras: abre Tonica desde su dirección https o instalada.',
+    'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.':
+      'Permiso denegado: permite el micrófono en los ajustes del sitio y vuelve a intentarlo.',
+    'Nessun microfono trovato.': 'No se encontró ningún micrófono.',
+    'Accordi della partitura': 'Acordes de la partitura',
+    'Scrivi gli accordi…': 'Escribe los acordes…',
+    'Cancella tutto': 'Borrar todo',
+    Bemolle: 'Bemol',
+    Diesis: 'Sostenido',
+    'Barra di battuta': 'Barra de compás',
+    spazio: 'espacio',
+    'Cancella ultimo carattere': 'Borrar el último carácter',
+    Esempi: 'Ejemplos',
+    'I miei brani': 'Mis canciones',
+    '· salvati su questo dispositivo': '· guardadas en este dispositivo',
+    'Salva brano': 'Guardar canción',
+    'Copia trasposti': 'Copiar transportados',
+    Condividi: 'Compartir',
+    'Esporta brani': 'Exportar canciones',
+    'Importa brani': 'Importar canciones',
+    'Altre azioni': 'Más acciones',
+    'Nome del brano': 'Nombre de la canción',
+    Salva: 'Guardar',
+    'Suona la progressione': 'Tocar la progresión',
+    'Più lento': 'Más lento',
+    'Più veloce': 'Más rápido',
+    Ripeti: 'Repetir',
+    'Che tonalità è per me?': '¿Qué tonalidad me toca?',
+    "Scrivi la tonalità del brano com'è scritta in partitura: ottieni tonalità, armatura e accordi per il tuo strumento.":
+      'Escribe la tonalidad de la canción tal como está en la partitura: obtienes la tonalidad, la armadura y los acordes para tu instrumento.',
+    'Sib, Fa maggiore, Sol minore, Ebm': 'Si♭, Fa mayor, Sol menor, Ebm',
+    'Strumenti in Mib (sax contralto e baritono): 6ª maggiore sopra il suono reale. In Sib (sax tenore e soprano, clarinetto, tromba): 2ª maggiore sopra. In Fa (corno): 5ª giusta sopra. In Do (piano, chitarra, archi, flauto, trombone): nessun trasporto.':
+      'Instrumentos en Mi♭ (saxo alto y barítono): 6.ª mayor por encima del sonido real. En Si♭ (saxo tenor y soprano, clarinete, trompeta): 2.ª mayor por encima. En Fa (trompa): 5.ª justa por encima. En Do (piano, guitarra, cuerdas, flauta, trombón): sin transporte.',
+    'Tutte le scale': 'Todas las escalas',
+    'Scegli la tonica: le note sono già quelle da leggere sul tuo strumento. In evidenza la triade.':
+      'Elige la tónica: las notas ya son las que lees en tu instrumento. La tríada aparece resaltada.',
+    'Lo stesso tempo è usato per suonare le progressioni.': 'El mismo tempo se usa para tocar las progresiones.',
+    'Battiti al minuto': 'Pulsos por minuto',
+    'Avvia metronomo': 'Iniciar metrónomo',
+    'Ferma metronomo': 'Detener metrónomo',
+    Ferma: 'Detener',
+    Andamento: 'Tempo',
+    'Tempo (metrica)': 'Compás',
+    'Tempo personalizzato': 'Compás personalizado',
+    '· battiti / unità · accenti': '· pulsos / figura · acentos',
+    'Battiti per battuta': 'Pulsos por compás',
+    'Unità di tempo': 'Figura del pulso',
+    'es. 2+2+3': 'p. ej. 2+2+3',
+    'Raggruppamento degli accenti': 'Agrupación de acentos',
+    Suddivisione: 'Subdivisión',
+    Nessuna: 'Ninguna',
+    Ottavi: 'Corcheas',
+    Terzine: 'Tresillos',
+    Sedicesimi: 'Semicorcheas',
+    Suono: 'Sonido',
+    Legno: 'Madera',
+    'Lampeggio dello schermo a ogni battito': 'Destello de pantalla en cada pulso',
+    'Lampeggio dello schermo': 'Destello de pantalla',
+    'Battute per accordo': 'Compases por acorde',
+    '· se non usi le stanghette |': '· si no usas barras de compás |',
+    Impostazioni: 'Ajustes',
+    Chiudi: 'Cerrar',
+    'La partitura è scritta in': 'La partitura está escrita en',
+    Do: 'Do',
+    Mib: 'Mi♭',
+    Sib: 'Si♭',
+    Fa: 'Fa',
+    'Il mio strumento': 'Mi instrumento',
+    'Suono degli accordi': 'Sonido de los acordes',
+    Sassofoni: 'Saxofones',
+    'Sax contralto (Mib)': 'Saxo alto (Mi♭)',
+    'Sax baritono (Mib)': 'Saxo barítono (Mi♭)',
+    'Sax tenore (Sib)': 'Saxo tenor (Si♭)',
+    'Sax soprano (Sib)': 'Saxo soprano (Si♭)',
+    'Tastiere e corde': 'Teclados y cuerdas',
+    'Pianoforte (Do)': 'Piano (Do)',
+    "Chitarra (Do, suona un'8ª sotto)": 'Guitarra (Do, suena una 8.ª más grave)',
+    'Basso elettrico (Do, chiave di Fa)': 'Bajo eléctrico (Do, clave de Fa)',
+    'Violino (Do)': 'Violín (Do)',
+    'Viola (Do, chiave di contralto)': 'Viola (Do, clave de Do)',
+    'Violoncello (Do, chiave di Fa)': 'Violonchelo (Do, clave de Fa)',
+    'Altri fiati': 'Otros vientos',
+    'Flauto (Do)': 'Flauta (Do)',
+    'Clarinetto (Sib)': 'Clarinete (Si♭)',
+    'Tromba (Sib)': 'Trompeta (Si♭)',
+    'Corno (Fa)': 'Trompa (Fa)',
+    'Trombone (Do, chiave di Fa)': 'Trombón (Do, clave de Fa)',
+    'Nomi delle note': 'Nombres de las notas',
+    Aspetto: 'Apariencia',
+    Automatico: 'Automático',
+    Chiaro: 'Claro',
+    Scuro: 'Oscuro',
+    'Effetti grafici': 'Efectos visuales',
+    Automatici: 'Automáticos',
+    Completi: 'Completos',
+    Leggeri: 'Reducidos',
+    'Installa Tonica': 'Instalar Tonica',
+    'Aggiungila alla schermata Home: si apre a schermo intero e funziona anche senza internet.':
+      'Añádela a la pantalla de inicio: se abre a pantalla completa y funciona también sin internet.',
+    Installa: 'Instalar',
+    'Click del metronomo mentre suona la progressione': 'Clic del metrónomo mientras suena la progresión',
+    'Click del metronomo': 'Clic del metrónomo',
+    Lingua: 'Idioma',
+    'In Safari tocca Condividi → Aggiungi alla schermata Home: si apre a schermo intero e funziona offline.':
+      'En Safari toca Compartir → Añadir a pantalla de inicio: se abre a pantalla completa y funciona sin conexión.',
+    'In Chrome apri il menu ⋮ → Installa app (o Aggiungi a schermata Home): si apre a schermo intero e funziona offline.':
+      'En Chrome abre el menú ⋮ → Instalar aplicación (o Añadir a pantalla de inicio): se abre a pantalla completa y funciona sin conexión.',
+    'Un tocco e la trovi tra le tue app, a schermo intero e anche offline.':
+      'Un toque y la tienes entre tus aplicaciones, a pantalla completa y también sin conexión.',
+    'Tonica installata': 'Tonica instalada',
+    /* chords view */
+    'Nessun accordo da suonare': 'No hay acordes para tocar',
+    'Accordo non riconosciuto. Esempi validi: Cm7, F7, Bbmaj7, Sol-7, Re7♭9.':
+      'Acorde no reconocido. Ejemplos válidos: Cm7, F7, Bbmaj7, Sol-7, Re7♭9.',
+    'in partitura': 'en la partitura',
+    basso: 'bajo',
+    Ascolta: 'Escuchar',
+    'fondam.': 'fund.',
+    'Scale per improvvisare': 'Escalas para improvisar',
+    "<i>evidenziate</i> le note dell'accordo": 'notas del acorde <i>resaltadas</i>',
+    Altre: 'Otras',
+    scale: 'escalas',
+    ' di ': ' de ',
+    'Nessun accordo': 'Ningún acorde',
+    'Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.':
+      'Escribe los acordes arriba o usa el teclado: las notas aparecen aquí, ya para tu instrumento.',
+    '/ basso': '/ bajo',
+    '/ tieni': '/ mantener',
+    'Note sul pentagramma': 'Notas en el pentagrama',
+    "In grigio le note fuori dall'estensione del tuo strumento: suonale all'ottava.":
+      'En gris, las notas fuera del registro de tu instrumento: tócalas una octava más arriba o más abajo.',
+    'Accordo sulla tastiera': 'Acorde en el teclado',
+    fondamentale: 'fundamental',
+    "Note dell'accordo sul manico": 'Notas del acorde en el mástil',
+    'Prima posizione: semitoni dalla corda vuota': 'Primera posición: semitonos desde la cuerda al aire',
+    "Tutte le note dell'accordo, tasti 0–12": 'Todas las notas del acorde, trastes 0–12',
+    Diteggiatura: 'Digitación',
+    'posizione aperta': 'posición abierta',
+    tasto: 'traste',
+    'Diteggiature suonabili': 'Digitaciones para tocar',
+    'Arpeggio in una posizione': 'Arpegio en una posición',
+    'corda muta': 'cuerda apagada',
+    'Tutte le note sul manico': 'Todas las notas en el mástil',
+    /* songs */
+    eliminato: 'eliminada',
+    Annulla: 'Deshacer',
+    caricato: 'cargada',
+    aggiornato: 'actualizada',
+    salvato: 'guardada',
+    'Scrivi prima qualche accordo': 'Escribe primero algún acorde',
+    Brano: 'Canción',
+    'Memoria piena: esporta i brani per non perderli': 'Memoria llena: exporta tus canciones para no perderlas',
+    'Link copiato: chi lo apre vede questi accordi': 'Enlace copiado: quien lo abra verá estos acordes',
+    'Copia il link': 'Copia el enlace',
+    'Nessun brano da esportare': 'No hay canciones para exportar',
+    'File dei brani scaricato': 'Archivo de canciones descargado',
+    'brani importati': 'canciones importadas',
+    'brano importato': 'canción importada',
+    'File non valido: scegli un file esportato da Tonica': 'Archivo no válido: elige un archivo exportado desde Tonica',
+    'Niente da copiare': 'Nada que copiar',
+    'Copiato:': 'Copiado:',
+    'Copia non disponibile qui': 'Aquí no se puede copiar',
+    'Accordi aperti dal link': 'Acordes abiertos desde el enlace',
+    'Nessun brano salvato': 'Ninguna canción guardada',
+    Elimina: 'Eliminar',
+    'Brano eliminato': 'Canción eliminada',
+    'ii–V–I in Do': 'ii–V–I en Do',
+    'ii–V–I in Sib': 'ii–V–I en Si♭',
+    'Blues in Fa': 'Blues en Fa',
+    Minore: 'Menor',
+    'In italiano': 'Con Do Re Mi',
+    /* keys */
+    'nessuna alterazione': 'sin alteraciones',
+    'Scrivi una tonalità.': 'Escribe una tonalidad.',
+    'Non capisco': 'No entiendo',
+    'Prova «Sib», «Fa maggiore», «Sol minore», «Ebm» o «C major».':
+      'Prueba «Si♭», «Fa mayor», «Sol menor», «Ebm» o «C major».',
+    maggiore: 'mayor',
+    minore: 'menor',
+    'Partitura già per il tuo strumento': 'La partitura ya está escrita para tu instrumento',
+    'Brano in': 'Canción en',
+    per: 'para',
+    Armatura: 'Armadura',
+    'Accordi della tonalità': 'Acordes de la tonalidad',
+    Scala: 'Escala',
+    'Tocca un accordo per aggiungerlo alla progressione': 'Toca un acorde para añadirlo a la progresión',
+    "sotto, com'è scritto in partitura": 'debajo, como está escrito en la partitura',
+    Aggiunto: 'Añadido',
+    /* scales */
+    Tutte: 'Todas',
+    'Modi della scala maggiore': 'Modos de la escala mayor',
+    'Modi della minore melodica': 'Modos de la menor melódica',
+    'Minore armonica e altre': 'Menor armónica y otras',
+    'Pentatoniche e blues': 'Pentatónicas y blues',
+    Simmetriche: 'Simétricas',
+    consigliata: 'recomendada',
+    'ionica (maggiore)': 'jónica (mayor)',
+    dorica: 'dórica',
+    frigia: 'frigia',
+    lidia: 'lidia',
+    misolidia: 'mixolidia',
+    'eolia (minore naturale)': 'eólica (menor natural)',
+    locria: 'locria',
+    'minore melodica': 'menor melódica',
+    'dorica ♭2': 'dórica ♭2',
+    'lidia aumentata': 'lidia aumentada',
+    'lidia ♭7 (lidia dominante)': 'lidia ♭7 (lidia dominante)',
+    'misolidia ♭6': 'mixolidia ♭6',
+    'locria ♮2': 'locria ♮2',
+    'alterata (superlocria)': 'alterada (superlocria)',
+    'minore armonica': 'menor armónica',
+    'frigia dominante': 'frigia dominante',
+    'maggiore armonica': 'mayor armónica',
+    'minore ungherese': 'menor húngara',
+    'pentatonica maggiore': 'pentatónica mayor',
+    'pentatonica minore': 'pentatónica menor',
+    'pentatonica dominante': 'pentatónica dominante',
+    'pentatonica minore 6': 'pentatónica menor 6',
+    'pentatonica giapponese (in-sen)': 'pentatónica japonesa (in-sen)',
+    'blues (minore)': 'blues (menor)',
+    'blues maggiore': 'blues mayor',
+    'bebop di dominante': 'bebop de dominante',
+    'bebop maggiore': 'bebop mayor',
+    'bebop dorica': 'bebop dórico',
+    'diminuita semitono-tono': 'disminuida semitono-tono',
+    'diminuita tono-semitono': 'disminuida tono-semitono',
+    'esatonale (toni interi)': 'hexátona (tonos enteros)',
+    /* chord qualities */
+    'bicordo (power chord)': 'quinta (power chord)',
+    'maggiore con sesta': 'mayor con sexta',
+    'minore con sesta': 'menor con sexta',
+    'settima di dominante': 'séptima de dominante',
+    'settima maggiore': 'séptima mayor',
+    'minore settima': 'menor séptima',
+    'minore con 7ª maggiore': 'menor con 7.ª mayor',
+    semidiminuito: 'semidisminuido',
+    diminuito: 'disminuido',
+    'settima diminuita': 'séptima disminuida',
+    aumentato: 'aumentado',
+    '7 con quinta aumentata': '7 con quinta aumentada',
+    'maj7 con quinta aumentata': 'maj7 con quinta aumentada',
+    'sospeso 4': 'suspendido de cuarta',
+    'sospeso 2': 'suspendido de segunda',
+    '7 sospeso': '7 suspendido',
+    'maggiore add9': 'mayor add9',
+    'minore add9': 'menor add9',
+    'nona di dominante': 'novena de dominante',
+    'minore nona': 'menor novena',
+    '7 con nona bemolle': '7 con novena bemol',
+    '7 con nona diesis': '7 con novena sostenida',
+    '7 con #11': '7 con undécima aumentada',
+    '7 con quinta bemolle': '7 con quinta bemol',
+    'dominante alterato': 'dominante alterado',
+    undicesima: 'undécima',
+    'minore undicesima': 'menor undécima',
+    tredicesima: 'decimotercera',
+    'minore tredicesima': 'menor decimotercera',
+    '7 con tredicesima bemolle': '7 con decimotercera bemol',
+    '9 con #11': '9 con undécima aumentada',
+    '13 con #11': '13 con undécima aumentada',
+    'maj7 con #11': 'maj7 con undécima aumentada',
+    'minore 7 con #5': 'menor 7 con quinta aumentada',
+    'minore maj9': 'menor con novena mayor',
+    'minore 6/9': 'menor 6/9',
+    'minore 7 ♭9': 'menor 7 ♭9',
+    '9 sospeso': '9 suspendido',
+    '13 sospeso': '13 suspendido',
+    '13 con nona bemolle': '13 con novena bemol',
+    'maggiore add11': 'mayor add11',
+    /* instruments */
+    'Sax contralto': 'Saxo alto',
+    'Sax baritono': 'Saxo barítono',
+    'Sax tenore': 'Saxo tenor',
+    'Sax soprano': 'Saxo soprano',
+    Pianoforte: 'Piano',
+    Chitarra: 'Guitarra',
+    Basso: 'Bajo',
+    Violino: 'Violín',
+    Violoncello: 'Violonchelo',
+    Flauto: 'Flauta',
+    Clarinetto: 'Clarinete',
+    Tromba: 'Trompeta',
+    Corno: 'Trompa',
+    Trombone: 'Trombón',
+    'sax contralto': 'saxo alto',
+    'sax baritono': 'saxo barítono',
+    'sax tenore': 'saxo tenor',
+    'sax soprano': 'saxo soprano',
+    pianoforte: 'piano',
+    chitarra: 'guitarra',
+    'basso elettrico': 'bajo eléctrico',
+    violino: 'violín',
+    violoncello: 'violonchelo',
+    flauto: 'flauta',
+    'clarinetto in Sib': 'clarinete en Si♭',
+    'tromba in Sib': 'trompeta en Si♭',
+    'corno in Fa': 'trompa en Fa',
+    trombone: 'trombón',
+    /* metronome */
+    'Gli accenti devono sommare': 'Los acentos deben sumar',
+    'gli accenti cadono su': 'los acentos caen en',
+    'il primo battito': 'el primer pulso',
+    'pers.': 'pers.',
+    'es.': 'p. ej.',
+    Volume: 'Volumen',
+    'Tap tempo': 'Marcar el tempo',
+    Click: 'Clic',
+    Beep: 'Bip',
+    'Nuova versione disponibile': 'Nueva versión disponible',
+    Aggiorna: 'Actualizar',
+    Versione: 'Versión',
+    Privacy: 'Privacidad',
+  };
+  /* Italian is the source language; English and Spanish are dictionaries keyed by the Italian text */
+  const DICTS = { en: EN, es: ES };
   const LANG = (() => {
-    if (st.lang === 'it' || st.lang === 'en') return st.lang;
-    return /^it\b/i.test(navigator.language || 'it') ? 'it' : 'en';
+    if (st.lang === 'it' || st.lang === 'en' || st.lang === 'es') return st.lang;
+    const nav = navigator.language || 'it';
+    return /^it\b/i.test(nav) ? 'it' : /^es\b/i.test(nav) ? 'es' : 'en';
   })();
-  if (LANG === 'en') {
-    T = (s) => EN[s] ?? s;
-    document.documentElement.lang = 'en';
-  }
+  const DICT = DICTS[LANG];
+  if (DICT) T = (s) => DICT[s] ?? s;
+  document.documentElement.lang = LANG;
   /* translate the static page once (labels, placeholders, aria-labels) */
   function translatePage(root) {
-    if (LANG !== 'en') return;
+    if (!DICT) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
       const t = n.nodeValue.trim().replace(/\s+/g, ' ');
-      if (t && EN[t] !== undefined && n.parentElement.tagName !== 'SCRIPT')
-        n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, EN[t]);
+      if (t && DICT[t] !== undefined && n.parentElement.tagName !== 'SCRIPT')
+        n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, DICT[t]);
     }
-    root.querySelectorAll('[aria-label],[placeholder],optgroup[label]').forEach((el) => {
-      for (const a of ['aria-label', 'placeholder', 'label']) {
+    root.querySelectorAll('[aria-label],[placeholder],optgroup[label],[title]').forEach((el) => {
+      for (const a of ['aria-label', 'placeholder', 'label', 'title']) {
         const v = el.getAttribute(a);
-        if (v && EN[v] !== undefined) el.setAttribute(a, EN[v]);
+        if (v && DICT[v] !== undefined) el.setAttribute(a, DICT[v]);
       }
     });
   }
@@ -890,11 +1237,12 @@
     lab.forEach((k, m) => {
       const isB = blk.includes(m % 12),
         cx = pos[m],
-        cy = isB ? 44 : HK - 14,
+        cy = isB ? 42 : HK - 15,
         root = m === rm;
-      dots += `<circle cx="${cx}" cy="${cy}" r="8" class="${root ? 'rt' : 'dt'}"/><text x="${cx}" y="${cy + 3}" text-anchor="middle" class="${root ? 'rk' : 'k'}">${esc(k)}</text>`;
+      /* labels at 12 units: about 11 px on a phone, never below 10 */
+      dots += `<circle cx="${cx}" cy="${cy}" r="10" class="${root ? 'rt' : 'dt'}"/><text x="${cx}" y="${cy + 4.2}" text-anchor="middle" class="${root ? 'rk' : 'k'}">${esc(k)}</text>`;
     });
-    return `<figure class="cd"><svg viewBox="-1 -1 ${wx * WK + 2} ${HK + 3}" role="img" aria-label="${T('Accordo sulla tastiera')}">${wh}${bl}${dots}</svg><figcaption>${T('Accordo sulla tastiera')} · R = ${T('fondamentale')}</figcaption></figure>`;
+    return `<figure class="cd"><svg class="kbd" viewBox="-1 -1 ${wx * WK + 2} ${HK + 3}" role="img" aria-label="${T('Accordo sulla tastiera')}">${wh}${bl}${dots}</svg><figcaption>${T('Accordo sulla tastiera')} · R = ${T('fondamentale')}</figcaption></figure>`;
   }
   function fretD(ns, B, I) {
     const pcs = new Map();
@@ -906,7 +1254,7 @@
     const rp = pcOf(ns[0].t);
     const tun = [...I.tun].reverse(),
       n = I.fr,
-      cw = I.nofret ? 36 : 26,
+      cw = I.nofret ? 34 : 22,
       x0 = 46,
       sp = 17,
       top = 12,
@@ -931,14 +1279,15 @@
         if (!pcs.has(p)) continue;
         const cx = f ? x0 + (f - 0.5) * cw : x0 - 11,
           root = p === rp;
-        g += `<circle cx="${cx}" cy="${yS(i)}" r="7.2" class="${root ? 'rt' : 'dt'}${f ? '' : ' open'}"/><text x="${cx}" y="${yS(i) + 2.8}" text-anchor="middle" class="${root ? 'rk' : 'k'}">${esc(pcs.get(p))}</text>`;
+        g += `<circle cx="${cx}" cy="${yS(i)}" r="8.3" class="${root ? 'rt' : 'dt'}${f ? '' : ' open'}"/><text x="${cx}" y="${yS(i) + 3.6}" text-anchor="middle" class="${root ? 'rk' : 'k'}">${esc(pcs.get(p))}</text>`;
       }
     });
     const nums = I.nofret ? [1, 2, 3, 4, 5, 6, 7] : [3, 5, 7, 9, 12];
     nums.forEach(
       (f) => (g += `<text x="${x0 + (f - 0.5) * cw}" y="${H - 3}" text-anchor="middle" class="fn">${f}</text>`),
     );
-    return `<figure class="cd"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("Note dell'accordo sul manico")}">${g}</svg><figcaption>${T(I.nofret ? 'Prima posizione: semitoni dalla corda vuota' : "Tutte le note dell'accordo, tasti 0–12")} · R = ${T('fondamentale')}</figcaption></figure>`;
+    /* never drawn below 95% of its size, so the labels stay above 10 px; a narrow card scrolls it sideways */
+    return `<figure class="cd scroll"><svg class="neckd" style="min-width:${Math.round(W * 0.95)}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("Note dell'accordo sul manico")}">${g}</svg><figcaption>${T(I.nofret ? 'Prima posizione: semitoni dalla corda vuota' : "Tutte le note dell'accordo, tasti 0–12")} · R = ${T('fondamentale')}</figcaption></figure>`;
   }
   /* playable shapes for fretted instruments: one note per string, inside a 4-fret window, at most 4 fingers (a barre counts as one) */
   function voicings(ns, B, I) {
@@ -1034,7 +1383,7 @@
   function box(v, I, lab, root) {
     const tun = I.tun,
       S = tun.length,
-      sp = S >= 6 ? 13 : 17,
+      sp = S >= 6 ? 15 : 18,
       x0 = 20,
       y0 = 26,
       fh = 17,
@@ -1057,7 +1406,7 @@
       const a = bar[0],
         b = bar[bar.length - 1];
       if (v.f.slice(a, b + 1).every((f) => f >= mn))
-        g += `<rect x="${X(a) - 6}" y="${Y(mn) - 6}" width="${X(b) - X(a) + 12}" height="12" rx="6" class="dt" opacity=".35"/>`;
+        g += `<rect x="${X(a) - 7.2}" y="${Y(mn) - 7.2}" width="${X(b) - X(a) + 14.4}" height="14.4" rx="7.2" class="dt" opacity=".35"/>`;
     }
     v.f.forEach((f, i) => {
       const p = f >= 0 ? (tun[i] + f) % 12 : null,
@@ -1067,9 +1416,9 @@
       else if (f === 0)
         g += `<circle cx="${X(i)}" cy="${y0 - 11}" r="5.5" class="${rt ? 'rt' : 'open'}" fill="none" stroke="var(--staff)" stroke-width="1.2"/>${rt ? `<text x="${X(i)}" y="${y0 - 8.6}" text-anchor="middle" class="rk">R</text>` : ''}`;
       else
-        g += `<circle cx="${X(i)}" cy="${Y(f)}" r="6.3" class="${rt ? 'rt' : 'dt'}"/><text x="${X(i)}" y="${Y(f) + 2.7}" text-anchor="middle" class="${rt ? 'rk' : 'k'}">${esc(t)}</text>`;
+        g += `<circle cx="${X(i)}" cy="${Y(f)}" r="7.2" class="${rt ? 'rt' : 'dt'}"/><text x="${X(i)}" y="${Y(f) + 3.3}" text-anchor="middle" class="${rt ? 'rk' : 'k'}">${esc(t)}</text>`;
     });
-    return `<svg viewBox="0 0 ${W} ${y0 + N * fh + 6}" role="img" aria-label="${T('Diteggiatura')}: ${v.f.map((f) => (f < 0 ? 'x' : f)).join(' ')}">${g}</svg>`;
+    return `<svg class="shape" viewBox="0 0 ${W} ${y0 + N * fh + 6}" role="img" aria-label="${T('Diteggiatura')}: ${v.f.map((f) => (f < 0 ? 'x' : f)).join(' ')}">${g}</svg>`;
   }
   function shapesD(ns, B, I) {
     const V = voicings(ns, B, I),
@@ -1966,7 +2315,7 @@
       ? songs
           .map(
             (s, i) =>
-              `<span class="chip song"><button class="sname" data-s="${i}">${esc(s.n)}</button><button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`,
+              `<span class="chip song"><button class="sname" data-s="${i}" title="${esc(s.n)}">${esc(s.n)}</button><button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`,
           )
           .join('')
       : `<span class="none">${T('Nessun brano salvato')}</span>`;
@@ -2181,7 +2530,7 @@
     let r = null;
     for (const it of [true, false]) {
       const x = root(s, it);
-      if (x && /^\s*(m|M|min|mi|minore|minor|maggiore|magg|major|maj|-)?\.?\s*$/i.test(x.rest)) {
+      if (x && /^\s*(m|M|min|mi|minore|minor|menor|maggiore|magg|major|maj|mayor|may|-)?\.?\s*$/i.test(x.rest)) {
         r = x;
         break;
       }
@@ -2191,7 +2540,7 @@
       return;
     }
     const rest = r.rest.trim().replace(/\.$/, ''),
-      minor = rest !== 'M' && /^(m|min|mi|minore|minor|-)$/i.test(rest),
+      minor = rest !== 'M' && /^(m|min|mi|minore|minor|menor|-)$/i.test(rest),
       [dl, ds] = shift();
     let K = trans(r, dl, ds),
       f = fifths({ ...K, o: 4 }, minor);
@@ -2781,8 +3130,9 @@
     if (!f) {
       tunerSay('');
       dial.classList.remove('ok', 'live');
-      $('tnote').textContent = '–';
-      $('tcents').textContent = tn.on ? T('Suona una nota…') : ' ';
+      /* at rest the needle is off (resting on the centre it would read "in tune") and the dial invites a note */
+      $('tnote').textContent = T('Suona una nota');
+      $('tcents').textContent = tn.on ? T('Ti sto ascoltando…') : T("Avvia l'accordatore e suona una nota lunga.");
       $('tneedle').style.transform = 'rotate(0deg)';
       return;
     }
@@ -2912,6 +3262,7 @@
   $('refm').onclick = () => setRef(st.ref - 1);
   $('refp').onclick = () => setRef(st.ref + 1);
   $('tref').onclick = playRef;
+  tunerShow(0);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) tunerStop();
   });
@@ -3013,6 +3364,14 @@
     pitchOf,
     tunerShow,
     refMidi,
+    dicts: () => DICTS,
+    /* every label the app builds from its tables, so tests can check each one is translated */
+    labels: () => [
+      ...Object.values(Q).map((q) => q[1]),
+      ...Object.values(SC).flatMap((s) => [s[0], s[2]]),
+      ...Object.values(SAX).flatMap((s) => [s.s, s.n]),
+      ...PRE.map((p) => p[0]),
+    ],
     sounding,
     bassPlan,
     audio: () => (ac(), { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }),

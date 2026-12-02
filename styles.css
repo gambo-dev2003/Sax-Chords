@@ -68,7 +68,7 @@
   --key-w-line: #cfc8bb;
   --key-w-on: #ffe3b8;
   --key-b: #1b1a1d;
-  --key-b-on: #8a5212;
+  --key-b-on: #e0922f;
   --board: rgba(23, 20, 15, 0.045);
   --toast-bg: #17140f;
   --toast-ink: #f4f1ea;
@@ -93,11 +93,11 @@
     color-scheme: dark;
     --bg: #0c0d10;
     --glow: rgba(244, 174, 69, 0.1);
-    --surface: #16171b;
-    --surface-2: #1e1f24;
-    --surface-3: #2a2c32;
-    --line: rgba(255, 255, 255, 0.07);
-    --line-2: rgba(255, 255, 255, 0.13);
+    --surface: #1b1c22;
+    --surface-2: #24262c;
+    --surface-3: #30323a;
+    --line: rgba(255, 255, 255, 0.095);
+    --line-2: rgba(255, 255, 255, 0.16);
     --ink: #f3eee6;
     --mute: #9c9da4;
     --staff: #e6e1d8;
@@ -108,19 +108,19 @@
     --danger: #ff8a70;
     --sel: #f3eee6;
     --onsel: #16171b;
-    --seg-on: #31333a;
+    --seg-on: #373942;
     --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.9);
     --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
     --glowsh: 0 8px 26px -8px rgba(244, 174, 69, 0.55);
     --bar: rgba(24, 25, 30, 0.84);
-    --solid: #18191d;
+    --solid: #1c1d22;
     --scrim: rgba(0, 0, 0, 0.58);
     --key-w: #e4e0d8;
     --key-w-line: #0c0d10;
     --key-w-on: #f6d49e;
     --key-b: #0b0b0d;
-    --key-b-on: #9a6418;
+    --key-b-on: #c98424;
     --board: rgba(255, 255, 255, 0.04);
     --toast-bg: #f3eee6;
     --toast-ink: #16171b;
@@ -129,8 +129,8 @@
     --hero-line: rgba(244, 174, 69, 0.26);
     --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
     --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
-    --surface-hi: #1a1b20;
-    --surface-lo: #141519;
+    --surface-hi: #1f2026;
+    --surface-lo: #18191e;
     --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
     --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
     --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
@@ -144,11 +144,11 @@
   color-scheme: dark;
   --bg: #0c0d10;
   --glow: rgba(244, 174, 69, 0.1);
-  --surface: #16171b;
-  --surface-2: #1e1f24;
-  --surface-3: #2a2c32;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-2: rgba(255, 255, 255, 0.13);
+  --surface: #1b1c22;
+  --surface-2: #24262c;
+  --surface-3: #30323a;
+  --line: rgba(255, 255, 255, 0.095);
+  --line-2: rgba(255, 255, 255, 0.16);
   --ink: #f3eee6;
   --mute: #9c9da4;
   --staff: #e6e1d8;
@@ -159,19 +159,19 @@
   --danger: #ff8a70;
   --sel: #f3eee6;
   --onsel: #16171b;
-  --seg-on: #31333a;
+  --seg-on: #373942;
   --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.9);
   --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
   --glowsh: 0 8px 26px -8px rgba(244, 174, 69, 0.55);
   --bar: rgba(24, 25, 30, 0.84);
-  --solid: #18191d;
+  --solid: #1c1d22;
   --scrim: rgba(0, 0, 0, 0.58);
   --key-w: #e4e0d8;
   --key-w-line: #0c0d10;
   --key-w-on: #f6d49e;
   --key-b: #0b0b0d;
-  --key-b-on: #9a6418;
+  --key-b-on: #c98424;
   --board: rgba(255, 255, 255, 0.04);
   --toast-bg: #f3eee6;
   --toast-ink: #16171b;
@@ -180,8 +180,8 @@
   --hero-line: rgba(244, 174, 69, 0.26);
   --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
   --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
-  --surface-hi: #1a1b20;
-  --surface-lo: #141519;
+  --surface-hi: #1f2026;
+  --surface-lo: #18191e;
   --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
   --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
   --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
@@ -241,7 +241,8 @@ html {
 .wrap {
   position: relative;
   z-index: 1;
-  max-width: 1240px;
+  /* grows with the window past 1320 px, up to 1800: no jump between breakpoints */
+  max-width: clamp(1240px, 94vw, 1800px);
   margin: 0 auto;
   padding: env(safe-area-inset-top) max(3vw, 14px, env(safe-area-inset-right)) 48px
     max(3vw, 14px, env(safe-area-inset-left));
@@ -437,9 +438,16 @@ h2 {
     flex: none;
   }
 }
-@media (min-width: 1440px) {
-  .ttl small {
-    display: block;
+@media (min-width: 1000px) {
+  /* the subtitle shows only when the brand column really has room for it: hidden, never cut */
+  .brand {
+    container-type: inline-size;
+  }
+  @container (min-width: 420px) {
+    .ttl small {
+      display: block;
+      white-space: nowrap;
+    }
   }
 }
 @media (max-width: 760px) {
@@ -952,6 +960,7 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 .inp textarea::placeholder {
   color: var(--mute);
+  font-size: 19px;
   font-weight: 600;
 }
 .inp .ibtn {
@@ -1059,9 +1068,19 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
     display: none;
   }
 }
+/* a long song name ends in "…" and the × to delete it always stays in view */
 .chip.song {
   gap: 2px;
+  max-width: min(260px, 82vw);
   padding: 0 5px 0 0;
+}
+.chip.song .sname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip.song .x {
+  flex: none;
 }
 .chip.song .sname {
   min-height: 36px;
@@ -1130,6 +1149,11 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   font-weight: 800;
   letter-spacing: -0.01em;
 }
+/* chord suffixes in the mini-player: at least 11 px */
+.transport .hscroll button sup {
+  font-size: 11px;
+  vertical-align: 0.6em;
+}
 .transport .hscroll button.now {
   background: var(--brass);
   color: var(--onaccent);
@@ -1186,7 +1210,7 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 .tempo b small {
   display: block;
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--mute);
@@ -1248,20 +1272,31 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 
 /* ---------- chords: layout ---------- */
+/* songs and examples are their own panel: under the editor on a phone, and on a large screen in the
+   sticky side column, so the space under the editor is never empty */
+.library .lib-row {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 @media (min-width: 1000px) {
   .cols {
     display: grid;
-    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
     gap: 20px;
     align-items: start;
   }
-  .editor {
+  .side {
     position: sticky;
     top: 12px;
+    display: grid;
+    gap: 16px;
     max-height: calc(100vh - 24px);
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+  }
+  .side > .panel {
     margin-bottom: 0;
   }
 }
@@ -1284,9 +1319,10 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 
 /* ---------- chords: cards ---------- */
+/* as many 300 px columns as fit, up to three: one on a phone, two on a laptop, three on a large screen */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(300px, calc((100% - 32px) / 3))), 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -1474,7 +1510,7 @@ svg.staff {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--accent-ink);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1563,22 +1599,44 @@ details[open] > summary .ar {
   text-align: center;
   color: var(--mute);
 }
+/* three shapes, each at least 126 px wide so dots and labels read well (over 10 px); a narrow card shows two
+   whole ones and the third is a swipe away */
 .cd.shapes .boxes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(126px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cd.shapes .boxes::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 560px) {
+  .cd.shapes .boxes {
+    padding-right: 24px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
 }
 .cd.shapes .boxes > div {
+  scroll-snap-align: start;
   text-align: center;
 }
 .cd.shapes svg {
-  max-height: 150px;
+  max-height: none;
 }
+/* the position of each shape as a clear tag: open position, fret 5, fret 10 */
 .cd.shapes small {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--mute);
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.3;
 }
 .neck > summary {
   margin: -4px 0 12px;
@@ -1665,6 +1723,42 @@ details[open] > summary .ar {
     700 8px 'Plus Jakarta Sans',
     'Tonica Accidentals',
     sans-serif;
+}
+/* label sizes per diagram, in drawing units, chosen so that on screen they never fall under 10 px */
+.cd .kbd .k,
+.cd .kbd .rk {
+  font-size: 12px;
+  letter-spacing: -0.03em;
+}
+.cd .neckd .k,
+.cd .neckd .rk {
+  font-size: 11.5px;
+  letter-spacing: -0.04em;
+}
+.cd .neckd .sn,
+.cd .neckd .fn {
+  font-size: 11px;
+}
+.cd .shape .k,
+.cd .shape .rk {
+  font-size: 9.5px;
+  letter-spacing: -0.03em;
+}
+.cd .shape .sn,
+.cd .shape .fn {
+  font-size: 10px;
+}
+/* the full neck keeps a readable size and scrolls sideways in a narrow card */
+.cd.scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cd.scroll svg {
+  max-height: none;
+}
+.cd.scroll figcaption {
+  position: sticky;
+  left: 0;
 }
 
 /* ---------- keys ---------- */
@@ -1824,7 +1918,7 @@ details[open] > summary .ar {
   box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
 }
 .lib {
-  columns: 3 300px;
+  columns: 4 300px;
   column-gap: 14px;
   margin-top: 14px;
 }
@@ -1915,6 +2009,20 @@ details[open] > summary .ar {
   .metro > div:first-child {
     position: sticky;
     top: 24px;
+  }
+}
+@media (min-width: 1400px) {
+  /* a wide screen: the settings flow in two columns beside the dial instead of one long strip */
+  .metro {
+    grid-template-columns: minmax(340px, 0.7fr) minmax(0, 2fr);
+    gap: 56px;
+  }
+  .metro > div:last-child {
+    columns: 2 340px;
+    column-gap: 44px;
+  }
+  .metro > div:last-child > * {
+    break-inside: avoid;
   }
 }
 .dial .bezel {
@@ -2031,7 +2139,7 @@ details[open] > summary .ar {
   line-height: 1;
 }
 .sigs button small {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--mute);
 }
@@ -2092,6 +2200,19 @@ details[open] > summary .ar {
   padding: 0 6px;
   font-size: 13.5px;
 }
+@media (max-width: 560px) {
+  /* four long words do not fit in one row on a phone: two by two */
+  .seg#msub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  /* segmented buttons with long words (Spanish "Automáticos", "Semicorcheas") shrink instead of spilling */
+  .seg button {
+    padding: 0 6px;
+    font-size: 13.5px;
+    line-height: 1.15;
+  }
+}
 #mtap {
   width: 100%;
   min-height: 56px;
@@ -2112,6 +2233,20 @@ details[open] > summary .ar {
   }
   .crow {
     grid-template-columns: 64px auto 74px minmax(0, 1fr);
+  }
+}
+@media (max-width: 359px) {
+  /* the accent field keeps room for its example */
+  .crow {
+    grid-template-columns: 52px auto 64px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .crow input,
+  .crow select {
+    padding: 0 8px;
+  }
+  .crow #sg::placeholder {
+    font-size: 14px;
   }
 }
 
@@ -2452,6 +2587,7 @@ details[open] > summary .ar {
 }
 .tdial {
   position: relative;
+  width: 100%;
   max-width: 440px;
   margin: 0 auto;
   padding: 18px 18px 24px;
@@ -2590,6 +2726,22 @@ details[open] > summary .ar {
   color: var(--accent-ink);
   text-shadow: 0 0 28px var(--ring);
 }
+/* at rest: no needle (on the centre mark it would look "in tune") and an invitation in place of the note;
+   the line keeps the note's height so nothing jumps when a sound arrives */
+.needle {
+  transition:
+    transform 0.14s cubic-bezier(0.3, 0.8, 0.4, 1),
+    opacity 0.2s;
+}
+.tdial:not(.live) .needle {
+  opacity: 0;
+}
+.tdial:not(.live) .tnote {
+  font-size: 26px;
+  line-height: clamp(68px, 9vw, 96px);
+  letter-spacing: -0.02em;
+  color: var(--mute);
+}
 .tcents {
   margin-top: 8px;
   font-size: 14px;
@@ -2606,6 +2758,15 @@ details[open] > summary .ar {
     padding-bottom: 40px;
   }
 }
+@media (min-width: 1400px) {
+  .tuner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 72px;
+  }
+  .tdial {
+    max-width: 560px;
+  }
+}
 #v-accordatore .tempo {
   order: 0;
   padding: 4px;
@@ -2618,12 +2779,6 @@ details[open] > summary .ar {
     grid-template-columns: 1fr;
     gap: 22px;
   }
-  .tabs button {
-    font-size: 10.5px;
-  }
-  .tabs svg {
-    padding: 3px 10px;
-  }
 }
 /* read by screen readers, not shown */
 .srtxt {
@@ -2635,39 +2790,102 @@ details[open] > summary .ar {
   white-space: nowrap;
 }
 
-/* ---------- very narrow phones (320–380 px): five tab labels and the transport must still fit ---------- */
-@media (max-width: 380px) {
+/* ---------- phone bottom bars: opaque (no text showing through) and as low as they can be ---------- */
+@media (max-width: 760px) {
   .tabs {
-    left: 6px;
-    right: 6px;
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
     padding: 4px;
-    gap: 0;
+    background: var(--solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .tabs button {
     min-width: 0;
-    padding: 0 1px;
-    font-size: 9.5px;
-    letter-spacing: -0.02em;
+    min-height: 50px;
+    gap: 2px;
+    padding: 0 2px;
+    font-size: 10.5px;
+    letter-spacing: -0.01em;
   }
   .tabs svg {
-    padding: 3px 8px;
+    width: 20px;
+    height: 20px;
+    padding: 3px 12px;
   }
-  /* transport on two rows: play, tempo and repeat above, the chord chips get the full width below */
+  .transport {
+    left: 10px;
+    right: 10px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    padding: 4px;
+    background: var(--solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .transport .pbtn {
+    width: 42px;
+    height: 42px;
+  }
+  .transport .tempo button {
+    width: 24px;
+  }
+  .transport .tempo b {
+    min-width: 36px;
+    font-size: 13.5px;
+  }
   #v-accordi {
-    padding-bottom: 120px;
+    padding-bottom: 64px;
+  }
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .toast {
+    bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+}
+/* 360–400 px: a touch smaller so the longest label ("Accordatore") keeps a margin inside its button */
+@media (max-width: 400px) {
+  .tabs {
+    left: 8px;
+    right: 8px;
+    gap: 1px;
+  }
+  .tabs button {
+    font-size: 10px;
+    letter-spacing: -0.015em;
+  }
+}
+/* under 360 px: icons only in the tab bar (each button keeps its name for screen readers),
+   and the transport keeps one row by leaving the tempo to the Metronome tab */
+@media (max-width: 359px) {
+  .tabs {
+    left: 6px;
+    right: 6px;
+  }
+  .tabs .tl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tabs button {
+    min-height: 46px;
+  }
+  .tabs svg {
+    width: 22px;
+    height: 22px;
+    padding: 4px 10px;
   }
   .transport {
     left: 6px;
     right: 6px;
-    flex-wrap: wrap;
-    row-gap: 4px;
+    bottom: calc(70px + env(safe-area-inset-bottom));
   }
-  .transport .hscroll {
-    order: 5;
-    flex: 1 0 100%;
-  }
-  .loop {
-    margin-left: auto;
+  .transport .tempo {
+    display: none;
   }
 }
 
@@ -2708,7 +2926,7 @@ details[open] > summary .ar {
     padding: 0;
   }
   .transport {
-    bottom: calc(66px + env(safe-area-inset-bottom));
+    bottom: calc(64px + env(safe-area-inset-bottom));
     padding: 4px;
   }
   .transport .pbtn {

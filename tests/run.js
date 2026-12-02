@@ -39,6 +39,27 @@ function check(name, got, want) {
     `${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     got:  ${JSON.stringify(got)}\n     want: ${JSON.stringify(want)}`}`,
   );
 }
+/* runs in the page: every tab label sits inside its button with a margin and clear of its neighbour */
+function labelsFit(bs) {
+  const boxes = bs.map((b) => [b.querySelector('.tl').getBoundingClientRect(), b.getBoundingClientRect()]);
+  return boxes.every(
+    ([t, b], i) =>
+      t.width > 1 && t.left >= b.left + 1 && t.right <= b.right - 1 && (!i || t.left >= boxes[i - 1][0].right + 2),
+  );
+}
+/* runs in the page: the smallest label in the chord diagrams, in real screen pixels */
+function smallestDiagramText() {
+  let min = Infinity;
+  document.querySelectorAll('.cd svg').forEach((svg) => {
+    const vb = svg.viewBox.baseVal,
+      k = svg.getBoundingClientRect().width / vb.width;
+    if (!k) return;
+    svg.querySelectorAll('text.k, text.rk').forEach((t) => {
+      min = Math.min(min, parseFloat(getComputedStyle(t).fontSize) * k);
+    });
+  });
+  return Math.round(min * 10) / 10;
+}
 /* one group of checks; if it throws, it counts as a failure and the run goes on */
 async function section(name, fn) {
   console.log(`\n# ${name}`);
@@ -391,23 +412,43 @@ async function section(name, fn) {
     });
 
     await section('Phone layout', async () => {
+      for (const w of [360, 390]) {
+        const p = await open({ viewport: { width: w, height: 760 } });
+        await p.goto(BASE);
+        check(`${w} px: tab labels fit with room to spare`, await p.$$eval('#tabs button', labelsFit), true);
+        check(
+          `${w} px: chord placeholder on one line`,
+          await p.$eval('#q', (q) => (q.value = '', q.dispatchEvent(new Event('input')), q.offsetHeight <= 66)),
+          true,
+        );
+        await p.goto(BASE + '#metronomo');
+        check(
+          `${w} px: subdivision buttons fit`,
+          await p.$$eval('#msub button', (b) => b.every((x) => x.scrollWidth <= x.clientWidth && x.getBoundingClientRect().right <= innerWidth)),
+          true,
+        );
+        await p.context().close();
+      }
       const small = await open({ viewport: { width: 320, height: 640 } });
       await small.goto(BASE);
       check(
-        '320 px: tab labels fit',
-        await small.$$eval('#tabs button', (bs) => {
-          const boxes = bs.map((b) => {
-            const r = document.createRange();
-            r.selectNodeContents(b.lastChild);
-            return [r.getBoundingClientRect(), b.getBoundingClientRect()];
-          });
-          return boxes.every(
-            ([t, b], i) => t.left >= b.left - 0.5 && t.right <= b.right + 0.5 && (!i || t.left >= boxes[i - 1][0].right),
-          );
-        }),
+        '320 px: icons only, each tab still named',
+        await small.$$eval('#tabs button', (bs) =>
+          bs.every((b) => b.querySelector('.tl').getBoundingClientRect().width <= 1 && b.getAttribute('aria-label')),
+        ),
         true,
       );
-      check('320 px: chord chips get room', await small.$eval('#tchips', (e) => e.clientWidth >= 240), true);
+      check('320 px: chord chips get room', await small.$eval('#tchips', (e) => e.clientWidth >= 190), true);
+      check(
+        'bottom bars are opaque',
+        await small.$$eval('#tabs, #transport', (els) =>
+          els.every((e) => {
+            const c = getComputedStyle(e).backgroundColor;
+            return !/rgba\(.*,\s*0?\.\d+\)$/.test(c) && c !== 'transparent';
+          }),
+        ),
+        true,
+      );
       check('320 px: no sideways scroll', await small.evaluate(() => document.documentElement.scrollWidth <= 320), true);
       check(
         '320 px: editor label on one line',
@@ -443,6 +484,194 @@ async function section(name, fn) {
         true,
       );
       await land.context().close();
+    });
+
+    await section('Readable details', async () => {
+      const p = await open({ viewport: { width: 360, height: 740 } });
+      for (const [sax, q] of [
+        ['piano', 'Dbmaj7'],
+        ['guitar', 'Am7'],
+        ['bass', 'Am7'],
+        ['violin', 'Am7'],
+      ]) {
+        await fresh(p, { sax, q });
+        await p.evaluate(() => document.querySelectorAll('.neck').forEach((d) => (d.open = true)));
+        check(`360 px, ${sax}: diagram labels at least 10 px`, (await p.evaluate(smallestDiagramText)) >= 10, true);
+      }
+      check(
+        'mini-player chord suffixes at least 10.5 px',
+        await p.$$eval('#tchips sup', (s) => s.every((x) => parseFloat(getComputedStyle(x).fontSize) >= 10.5)),
+        true,
+      );
+      check('BPM label at least 10.5 px', await p.$eval('#tbpm small', (s) => parseFloat(getComputedStyle(s).fontSize)), 10.5);
+      await fresh(p, { sax: 'guitar', q: 'Am7' });
+      check(
+        'guitar shapes: two whole shapes in view at 360 px',
+        await p.$$eval('.shapes .boxes > div', (d) => {
+          const box = d[0].parentElement.getBoundingClientRect();
+          return d.filter((x) => x.getBoundingClientRect().right <= box.right + 0.5).length >= 2;
+        }),
+        true,
+      );
+      await p.evaluate(() =>
+        localStorage.setItem('saxsongs', JSON.stringify([{ n: 'Autumn Leaves, versione lunghissima con intro e coda', q: 'Am7' }])),
+      );
+      await p.reload();
+      check(
+        'long song name ends in an ellipsis and its × stays in view',
+        await p.$eval('#songs .chip', (c) => {
+          const n = c.querySelector('.sname'),
+            x = c.querySelector('.x').getBoundingClientRect();
+          return getComputedStyle(n).textOverflow === 'ellipsis' && n.scrollWidth > n.clientWidth && x.right <= innerWidth;
+        }),
+        true,
+      );
+      await p.goto(BASE + '#accordatore');
+      check(
+        'tuner at rest: an invitation, no needle',
+        await p.evaluate(() => [
+          document.getElementById('tnote').textContent,
+          getComputedStyle(document.getElementById('tneedle')).opacity,
+        ]),
+        ['Suona una nota', '0'],
+      );
+      await p.evaluate(() => __tonica.tunerShow(440));
+      await p.waitForTimeout(300);
+      check('tuner hearing a note: needle on', await p.$eval('#tneedle', (n) => getComputedStyle(n).opacity), '1');
+      await p.context().close();
+    });
+
+    await section('Large screens', async () => {
+      const cols = (p) =>
+        p.$eval('#out', (g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter((x) => x.endsWith('px')).length);
+      for (const [w, n, sub] of [
+        [1280, 2, false],
+        [1440, 2, false],
+        [1920, 3, true],
+        [2560, 3, true],
+      ]) {
+        const p = await open({ viewport: { width: w, height: 1000 } });
+        await fresh(p, { q: 'Dm7 G7 | Cmaj7 | Am7 D7 | Gmaj7' });
+        check(`${w} px: ${n} columns of chord cards`, await cols(p), n);
+        check(
+          `${w} px: subtitle ${sub ? 'shown whole' : 'hidden'}`,
+          await p.evaluate(() => {
+            const s = document.querySelector('.ttl small'),
+              r = s.getBoundingClientRect(),
+              tabs = document.getElementById('tabs').getBoundingClientRect();
+            return r.width === 0 ? 'hidden' : r.right <= tabs.left && s.scrollWidth <= s.clientWidth + 1 ? 'whole' : 'cut';
+          }),
+          sub ? 'whole' : 'hidden',
+        );
+        check(
+          `${w} px: songs sit under the editor`,
+          await p.evaluate(() => {
+            const e = document.querySelector('.editor').getBoundingClientRect(),
+              l = document.querySelector('.library').getBoundingClientRect();
+            return Math.abs(l.left - e.left) < 1 && l.top > e.bottom && l.top - e.bottom < 40;
+          }),
+          true,
+        );
+        check(`${w} px: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        await p.context().close();
+      }
+    });
+
+    await section('Spanish interface', async () => {
+      const es = await open({ locale: 'es-ES', viewport: { width: 360, height: 740 } });
+      await es.goto(BASE);
+      check('html lang', await es.evaluate(() => document.documentElement.lang), 'es');
+      check('tabs', await es.$$eval('#tabs button', (e) => e.map((x) => x.textContent.trim())), [
+        'Acordes',
+        'Tonalidad',
+        'Escalas',
+        'Metrónomo',
+        'Afinador',
+      ]);
+      check('tab names for screen readers', await es.$$eval('#tabs button', (e) => e.map((x) => x.getAttribute('aria-label'))), [
+        'Acordes',
+        'Tonalidad',
+        'Escalas',
+        'Metrónomo',
+        'Afinador',
+      ]);
+      check('360 px: tab labels fit', await es.$$eval('#tabs button', labelsFit), true);
+      check('first start: Do Re Mi', await es.$$eval('#out .card .to', (e) => e.map((x) => x.textContent)), ['Lam7', 'Re7', 'Solmaj7']);
+      check('chord kind', await es.textContent('#out .card .kind'), 'menor séptima');
+      check('placeholder', await es.getAttribute('#q', 'placeholder'), 'Escribe los acordes…');
+      /* the same keys as English, plus only words that English shares with Italian */
+      const D = await es.evaluate(() => {
+        const d = __tonica.dicts();
+        return { en: Object.keys(d.en), es: Object.keys(d.es) };
+      });
+      check('every English entry has a Spanish one', D.en.filter((k) => !D.es.includes(k)), []);
+      check(
+        'Spanish-only entries',
+        D.es.filter((k) => !D.en.includes(k)).sort(),
+        ['Beep', 'Click', 'Tap tempo', 'Trombone', 'Volume', 'trombone'],
+      );
+      /* every text the code passes to T() and every fixed text of the page has a translation */
+      const lits = [...read('app.js').matchAll(/\bT\(\s*(['"])((?:\\.|(?!\1).)*)\1\s*[,)]/g)].map((m) =>
+        m[2].replace(/\\'/g, "'"),
+      );
+      const missing = await es.evaluate(
+        ([lits, html]) => {
+          const d = __tonica.dicts().es,
+            out = new Set(),
+            doc = new DOMParser().parseFromString(html, 'text/html'),
+            w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT),
+            same = /^(Tonica|Hz|BPM|N\.C\.|Do Re Mi|C D E|Italiano|English|Español|maj7?|m7?|m7♭5|m6|m9|dim7|7alt|sus4|7sus4|aug|add9|7|6|9|spazio)$/;
+          let n;
+          while ((n = w.nextNode())) {
+            const t = n.nodeValue.trim().replace(/\s+/g, ' ');
+            if (/[A-Za-zÀ-ú]/.test(t) && n.parentElement.tagName !== 'SCRIPT' && d[t] === undefined && !same.test(t)) out.add(t);
+          }
+          doc.querySelectorAll('[aria-label],[placeholder],optgroup[label]').forEach((el) => {
+            for (const a of ['aria-label', 'placeholder', 'label']) {
+              const v = el.getAttribute(a);
+              if (v && d[v] === undefined) out.add(v);
+            }
+          });
+          for (const s of lits) if (d[s] === undefined) out.add(s);
+          for (const s of __tonica.labels()) if (d[s] === undefined && !/^(Bebop|Viola|viola|[\d/ #♭♯maj]+)$/.test(s)) out.add(s);
+          return [...out];
+        },
+        [lits, read('index.html')],
+      );
+      check('nothing left untranslated', missing, []);
+      await es.goto(BASE + '#tonalita');
+      await es.fill('#key', 'Fa mayor');
+      check('key typed in Spanish', (await es.textContent('#keyout .big')).split('para')[0].trim(), 'Re mayor');
+      await es.fill('#key', 'Sol menor');
+      check('minor key typed in Spanish', (await es.textContent('#keyout .big')).split('para')[0].trim(), 'Mi menor');
+      await es.goto(BASE + '#metronomo');
+      check(
+        '360 px: metronome buttons keep their words inside',
+        await es.$$eval('#msub button, #msnd button, #mdur button, #msig button, .mrow button', (b) =>
+          b.every((x) => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().right <= innerWidth),
+        ),
+        true,
+      );
+      await es.click('#instbtn');
+      check(
+        'settings: three languages, Spanish chosen',
+        await es.$$eval('#lang button', (b) => b.map((x) => [x.textContent, x.getAttribute('aria-pressed')])),
+        [
+          ['Italiano', 'false'],
+          ['English', 'false'],
+          ['Español', 'true'],
+        ],
+      );
+      check(
+        '360 px: settings buttons keep their words inside',
+        await es.$$eval('.sheet .seg button', (b) => b.every((x) => x.scrollWidth <= x.clientWidth + 1)),
+        true,
+      );
+      await es.context().close();
+      const mx = await open({ locale: 'es-MX' });
+      await mx.goto(BASE);
+      check('es-MX is Spanish too', await mx.evaluate(() => document.documentElement.lang), 'es');
+      await mx.context().close();
     });
 
     await section('English interface', async () => {

@@ -1,6 +1,6 @@
 # Tonica
 
-**Accordi, scale, tonalità, trasporto, metronomo e accordatore per ogni strumento.** Interfaccia in italiano e inglese.
+**Accordi, scale, tonalità, trasporto, metronomo e accordatore per ogni strumento.** Interfaccia in italiano, inglese e spagnolo.
 
 Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già trasposte per il tuo strumento, con pentagramma, diteggiature e scale per improvvisare.
 
@@ -16,7 +16,8 @@ Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già t
 - **Metronomo**: tutti i tempi (anche dispari e composti) e accenti personalizzati, suddivisioni, tre suoni, volume, lampeggio dello schermo, tap tempo.
 - **Comodità**: barra spaziatrice per avviare e fermare, tema automatico/chiaro/scuro, effetti grafici ridotti automaticamente sui telefoni meno potenti.
 - **Strumenti**: sax contralto, baritono, tenore e soprano, pianoforte, chitarra, basso, violino, viola, violoncello, flauto, clarinetto, tromba, corno, trombone.
-- **Privacy**: nessun dato raccolto, nessun servizio esterno; i caratteri sono inclusi. Vedi `privacy.html`.
+- **Lingue**: italiano, inglese e spagnolo, scelti in automatico dalla lingua del dispositivo o in Impostazioni → Lingua. Nomi delle note Do Re Mi o C D E a scelta (in spagnolo si parte da Do Re Mi). La tonalità si può scrivere anche in spagnolo («Fa mayor», «Sol menor»).
+- **Privacy**: nessun dato raccolto, nessun servizio esterno; i caratteri sono inclusi. Vedi `privacy.html` (in italiano, inglese e spagnolo).
 
 ## Pubblicare l'app
 **Netlify Drop (gratis, il codice resta privato):** trascina la cartella su https://app.netlify.com/drop e ottieni un indirizzo `https://….netlify.app`.
@@ -29,7 +30,7 @@ Poi apri l'indirizzo con Chrome su Android → menu ⋮ → **Installa app**: To
 1. Pubblica l'app su un indirizzo `https://` (vedi sopra).
 2. Su [PWABuilder](https://www.pwabuilder.com) inserisci l'indirizzo e scarica il pacchetto Android. PWABuilder genera anche il file `assetlinks.json`: va messo in `.well-known/assetlinks.json` sul sito, altrimenti l'app mostra la barra dell'indirizzo.
 3. In Google Play Console crea l'app come **a pagamento** e carica il pacchetto.
-4. Per la scheda dello store usa i file in `store/`: `play-icon-512.png`, `feature-graphic.png` (1024×500) e gli screenshot (1080×1920, in italiano e inglese). Come informativa sulla privacy indica l'indirizzo di `privacy.html`.
+4. Per la scheda dello store usa i file in `store/`: `play-icon-512.png`, `feature-graphic.png` (1024×500) e gli screenshot (1080×1920, in italiano, inglese e spagnolo). Come informativa sulla privacy indica l'indirizzo di `privacy.html`.
 
 Il codice di una web app è sempre leggibile da chi la apre nel browser: la protezione vera è vendere il pacchetto sul Play Store e non pubblicizzare l'indirizzo web.
 
@@ -41,13 +42,15 @@ Il codice di una web app è sempre leggibile da chi la apre nel browser: la prot
 | `app.js` | Logica: accordi, trasposizione, diteggiature, audio, metronomo, brani, traduzione inglese |
 | `sw.js` | Funzionamento offline e aggiornamenti |
 | `manifest.webmanifest` | Nome, icone, scorciatoie e screenshot per l'installazione |
-| `privacy.html` | Informativa sulla privacy (italiano e inglese) |
+| `privacy.html` | Informativa sulla privacy (italiano, inglese e spagnolo) |
 | `fonts/` | Caratteri Plus Jakarta Sans e Noto Music (licenza SIL OFL, `fonts/OFL.txt`) e i segni ♯ ♭ da DejaVu Sans (`fonts/DejaVu-LICENSE.txt`) |
 | `store/` | Icona, grafica e screenshot per il Play Store |
 | `tests/run.js` | Test automatici |
 
 **Test:** `npm install`, `npx playwright install chromium`, poi `npm test`. Controlla trasposizione, accordi, sintassi della partitura, tonalità, diteggiature, riproduzione, brani, inglese e funzionamento offline.
 
-**Screenshot dello store:** `npm run screenshots` rigenera i 14 screenshot in `store/` (7 in italiano e 7 in inglese) dall'app vera.
+**Screenshot dello store:** `npm run screenshots` rigenera i 21 screenshot in `store/` (7 in italiano, 7 in inglese e 7 in spagnolo) dall'app vera.
+
+**Traduzioni:** il testo italiano è la chiave; i dizionari `EN` e `ES` in `app.js` hanno le stesse voci. Un testo nuovo va aggiunto a entrambi: `npm test` controlla che non manchi nulla.
 
 **Nuova versione:** aggiorna `APP_VERSION` in `app.js` e `VERSION` in `sw.js`; chi ha l'app installata vede «Nuova versione disponibile · Aggiorna».

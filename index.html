@@ -54,7 +54,7 @@
           <div class="ttl">Tonica<small>Accordi, scale e trasporto per ogni strumento</small></div>
         </div>
         <nav class="tabs" id="tabs" aria-label="Sezioni">
-          <button data-v="accordi">
+          <button data-v="accordi" aria-label="Accordi">
             <svg
               width="22"
               height="22"
@@ -67,9 +67,9 @@
               <path d="M9 18V5l11-2v13" />
               <circle cx="6" cy="18" r="3" />
               <circle cx="17" cy="16" r="3" /></svg
-            >Accordi
+            ><span class="tl">Accordi</span>
           </button>
-          <button data-v="tonalita">
+          <button data-v="tonalita" aria-label="Tonalità">
             <svg
               width="22"
               height="22"
@@ -80,9 +80,9 @@
               stroke-linecap="round"
             >
               <path d="M10 3 8 21M16 3l-2 18M4 9h16M3 15h16" /></svg
-            >Tonalità
+            ><span class="tl">Tonalità</span>
           </button>
-          <button data-v="scale">
+          <button data-v="scale" aria-label="Scale">
             <svg
               width="22"
               height="22"
@@ -93,9 +93,9 @@
               stroke-linecap="round"
             >
               <path d="M3 20h4v-4h4v-4h4V8h4V4" /></svg
-            >Scale
+            ><span class="tl">Scale</span>
           </button>
-          <button data-v="metronomo">
+          <button data-v="metronomo" aria-label="Metronomo">
             <svg
               width="22"
               height="22"
@@ -109,9 +109,9 @@
               <path d="M9 3h6l4 18H5z" />
               <path d="M12 15l5-9" />
               <path d="M7.5 15h9" /></svg
-            >Metronomo
+            ><span class="tl">Metronomo</span>
           </button>
-          <button data-v="accordatore">
+          <button data-v="accordatore" aria-label="Accordatore">
             <svg
               width="22"
               height="22"
@@ -125,7 +125,7 @@
               <path d="M4 17a8 8 0 0 1 16 0" />
               <path d="M12 17l4-6" />
               <circle cx="12" cy="17" r="1.2" fill="currentColor" /></svg
-            >Accordatore
+            ><span class="tl">Accordatore</span>
           </button>
         </nav>
         <button class="inst" id="instbtn" aria-label="Impostazioni strumento">
@@ -147,6 +147,7 @@
       <!-- ACCORDI -->
       <section class="view" id="v-accordi">
         <div class="cols">
+          <div class="side">
           <div class="glass panel editor">
             <div class="edhead">
               <label class="lab" for="q">Accordi della partitura</label>
@@ -229,7 +230,7 @@
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
-                placeholder="Scrivi o tocca gli accordi…"
+                placeholder="Scrivi gli accordi…"
               ></textarea>
               <button class="ibtn" id="clr" aria-label="Cancella tutto">
                 <svg
@@ -269,6 +270,8 @@
                 </button>
               </div>
             </div>
+          </div>
+          <div class="glass panel library">
             <div class="lib-row">
               <div class="lrh">
                 <span class="lab">I miei brani <span class="sub">· salvati su questo dispositivo</span></span>
@@ -295,6 +298,7 @@
               <span class="lab">Esempi</span>
               <div class="hscroll" id="pre"></div>
             </div>
+          </div>
           </div>
           <div class="chords">
             <div class="glass transport" id="transport">
@@ -568,7 +572,10 @@
         </div>
         <div>
           <span class="lab">Lingua</span>
-          <div class="seg" id="lang"><button data-v="it">Italiano</button><button data-v="en">English</button></div>
+          <div class="seg" id="lang">
+            <button data-v="it" lang="it">Italiano</button><button data-v="en" lang="en">English</button
+            ><button data-v="es" lang="es">Español</button>
+          </div>
         </div>
         <div>
           <span class="lab">Aspetto</span>
