@@ -1,6 +1,6 @@
 {
   "name": "tonica",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "description": "Accordi, scale, tonalità, trasporto, metronomo e accordatore per ogni strumento",
   "scripts": {

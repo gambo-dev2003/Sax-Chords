@@ -51,8 +51,9 @@ function labelsFit(bs) {
 function smallestDiagramText() {
   let min = Infinity;
   document.querySelectorAll('.cd svg').forEach((svg) => {
+    /* layout width, not the on-screen box: an arriving card is briefly scaled by its 3D entrance */
     const vb = svg.viewBox.baseVal,
-      k = svg.getBoundingClientRect().width / vb.width;
+      k = svg.clientWidth / vb.width;
     if (!k) return;
     svg.querySelectorAll('text.k, text.rk').forEach((t) => {
       min = Math.min(min, parseFloat(getComputedStyle(t).fontSize) * k);

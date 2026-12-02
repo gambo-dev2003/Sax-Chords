@@ -1,5 +1,5 @@
 // Tonica service worker: works offline, picks up new versions as soon as it is online.
-const VERSION = 'tonica-1.7.0';
+const VERSION = 'tonica-1.8.0';
 const SHELL = [
   './',
   './index.html',

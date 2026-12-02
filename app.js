@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.7.0';
+  const APP_VERSION = '1.8.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -1919,12 +1919,14 @@
     tick();
     ui();
     wake(true);
+    $('dial').classList.toggle('run', mode === 'metro');
   }
   function stop(quiet) {
     clearInterval(timer);
     timer = null;
     eng = null;
     clearNow();
+    swingHome();
     $('mdots')
       .querySelectorAll('i')
       .forEach((i) => i.classList.remove('on'));
@@ -1974,7 +1976,10 @@
         d.classList.remove('pulse');
         void d.offsetWidth;
         d.classList.add('pulse');
+        swing(spb);
       }
+      /* the stage light breathes with the music: stronger on the downbeat */
+      stageBeat(pos === 0 ? 1 : gs.has(pos) ? 0.7 : 0.45);
       if (st.flash && (e.mode === 'metro' || st.click)) flash(pos === 0);
     });
     if (e.mode !== 'prog') return;
@@ -2160,7 +2165,7 @@
     });
     return {
       card,
-      html: `<article class="card glass" id="${id}"><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
+      html: `<article class="card glass" id="${id}"><i class="glare" aria-hidden="true"></i><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
   <button class="ibtn" data-p="${ci}" aria-label="${T('Ascolta')} ${esc(sym)}">${PLAY}</button></div>${staff(notes, B ? 1 : 0)}${dia(ns, B)}
   <div class="tones">${ns.map((x) => `<div class="tone${x.k === '1' ? ' r' : ''}"><b>${esc(nm(x.t))}</b><span>${x.k === '1' ? T('fondam.') : esc(x.k.replace('bb', '𝄫').replace('b', '♭').replace('#', '♯'))}</span>${odd(x.t) ? `<span> = ${esc(nm(simple(pcOf(x.t), Math.sign(x.t.A))))}</span>` : ''}</div>`).join('')}</div>
   <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>· ${T("<i>evidenziate</i> le note dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
@@ -2199,7 +2204,7 @@
     if (!items.length)
       items.push({
         key: 'empty|' + st.lang,
-        html: `<div class="glass card empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><div class="et">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
+        html: `<div class="glass card empty">${note3d(96)}<div class="et">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
       });
     patch($('out'), items);
     $('transport').style.display = P.length ? '' : 'none';
@@ -3398,6 +3403,256 @@
       );
     }
   }
+  /* =================================================================================================
+     MOTION AND DEPTH — all of it skipped with reduced motion; the costly parts skipped in light mode
+     ================================================================================================= */
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const light = () => document.documentElement.classList.contains('lite');
+
+  /* a brass note in real depth: the same drawing stacked in layers, each a little further back and darker */
+  function note3d(size) {
+    const L = 9,
+      layer = (k) => {
+        const front = k === 0,
+          shade = Math.round(70 - k * 5),
+          stroke = front ? 'url(#n3g)' : `hsl(34 70% ${shade - 30}%)`,
+          dot = front ? 'url(#n3g)' : `hsl(32 72% ${shade - 32}%)`;
+        return `<svg viewBox="0 0 24 24" style="transform:translateZ(${-k * 1.15}px)">${front ? '<defs><linearGradient id="n3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".45" stop-color="#f4ae45"/><stop offset="1" stop-color="#b8681a"/></linearGradient></defs>' : ''}<path d="M9 18V5l12-2v13" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.3" fill="${dot}"/><circle cx="18" cy="16" r="3.3" fill="${dot}"/>${front ? '<path d="M9.6 6.2 20 4.4" stroke="#fff6e0" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/><circle cx="5" cy="17" r="1" fill="#fff" fill-opacity=".45"/>' : ''}</svg>`;
+      };
+    return `<div class="n3d" style="--s:${size}px" aria-hidden="true"><div class="n3d-r">${Array.from({ length: L }, (_, i) => layer(L - 1 - i)).join('')}</div><i class="n3d-sh"></i></div>`;
+  }
+  const iv = document.querySelector('#intro .intro-in');
+  if (iv) iv.querySelector('svg')?.replaceWith(document.createRange().createContextualFragment(note3d(112)));
+
+  /* the metronome pendulum: one swing per beat, scheduled with the click, so it never drifts */
+  $('dial').insertAdjacentHTML('afterbegin', '<div class="pend" aria-hidden="true"><i></i></div>');
+  let side = 1;
+  function swing(spb) {
+    if (calm()) return;
+    const arm = $('dial').querySelector('.pend i'),
+      to = 24 * side;
+    side = -side;
+    arm.animate([{ transform: `rotate(${-to}deg)` }, { transform: `rotate(${to}deg)` }], {
+      duration: spb * 1000,
+      easing: 'cubic-bezier(0.37, 0, 0.63, 1)',
+      fill: 'forwards',
+    });
+  }
+  function swingHome() {
+    const d = $('dial');
+    d.classList.remove('run');
+    d.querySelector('.pend i')?.animate([{ transform: 'rotate(0deg)' }], { duration: 400, easing: 'ease-out', fill: 'forwards' });
+    side = 1;
+  }
+
+  /* cards and displays lean towards the pointer, with a highlight that follows it (transform only) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const SEL = '.card:not(.empty), .dial, .tdial, .keyres';
+    let cur = null,
+      raf = 0,
+      ev = null;
+    const apply = () => {
+      raf = 0;
+      if (!cur || !ev) return;
+      const r = cur.getBoundingClientRect(),
+        x = (ev.clientX - r.left) / r.width,
+        y = (ev.clientY - r.top) / r.height,
+        k = cur.classList.contains('card') ? 3.2 : 6;
+      cur.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * k).toFixed(2)}deg) rotateY(${((x - 0.5) * k).toFixed(2)}deg) translateZ(0)`;
+      const g = cur.querySelector(':scope > .glare');
+      if (g) g.style.transform = `translate(${(x * r.width - r.width * 0.7).toFixed(0)}px, ${(y * r.height - r.width * 0.7).toFixed(0)}px)`;
+    };
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (calm() || light()) return;
+        const t = e.target.closest?.(SEL);
+        if (t !== cur) {
+          if (cur) {
+            cur.classList.remove('tilt');
+            cur.style.transform = '';
+          }
+          cur = t;
+          cur?.classList.add('tilt');
+        }
+        ev = e;
+        if (cur && !raf) raf = requestAnimationFrame(apply);
+      },
+      { passive: true },
+    );
+    document.addEventListener('pointerleave', () => {
+      if (cur) {
+        cur.classList.remove('tilt');
+        cur.style.transform = '';
+        cur = null;
+      }
+    });
+  }
+
+  /* the stage: light falling from above in slow rays, brass dust drifting at different depths.
+     One small WebGL shader at half resolution and 30 frames a second, paused when the page is hidden,
+     a single still frame with reduced motion, nothing at all in light mode or without WebGL. */
+  let stage = null;
+  function stageBeat(v) {
+    if (stage) stage.beat = Math.max(stage.beat, v);
+  }
+  (function stageInit() {
+    if (light()) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'stage';
+    cv.setAttribute('aria-hidden', 'true');
+    let gl = null;
+    try {
+      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+    } catch (e) {}
+    if (!gl) return;
+    const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const FS = `precision mediump float;
+uniform vec2 R;uniform float T,B,D;uniform vec2 M;uniform vec3 A;
+float h(float n){return fract(sin(n)*43758.5453);}
+float nz(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);float a=h(i.x+i.y*57.),b=h(i.x+1.+i.y*57.),c=h(i.x+(i.y+1.)*57.),d=h(i.x+1.+(i.y+1.)*57.);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+void main(){
+ vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
+ float top=.5*R.y/R.y;
+ vec2 src=vec2(.06*sin(T*.11)+M.x*.05,top+.32);
+ vec2 d=p-src;float ang=atan(d.x,-d.y);float dist=length(d);
+ float cone=smoothstep(.62,.0,abs(ang-M.x*.04));
+ float rays=.5+.5*nz(vec2(ang*10.,T*.12))*nz(vec2(ang*27.-T*.05,3.));
+ float fall=exp(-dist*1.05);
+ float L=cone*rays*fall;
+ float dust=0.;
+ float w=R.x/R.y*.5;
+ for(int i=0;i<24;i++){float f=float(i);float z=h(f*7.13);
+  vec2 q=vec2((h(f*1.7)*2.-1.)*w,mod(h(f*3.1)+T*.006*(.4+z),1.25)-.62);
+  q.x+=.035*sin(T*.18+f*1.3);q+=M*.03*z;
+  float s=mix(.0035,.016,z),b=mix(.0015,.02,z*z);
+  float c=smoothstep(s+b,s*.4,length(p-q));
+  dust+=c*(.3+.7*z)*(.25+1.6*cone*fall);}
+ float k=mix(.42,.95,D)*(.8+.45*B);
+ vec3 col=A*L*k*.62+vec3(1.,.84,.58)*dust*mix(.22,.38,D);
+ float a=clamp(max(col.r,max(col.g,col.b)),0.,1.);
+ gl_FragColor=vec4(col,a);
+}`;
+    const sh = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    };
+    const vs = sh(gl.VERTEX_SHADER, VS),
+      fs = sh(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return;
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs);
+    gl.attachShader(pr, fs);
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n);
+    const uR = U('R'),
+      uT = U('T'),
+      uB = U('B'),
+      uD = U('D'),
+      uM = U('M'),
+      uA = U('A');
+    document.body.prepend(cv);
+    stage = { beat: 0 };
+    let mx = 0,
+      my = 0,
+      tx = 0,
+      ty = 0,
+      last = 0,
+      run = false,
+      /* quality: 1, then lower if the device struggles; 0 means a still frame only */
+      q = 1,
+      slow = 0,
+      prev = 0;
+    const size = () => {
+      /* soft light needs few pixels: at most ~260k, whatever the screen */
+      let w = innerWidth * 0.5 * q,
+        h = innerHeight * 0.5 * q;
+      const k = Math.min(1, Math.sqrt(260000 / Math.max(1, w * h)));
+      cv.width = Math.max(2, Math.round(w * k));
+      cv.height = Math.max(2, Math.round(h * k));
+      gl.viewport(0, 0, cv.width, cv.height);
+    };
+    size();
+    addEventListener('resize', size);
+    addEventListener(
+      'pointermove',
+      (e) => {
+        tx = (e.clientX / innerWidth) * 2 - 1;
+        ty = 1 - (e.clientY / innerHeight) * 2;
+      },
+      { passive: true },
+    );
+    let dark = 1;
+    const draw = (t) => {
+      mx += (tx - mx) * 0.04;
+      my += (ty - my) * 0.04;
+      stage.beat *= 0.9;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uR, cv.width, cv.height);
+      gl.uniform1f(uT, t / 1000);
+      gl.uniform1f(uB, stage.beat);
+      gl.uniform1f(uD, dark);
+      gl.uniform2f(uM, mx, my);
+      gl.uniform3f(uA, 0.96, 0.68, 0.27);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const loop = (t) => {
+      if (!run) return;
+      /* frames arriving late, again and again: lower the quality, and in the end keep a still frame */
+      if (prev && t - prev > 50) slow++;
+      else if (slow > 0) slow -= 0.25;
+      prev = t;
+      if (slow > 20) {
+        slow = 0;
+        q = q > 0.6 ? 0.55 : 0;
+        if (!q) {
+          run = false;
+          return;
+        }
+        size();
+      }
+      requestAnimationFrame(loop);
+      if (t - last < 33) return;
+      last = t;
+      draw(t);
+    };
+    const go = () => {
+      dark = getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 1 : 0;
+      const want = q > 0 && !document.hidden && !calm() && !light();
+      if (want && !run) {
+        run = true;
+        prev = 0;
+        requestAnimationFrame(loop);
+      } else if (!want) {
+        run = false;
+        draw(20000);
+      }
+      cv.hidden = light();
+    };
+    document.addEventListener('visibilitychange', go);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', go);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', go);
+    new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      run = false;
+      cv.remove();
+      stage = null;
+    });
+    go();
+  })();
+
   sync();
   route();
   ui();
