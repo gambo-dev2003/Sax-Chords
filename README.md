@@ -14,6 +14,7 @@ Scrivi gli accordi della partitura e Tonica ti mostra le note da suonare, già t
 - **Tonalità**: tonalità e armatura per il tuo strumento e accordi della tonalità.
 - **Scale**: 31 scale su qualsiasi tonica.
 - **Metronomo**: tutti i tempi (anche dispari e composti) e accenti personalizzati, suddivisioni, tre suoni, volume, lampeggio dello schermo, tap tempo.
+- **Aspetto**: un palco di notte con la luce dall'alto e i bordi in ottone; accordi, tempo, accordatore e tonalità su display ambra; il pentagramma su carta da musica; un'apertura animata alla prima visita della sessione (mai con il movimento ridotto o gli effetti leggeri).
 - **Comodità**: barra spaziatrice per avviare e fermare, tema automatico/chiaro/scuro, effetti grafici ridotti automaticamente sui telefoni meno potenti.
 - **Strumenti**: sax contralto, baritono, tenore e soprano, pianoforte, chitarra, basso, violino, viola, violoncello, flauto, clarinetto, tromba, corno, trombone.
 - **Lingue**: italiano, inglese e spagnolo, scelti in automatico dalla lingua del dispositivo o in Impostazioni → Lingua. Nomi delle note Do Re Mi o C D E a scelta (in spagnolo si parte da Do Re Mi). La tonalità si può scrivere anche in spagnolo («Fa mayor», «Sol menor»).

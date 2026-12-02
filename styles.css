@@ -3017,3 +3017,474 @@ details[open] > summary .ar {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* =====================================================================================================
+   CONCERT HARDWARE — a stage at night lit from above (brass-lit edges, a cone of light on every card)
+   with the displays of a studio instrument: chords, tempo, tuner and key read out in glowing amber,
+   the staff on real manuscript paper, keys that travel, section labels with a status LED.
+   ===================================================================================================== */
+:root {
+  --spot: rgba(244, 174, 69, 0.22);
+  --vignette: rgba(110, 70, 15, 0.1);
+  --edge: linear-gradient(
+    165deg,
+    rgba(214, 140, 40, 0.55),
+    rgba(23, 20, 15, 0.08) 28%,
+    rgba(23, 20, 15, 0.05) 70%,
+    rgba(214, 140, 40, 0.22)
+  );
+  --cone: rgba(255, 190, 100, 0.26);
+  --cone-line: rgba(214, 140, 40, 0.55);
+  /* the amber display is dark in both themes: it is a piece of hardware */
+  --disp: radial-gradient(120% 140% at 50% 0%, #1d1507, #070604 70%);
+  --disp-ink: #ffc266;
+  --disp-mute: #b39a76;
+  --disp-glow: rgba(255, 170, 60, 0.55);
+  --disp-edge: inset 0 2px 8px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(244, 174, 69, 0.2);
+  --paper: radial-gradient(130% 100% at 50% 0%, #fffdf6, #efe5cf);
+  --key-top: linear-gradient(180deg, #ffffff, #f0ebe2);
+  --key-lip: 0 3px 0 #d6cdbd, 0 5px 10px rgba(60, 40, 10, 0.12);
+  --well: inset 0 2px 4px rgba(60, 40, 10, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --spot: rgba(244, 174, 69, 0.24);
+    --vignette: rgba(0, 0, 0, 0.55);
+    --edge: linear-gradient(
+      165deg,
+      rgba(244, 174, 69, 0.45),
+      rgba(255, 255, 255, 0.08) 26%,
+      rgba(255, 255, 255, 0.03) 70%,
+      rgba(244, 174, 69, 0.14)
+    );
+    --cone: rgba(255, 196, 110, 0.22);
+    --cone-line: rgba(255, 210, 140, 0.75);
+    --paper: radial-gradient(130% 100% at 50% 0%, #faf5ea, #e7dcc5);
+    --key-top: linear-gradient(180deg, #31323a, #24252b);
+    --key-lip: 0 3px 0 #08080a, 0 5px 10px rgba(0, 0, 0, 0.5);
+    --well: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+  }
+}
+:root[data-theme='dark'] {
+  --spot: rgba(244, 174, 69, 0.24);
+  --vignette: rgba(0, 0, 0, 0.55);
+  --edge: linear-gradient(
+    165deg,
+    rgba(244, 174, 69, 0.45),
+    rgba(255, 255, 255, 0.08) 26%,
+    rgba(255, 255, 255, 0.03) 70%,
+    rgba(244, 174, 69, 0.14)
+  );
+  --cone: rgba(255, 196, 110, 0.22);
+  --cone-line: rgba(255, 210, 140, 0.75);
+  --paper: radial-gradient(130% 100% at 50% 0%, #faf5ea, #e7dcc5);
+  --key-top: linear-gradient(180deg, #31323a, #24252b);
+  --key-lip: 0 3px 0 #08080a, 0 5px 10px rgba(0, 0, 0, 0.5);
+  --well: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+/* ---- the stage: a spotlight from above, a vignette at the edges ---- */
+body {
+  background:
+    radial-gradient(900px 560px at 50% -220px, var(--spot), transparent 70%) no-repeat,
+    var(--staff-art) 50% -36px / 1800px 300px no-repeat,
+    radial-gradient(1400px 900px at 50% 130%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%) fixed
+      no-repeat,
+    var(--bg);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, transparent 50%, var(--vignette));
+}
+
+/* ---- panels and cards: edges lit in brass from the top-left ---- */
+.panel.glass,
+.card.glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--surface-hi), var(--surface-lo)) padding-box,
+    var(--edge) border-box;
+  box-shadow:
+    var(--rim),
+    0 40px 80px -42px rgba(0, 0, 0, 0.75),
+    var(--shadow);
+}
+.logo {
+  box-shadow:
+    0 0 0 1px rgba(244, 174, 69, 0.3),
+    0 10px 30px -6px rgba(244, 174, 69, 0.45);
+}
+/* each chord card stands in its own cone of light */
+.card {
+  isolation: isolate;
+  overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto 0;
+  height: 320px;
+  background:
+    radial-gradient(60% 75% at 24% -12%, var(--cone), transparent 72%),
+    linear-gradient(90deg, transparent 10%, var(--cone-line) 30%, transparent 56%) 0 0 / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+/* ---- section labels: a status LED instead of the dash ---- */
+.lab::before,
+.sh::before,
+.grp h3::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 6px var(--accent),
+    0 0 1px #fff;
+  vertical-align: 0.12em;
+}
+
+/* ---- the amber display: chord names, the chord input, tempo, tuner, the key ---- */
+.card .hd > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card .to,
+.card.now .to {
+  display: inline-block;
+  min-width: 132px;
+  margin: 2px 0 2px;
+  padding: 12px 18px 10px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    var(--disp);
+  box-shadow:
+    var(--disp-edge),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+  color: var(--disp-ink);
+  text-shadow:
+    0 0 18px var(--disp-glow),
+    0 0 2px rgba(255, 200, 110, 0.9);
+}
+.card .to.err {
+  color: #ff9a80;
+  text-shadow: 0 0 14px rgba(255, 110, 80, 0.45);
+}
+.card .kind {
+  margin-top: 8px;
+}
+.inp textarea {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    var(--disp);
+  color: #ffd08a;
+  caret-color: var(--disp-ink);
+  text-shadow: 0 0 12px rgba(255, 170, 60, 0.35);
+  box-shadow: var(--disp-edge);
+}
+#key {
+  min-height: 56px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    var(--disp);
+  color: #ffd08a;
+  caret-color: var(--disp-ink);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 12px rgba(255, 170, 60, 0.35);
+  box-shadow: var(--disp-edge);
+}
+#key::placeholder,
+.inp textarea::placeholder {
+  color: var(--disp-mute);
+  font-weight: 600;
+  text-shadow: none;
+}
+#key:focus {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    var(--disp);
+  box-shadow:
+    var(--disp-edge),
+    0 0 0 4px var(--accent-soft),
+    0 10px 30px -12px var(--ring);
+}
+.inp textarea:focus {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    var(--disp);
+  box-shadow:
+    var(--disp-edge),
+    0 0 0 4px var(--accent-soft),
+    0 10px 30px -12px var(--ring);
+}
+.inp .ibtn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--disp-mute);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* the metronome dial: a round amber display inside its brass bezel */
+.dial {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 30%, #1d1608, #070604 72%);
+  border-color: rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 0 0 12px #0d0b08,
+    inset 0 0 0 13px rgba(244, 174, 69, 0.18),
+    inset 0 10px 40px rgba(0, 0, 0, 0.8),
+    0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.dial .bezel {
+  color: #c9a878;
+}
+.dial .n {
+  background: none;
+  color: var(--disp-ink);
+  -webkit-text-fill-color: currentColor;
+  text-shadow:
+    0 0 26px var(--disp-glow),
+    0 0 2px rgba(255, 200, 110, 0.9);
+}
+.dial .nm {
+  color: var(--disp-mute);
+}
+.dots i {
+  background: #2a2219;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.dots i.down {
+  background: rgba(244, 174, 69, 0.18);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+@keyframes pulse {
+  from {
+    box-shadow:
+      inset 0 0 0 12px #0d0b08,
+      inset 0 0 0 13px var(--accent),
+      inset 0 0 60px -10px rgba(255, 170, 60, 0.5),
+      0 0 0 8px var(--accent-soft),
+      0 0 60px -6px var(--ring);
+  }
+}
+/* the tuner face: the same display, its scale engraved in warm grey */
+.tdial {
+  --mute: #a8977b;
+  --ink: #ffd9a0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    radial-gradient(70% 55% at 50% 62%, rgba(255, 170, 60, 0.1), transparent 70%),
+    radial-gradient(circle at 50% 100%, #1a1309, #070604 78%);
+  border-color: rgba(0, 0, 0, 0.6);
+  box-shadow:
+    var(--disp-edge),
+    0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  color: var(--ink);
+}
+.tdial .tnote {
+  color: var(--ink);
+}
+.tdial.live .tnote {
+  text-shadow: 0 0 26px rgba(255, 170, 60, 0.35);
+}
+.tdial.ok .tnote {
+  color: var(--disp-ink);
+  text-shadow:
+    0 0 30px var(--disp-glow),
+    0 0 2px rgba(255, 200, 110, 0.9);
+}
+.tdial:not(.live) .tnote {
+  color: var(--mute);
+}
+/* the key result: what to play, in the display */
+.keyres {
+  border-color: rgba(244, 174, 69, 0.28);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 120% at 0% 0%, #22190a, #080705 70%);
+  box-shadow:
+    var(--disp-edge),
+    0 24px 50px -26px var(--ring);
+  color: #f3eadb;
+}
+.keyres .big {
+  color: var(--disp-ink);
+  text-shadow:
+    0 0 26px var(--disp-glow),
+    0 0 2px rgba(255, 200, 110, 0.9);
+}
+.keyres .big small,
+.keyres .kfrom,
+.keyres .ksig {
+  color: var(--disp-mute);
+  text-shadow: none;
+}
+.keyres .ksig b {
+  color: #f3eadb;
+}
+.keyres .kind {
+  color: var(--disp-mute);
+}
+
+/* ---- the staff on a sheet of manuscript paper set into the card ---- */
+svg.staff {
+  --staff: #1f1b14;
+  --hi: #b4600a;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 3px rgba(60, 40, 10, 0.25),
+    0 0 0 1px rgba(60, 40, 10, 0.14),
+    0 8px 20px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- chord tones: wells, the root a solid brass pill ---- */
+.tone {
+  background: var(--surface-2);
+  box-shadow: var(--well);
+}
+.tone.r {
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 10px 24px -10px var(--ring);
+}
+.tone.r b,
+.tone.r span {
+  color: #1c1206;
+}
+
+/* ---- keys that travel: keypad, roots, time signatures, chords of the key ---- */
+.kb button,
+.rootsel button,
+.sigs button,
+.dia button {
+  background: var(--key-top);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--key-lip);
+}
+.kb button:active,
+.rootsel button:active,
+.sigs button:active,
+.dia button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* a chosen key stays latched down */
+.rootsel button[aria-pressed='true'],
+.sigs button[aria-pressed='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(0, 0, 0, 0.2);
+}
+.kb button.acc[aria-pressed='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@media (hover: hover) {
+  .kb button:hover,
+  .rootsel button:not([aria-pressed='true']):hover,
+  .sigs button:not([aria-pressed='true']):hover,
+  .dia button:hover {
+    background: var(--key-top);
+    filter: brightness(1.06);
+  }
+}
+
+/* ---- the transport and the play keys glow like stage lights ---- */
+.transport {
+  box-shadow:
+    var(--rim),
+    0 24px 60px -24px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(244, 174, 69, 0.22),
+    0 0 50px -16px rgba(244, 174, 69, 0.3);
+}
+.pbtn {
+  box-shadow:
+    var(--brass-hi),
+    0 0 0 4px rgba(244, 174, 69, 0.14),
+    0 10px 30px -6px rgba(244, 174, 69, 0.65);
+}
+
+/* ---- opening: the brand rises in the spotlight, a brass light sweeps across, then the stage appears ---- */
+#intro {
+  display: none;
+}
+:root.opening #intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(700px 480px at 50% 38%, var(--spot), transparent 70%),
+    var(--bg);
+  pointer-events: none;
+  animation: intro-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 1.05s both;
+}
+.intro-in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  overflow: hidden;
+  padding: 10px 24px;
+  animation: intro-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.intro-in svg {
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(244, 174, 69, 0.35),
+    0 20px 60px -10px rgba(244, 174, 69, 0.55);
+}
+.intro-in b {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.intro-in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 220, 160, 0.55) 50%, transparent 70%);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+  animation: intro-sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both;
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+@keyframes intro-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+  }
+}
+
+/* ---- reduced effects keep the look but drop the extras ---- */
+:root.lite body::after,
+:root.lite .card::after {
+  display: none;
+}

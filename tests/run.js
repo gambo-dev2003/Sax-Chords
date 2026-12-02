@@ -609,6 +609,39 @@ async function section(name, fn) {
       await d.context().close();
     });
 
+    await section('Opening animation', async () => {
+      /* automation normally skips it: pretend to be a person to see it run */
+      const c = await browser.newContext({ locale: 'it-IT', viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+      await c.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+      const p = await c.newPage();
+      p.on('pageerror', (e) => errors.push(e.message));
+      await p.goto(BASE);
+      check(
+        'plays on the first visit, the page stays laid out under it',
+        await p.evaluate(() => [
+          document.documentElement.classList.contains('opening'),
+          getComputedStyle(document.getElementById('intro')).display,
+          document.documentElement.getBoundingClientRect().height > 0,
+        ]),
+        [true, 'grid', true],
+      );
+      await p.waitForTimeout(2100);
+      check(
+        'then removes itself and leaves the app usable',
+        await p.evaluate(() => [!!document.getElementById('intro'), !!document.documentElement, document.querySelectorAll('#out .card').length > 0]),
+        [false, true, true],
+      );
+      await p.reload();
+      check('not again in the same session', await p.evaluate(() => document.documentElement.classList.contains('opening')), false);
+      await c.close();
+      const rm = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' });
+      await rm.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+      const q = await rm.newPage();
+      await q.goto(BASE);
+      check('never with reduced motion', await q.evaluate(() => document.documentElement.classList.contains('opening')), false);
+      await rm.close();
+    });
+
     await section('Large screens', async () => {
       const cols = (p) =>
         p.$eval('#out', (g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter((x) => x.endsWith('px')).length);

@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.6.0';
+  const APP_VERSION = '1.7.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -3401,6 +3401,12 @@
   sync();
   route();
   ui();
+  /* the opening animation removes itself when it is over */
+  setTimeout(() => {
+    /* by id, so nothing else can match */
+    document.getElementById('intro')?.remove();
+    document.documentElement.classList.remove('opening');
+  }, 1800);
   /* hooks for the automated tests in tests/ */
   window.__tonica = {
     chart,
