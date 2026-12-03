@@ -13,8 +13,11 @@ const css = read('styles.css').replace(/url\(fonts\/([\w-]+\.woff2)\)/g, (_, f) 
   return `url(data:font/woff2;base64,${b64})`;
 });
 
+/* one file means inline scripts and styles, so the page's Content-Security-Policy (which forbids them) comes out */
 const out = read('index.html')
+  .replace(/^[ \t]*<meta\s+http-equiv="Content-Security-Policy"[\s\S]*?\/>\n/m, '')
   .replace(/^[ \t]*<link rel="(manifest|icon|apple-touch-icon|preload)"[^>]*>\n/gm, '')
+  .replace('<script src="boot.js"></script>', `<script>\n${read('boot.js')}</script>`)
   .replace('<link rel="stylesheet" href="styles.css" />', `<style>\n${css}\n</style>`)
   .replace('<script src="app.js" defer></script>', `<script>\n${read('app.js')}\n</script>`);
 

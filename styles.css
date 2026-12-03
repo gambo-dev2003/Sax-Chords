@@ -598,7 +598,9 @@ input:not([type]) {
 select:focus,
 textarea:focus,
 input:focus {
-  outline: none;
+  /* transparent, not none: Windows high contrast drops the shadow below and draws this outline instead */
+  outline: 2px solid transparent;
+  outline-offset: 1px;
   border-color: var(--accent);
   background: var(--surface);
   box-shadow:
@@ -867,7 +869,7 @@ input[type='range']:active::-webkit-slider-thumb {
     0 4px 12px -2px rgba(0, 0, 0, 0.45);
 }
 input[type='range']:focus {
-  outline: none;
+  outline: 2px solid transparent;
 }
 input[type='range']:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--accent);
@@ -2696,7 +2698,7 @@ details[open] > summary .ar {
 .needle {
   transform-box: view-box;
   transform-origin: 150px 158px;
-  transition: transform 0.14s cubic-bezier(0.3, 0.8, 0.4, 1);
+  transition: transform 0.2s cubic-bezier(0.3, 0.8, 0.4, 1);
   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
 }
 .needle line {
@@ -2757,7 +2759,7 @@ details[open] > summary .ar {
    the line keeps the note's height so nothing jumps when a sound arrives */
 .needle {
   transition:
-    transform 0.14s cubic-bezier(0.3, 0.8, 0.4, 1),
+    transform 0.2s cubic-bezier(0.3, 0.8, 0.4, 1),
     opacity 0.2s;
 }
 .tdial:not(.live) .needle {
@@ -3721,5 +3723,282 @@ canvas.stage {
   }
   .n3d-r {
     transform: rotateY(-18deg) rotateX(6deg);
+  }
+}
+
+/* ---------- the ⋯ menu: transpose by a semitone, practise a part, print ---------- */
+/* every menu item on one line: the menu grows to the longest one */
+.pop {
+  min-width: 236px;
+}
+.pop > button {
+  white-space: nowrap;
+}
+.pop .prow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 0 4px 0 12px;
+}
+.pop .plab {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 650;
+}
+.pop .prow button {
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  font-size: 15px;
+  font-weight: 800;
+}
+.pop .psep {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--line);
+}
+
+/* ---------- section labels: [Strofa] in the chart ---------- */
+.grid > .sect {
+  grid-column: 1 / -1;
+  margin: 12px 0 -4px 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.grid > .sect:first-child {
+  margin-top: 0;
+}
+.transport .hscroll button.sect {
+  padding: 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+/* ---------- practising a part: the chosen chords lit, a × to go back to the whole chart ---------- */
+.transport .hscroll .partx {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  padding: 0 9px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.transport.haspart .hscroll .partx {
+  display: inline-flex;
+}
+.transport.pick .hscroll button[data-t] {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: -4px;
+}
+.transport .hscroll button.inpart:not(.now) {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------- set lists ---------- */
+.chip.ghost {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--mute);
+}
+.chip[aria-pressed='true'] {
+  background: var(--sel);
+  color: var(--onsel);
+}
+.chip.song.on .x {
+  color: inherit;
+  opacity: 0.7;
+}
+/* the song on screen */
+.chip.song.cur {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+/* "+ Add a song" to the open list: a chip that opens the system list (16 px, or iOS zooms in) */
+select.chip.addsel {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+  padding: 0 36px 0 15px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background-color: transparent;
+  background-position:
+    calc(100% - 20px) 19px,
+    calc(100% - 14px) 19px;
+  color: var(--mute);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* ---------- print, or save as PDF: the chart transposed on top, then the cards, in ink on white ---------- */
+.printhead {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body::before,
+  body::after,
+  .intro,
+  .appbar,
+  .tabs,
+  .side,
+  .transport,
+  .toast,
+  .flash,
+  .scrim,
+  .view:not(#v-accordi),
+  .card .glare,
+  .card .ibtn,
+  .card details,
+  .card.empty {
+    display: none !important;
+  }
+  .wrap,
+  .cols,
+  .chords {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .printhead {
+    display: block;
+    margin: 0 0 6mm;
+  }
+  .printhead h1 {
+    margin: 0;
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pmeta {
+    margin: 1mm 0 4mm;
+    color: #555;
+    font-size: 10pt;
+  }
+  .pchart {
+    margin: 0;
+    padding: 3mm 4mm;
+    border: 0.3mm solid #bbb;
+    border-radius: 3mm;
+    font-size: 15pt;
+    line-height: 1.9;
+  }
+  .pchart b {
+    font-weight: 800;
+  }
+  .pchart span {
+    color: #666;
+  }
+  .pchart s {
+    color: #b00;
+    text-decoration: none;
+  }
+  .pchart em {
+    display: block;
+    margin-top: 1mm;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.6;
+    color: #8a4b08;
+  }
+  .pchart em:first-child {
+    margin-top: 0;
+  }
+  /* block flow, not grid: a section title then stays on the page of its first cards */
+  .grid {
+    display: block !important;
+    margin: 0 -2mm !important;
+  }
+  .grid > .card {
+    display: inline-block !important;
+    width: calc(33.33% - 4mm);
+    margin: 0 2mm 4mm;
+    vertical-align: top;
+  }
+  .grid > .sect {
+    margin: 2mm 2mm 3mm;
+    color: #8a4b08;
+    break-after: avoid;
+  }
+  .card,
+  .card.now,
+  .card.fresh {
+    break-inside: avoid;
+    padding: 4mm !important;
+    border: 0.3mm solid #bbb !important;
+    border-radius: 3mm !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card::before,
+  .card::after {
+    display: none !important;
+  }
+  .card .to,
+  .card.now .to {
+    min-width: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+    font-size: 24pt !important;
+  }
+  /* the chord tones on one line; of the scales, the two that fit the chord best */
+  .tones {
+    grid-template-columns: repeat(auto-fit, minmax(9mm, 1fr)) !important;
+    gap: 1.2mm !important;
+  }
+  .tone {
+    padding: 1.2mm 0.5mm !important;
+    border: 0.25mm solid #ccc;
+    border-radius: 2mm !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .tone b {
+    font-size: 12pt !important;
+  }
+  .tone span {
+    font-size: 7pt !important;
+  }
+  .scales .sc:nth-of-type(n + 3) {
+    display: none !important;
+  }
+  .sh span {
+    display: none;
   }
 }

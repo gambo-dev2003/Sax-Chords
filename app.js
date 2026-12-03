@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.8.0';
+  const APP_VERSION = '1.9.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -237,6 +237,7 @@
     snd: 'wood',
     fx: 'auto',
     lang: '',
+    set: '',
   };
   try {
     Object.assign(st, JSON.parse(localStorage.getItem('saxst') || '{}'));
@@ -253,6 +254,7 @@
   if (isNaN(st.vol)) st.vol = 0.8;
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
   if (!INS[st.from]) st.from = 'C';
+  if (typeof st.set !== 'string') st.set = '';
   if (st.beats) {
     st.sn = st.beats;
     st.sd = st.beats == 6 ? 8 : 4;
@@ -448,7 +450,7 @@
     Brano: 'Song',
     'Memoria piena: esporta i brani per non perderli': "Storage is full: export your songs so you don't lose them",
     'Link copiato: chi lo apre vede questi accordi': 'Link copied: whoever opens it sees these chords',
-    'Copia il link': 'Copy the link',
+    'Link del brano': 'Song link',
     'Nessun brano da esportare': 'No songs to export',
     'File dei brani scaricato': 'Songs file downloaded',
     'brani importati': 'songs imported',
@@ -602,6 +604,33 @@
     Aggiorna: 'Update',
     Versione: 'Version',
     Privacy: 'Privacy',
+    /* 1.9: transpose, practise a part, print, set lists */
+    Trasporta: 'Transpose',
+    'Abbassa di mezzo tono': 'Down a semitone',
+    'Alza di mezzo tono': 'Up a semitone',
+    'Alzato di mezzo tono': 'Moved up a semitone',
+    'Abbassato di mezzo tono': 'Moved down a semitone',
+    'Ripeti una parte': 'Loop a part',
+    'Suona tutto il brano': 'Play the whole song',
+    Parte: 'Part',
+    "Ora tocca l'ultimo accordo, o premi play": 'Now tap the last chord, or press play',
+    "Tocca nel lettore il primo e l'ultimo accordo da ripetere, o una sezione":
+      'In the player, tap the first and the last chord to loop, or a section',
+    'Stampa o salva in PDF': 'Print or save as PDF',
+    'partitura in': 'score in',
+    Tutti: 'All',
+    Scaletta: 'Set list',
+    'Nome della scaletta': 'Set list name',
+    Crea: 'Create',
+    'Elimina la scaletta': 'Delete the set list',
+    'Togli dalla scaletta': 'Remove from the set list',
+    'Scaletta vuota': 'Empty set list',
+    'Aggiungi un brano alla scaletta': 'Add a song to the set list',
+    'Aggiungi brano': 'Add song',
+    eliminata: 'deleted',
+    'creata: aggiungi i brani': 'created: now add the songs',
+    'aggiunto alla scaletta': 'added to the set list',
+    'tolto dalla scaletta': 'removed from the set list',
   };
   /* ---------- Spanish interface: same keys as EN, plus the few words English shares with Italian ---------- */
   const ES = {
@@ -786,7 +815,7 @@
     Brano: 'Canción',
     'Memoria piena: esporta i brani per non perderli': 'Memoria llena: exporta tus canciones para no perderlas',
     'Link copiato: chi lo apre vede questi accordi': 'Enlace copiado: quien lo abra verá estos acordes',
-    'Copia il link': 'Copia el enlace',
+    'Link del brano': 'Enlace de la canción',
     'Nessun brano da esportare': 'No hay canciones para exportar',
     'File dei brani scaricato': 'Archivo de canciones descargado',
     'brani importati': 'canciones importadas',
@@ -946,6 +975,33 @@
     Aggiorna: 'Actualizar',
     Versione: 'Versión',
     Privacy: 'Privacidad',
+    /* 1.9: transpose, practise a part, print, set lists */
+    Trasporta: 'Transportar',
+    'Abbassa di mezzo tono': 'Bajar un semitono',
+    'Alza di mezzo tono': 'Subir un semitono',
+    'Alzato di mezzo tono': 'Subido un semitono',
+    'Abbassato di mezzo tono': 'Bajado un semitono',
+    'Ripeti una parte': 'Repetir una parte',
+    'Suona tutto il brano': 'Tocar toda la canción',
+    Parte: 'Parte',
+    "Ora tocca l'ultimo accordo, o premi play": 'Ahora toca el último acorde, o pulsa play',
+    "Tocca nel lettore il primo e l'ultimo accordo da ripetere, o una sezione":
+      'En el reproductor, toca el primer y el último acorde que quieres repetir, o una sección',
+    'Stampa o salva in PDF': 'Imprimir o guardar en PDF',
+    'partitura in': 'partitura en',
+    Tutti: 'Todas',
+    Scaletta: 'Repertorio',
+    'Nome della scaletta': 'Nombre del repertorio',
+    Crea: 'Crear',
+    'Elimina la scaletta': 'Eliminar el repertorio',
+    'Togli dalla scaletta': 'Quitar del repertorio',
+    'Scaletta vuota': 'Repertorio vacío',
+    'Aggiungi un brano alla scaletta': 'Añadir una canción al repertorio',
+    'Aggiungi brano': 'Añadir canción',
+    eliminata: 'eliminado',
+    'creata: aggiungi i brani': 'creado: ahora añade las canciones',
+    'aggiunto alla scaletta': 'añadida al repertorio',
+    'tolto dalla scaletta': 'quitada del repertorio',
   };
   /* Italian is the source language; English and Spanish are dictionaries keyed by the Italian text */
   const DICTS = { en: EN, es: ES };
@@ -1059,7 +1115,7 @@
       for (const it of [true, false]) {
         const b = root(tok.slice(sl + 1), it);
         if (b && b.rest === '') {
-          bass = b;
+          bass = { ...b, it };
           body = tok.slice(0, sl);
           break;
         }
@@ -1069,7 +1125,7 @@
       const r = root(body, it);
       if (!r) continue;
       const q = qual(r.rest);
-      if (q !== null) return { r, q, bass };
+      if (q !== null) return { r: { ...r, it }, q, bass };
     }
     return null;
   }
@@ -1092,16 +1148,34 @@
   try {
     songs = JSON.parse(localStorage.getItem('saxsongs') || '[]');
   } catch (e) {}
+  if (!Array.isArray(songs)) songs = [];
+  /* set lists: a name and the song names in playing order */
+  const cleanSets = (a) =>
+    (Array.isArray(a) ? a : [])
+      .filter((x) => x && typeof x.n === 'string' && x.n.trim() && Array.isArray(x.s))
+      .map((x) => ({ n: x.n.trim().slice(0, 60), s: [...new Set(x.s.filter((y) => typeof y === 'string'))] }));
+  let sets = [];
+  try {
+    sets = cleanSets(JSON.parse(localStorage.getItem('saxsets') || '[]'));
+  } catch (e) {}
+  /* the song on screen, for the print title and the highlighted chip */
+  let curSong = null;
+  /* true when the songs are really on the device; when storage is full they stay in the list,
+     so they can still be exported, and the warning is the last word */
   const saveSongs = () => {
+    let ok = true;
     try {
       localStorage.setItem('saxsongs', JSON.stringify(songs));
+      localStorage.setItem('saxsets', JSON.stringify(sets));
     } catch (e) {
+      ok = false;
       toast(T('Memoria piena: esporta i brani per non perderli'));
     }
     /* ask the browser not to evict saved songs when space runs low */
     try {
       navigator.storage && navigator.storage.persist && navigator.storage.persist();
     } catch (e) {}
+    return ok;
   };
   let toastT;
   function toast(m, act) {
@@ -1906,15 +1980,17 @@
   function start(mode) {
     ac();
     stop(true);
-    let tl = null;
+    let tl = null,
+      range = null;
     if (mode === 'prog') {
-      tl = timeline();
+      range = partRange(chart());
+      tl = timeline(range);
       if (!tl.ev.some((e) => e.ci >= 0)) {
         toast(T('Nessun accordo da suonare'));
         return;
       }
     }
-    eng = { mode, tl, next: ctx.currentTime + 0.08, beat: 0 };
+    eng = { mode, tl, part: !!range, next: ctx.currentTime + 0.08, beat: 0 };
     timer = setInterval(tick, 25);
     tick();
     ui();
@@ -1955,7 +2031,8 @@
       gs = gstarts();
     if (e.mode === 'prog') {
       const tl = e.tl;
-      if (tl.len && !st.loop && b >= tl.len) {
+      /* a part being practised always goes round again */
+      if (tl.len && !st.loop && !e.part && b >= tl.len) {
         e.end = true;
         uiAt(t, () => {
           if (eng === e) stop();
@@ -2017,8 +2094,12 @@
   }
 
   /* ---------- chart: chords, bars | , hold / , repeat % , N.C. , |: :| x3 ---------- */
-  const lex = (q) => q.match(/\|:|:\||\|\]|\|\||\||[^\s|,:]+/g) || [];
+  /* a section label is [Text]: it may hold spaces, and while it is being typed it has no ] yet */
+  const LEX = /\[[^\]\n|]*\]?|\|:|:\||\|\]|\|\||\||[^\s|,:[]+/g;
+  const lex = (q) => q.match(LEX) || [];
+  const lblText = (tok) => tok.replace(/^\[|\]$/g, '').trim();
   function kindOf(tok) {
+    if (tok[0] === '[') return 'lbl';
     if (/^(\|\|?|\|\])$/.test(tok)) return 'bar';
     if (tok === '|:') return 'rs';
     if (tok === ':|') return 're';
@@ -2038,10 +2119,12 @@
     });
   }
   /* timeline in beats: events {ci (-1 = silence), start, len, attack} */
-  function timeline() {
-    const P = chart(),
-      barMode = P.some((x) => x.k === 'bar' || x.k === 'rs' || x.k === 're'),
+  function timeline(range) {
+    let P = chart();
+    const barMode = P.some((x) => x.k === 'bar' || x.k === 'rs' || x.k === 're'),
       bpc = Math.max(1, Math.round(st.sn * Number(st.dur)));
+    /* practising a part: only those tokens, still counted in bars like the whole chart */
+    if (range) P = P.slice(range[0], range[1] + 1);
     const slot = (x) =>
       x.k === 'chord'
         ? cards[x.ci]
@@ -2188,7 +2271,13 @@
       sig = [st.from, st.sax, st.names, st.lang].join();
     cards = [];
     const items = [];
+    let li = 0;
     for (const x of P) {
+      if (x.k === 'lbl') {
+        const t = lblText(x.tok);
+        if (t) items.push({ key: 'lbl|' + li++ + '|' + t, html: `<h3 class="sect">${esc(t)}</h3>` });
+        continue;
+      }
       if (x.k !== 'chord') continue;
       const id = 'c' + x.ci,
         key = sig + '|' + x.ci + '|' + x.tok;
@@ -2201,30 +2290,39 @@
       cards.push(r.card);
       items.push({ key, html: r.html });
     }
-    if (!items.length)
+    if (!cards.length)
       items.push({
         key: 'empty|' + st.lang,
         html: `<div class="glass card empty">${note3d(96)}<div class="et">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
       });
     patch($('out'), items);
     $('transport').style.display = P.length ? '' : 'none';
-    $('tchips').innerHTML = P.map((x) =>
-      x.k === 'chord'
-        ? cards[x.ci]
-          ? `<button data-c="c${x.ci}" aria-label="${esc(cards[x.ci].sym)}">${cards[x.ci].symH}</button>`
-          : ''
-        : x.k === 'bar' || x.k === 'rs' || x.k === 're'
-          ? `<span class="bar${x.k === 'rs' ? ' rs' : x.k === 're' ? ' re' : ''}" aria-hidden="true"></span>`
-          : x.k === 'nc'
-            ? '<span class="mark">N.C.</span>'
-            : x.k === 'rep'
-              ? '<span class="mark">%</span>'
-              : x.k === 'hold'
-                ? '<span class="mark">/</span>'
-                : x.k === 'rx'
-                  ? `<span class="mark">${esc(x.tok)}</span>`
-                  : '',
-    ).join('');
+    $('tchips').innerHTML =
+      PARTX +
+      P.map((x, i) =>
+        x.k === 'chord'
+          ? cards[x.ci]
+            ? `<button data-c="c${x.ci}" data-t="${i}" aria-label="${esc(cards[x.ci].sym)}">${cards[x.ci].symH}</button>`
+            : ''
+          : x.k === 'lbl'
+            ? lblText(x.tok)
+              ? `<button class="sect" data-t="${i}">${esc(lblText(x.tok))}</button>`
+              : ''
+            : x.k === 'bar' || x.k === 'rs' || x.k === 're'
+              ? `<span class="bar${x.k === 'rs' ? ' rs' : x.k === 're' ? ' re' : ''}" aria-hidden="true"></span>`
+              : x.k === 'nc'
+                ? '<span class="mark">N.C.</span>'
+                : x.k === 'rep'
+                  ? '<span class="mark">%</span>'
+                  : x.k === 'hold'
+                    ? '<span class="mark">/</span>'
+                    : x.k === 'rx'
+                      ? `<span class="mark">${esc(x.tok)}</span>`
+                      : '',
+      ).join('');
+    /* a chart with other tokens forgets the part being practised */
+    if (part && part.n !== P.length) part = null;
+    markPart();
     if (eng && eng.mode === 'prog') stop();
   }
 
@@ -2316,48 +2414,164 @@
   };
 
   /* songs */
+  const XSVG =
+    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const curSet = () => sets.find((x) => x.n === st.set) || null;
   function songsRender() {
     $('pre').innerHTML = PRE.map((p, i) => `<button class="chip" data-i="${i}">${esc(T(p[0]))}</button>`).join('');
-    $('songs').innerHTML = songs.length
-      ? songs
-          .map(
-            (s, i) =>
-              `<span class="chip song"><button class="sname" data-s="${i}" title="${esc(s.n)}">${esc(s.n)}</button><button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`,
-          )
-          .join('')
-      : `<span class="none">${T('Nessun brano salvato')}</span>`;
+    const set = curSet();
+    if (!set) st.set = '';
+    /* the set lists: All, each list (the open one with its ×), and a new one */
+    $('sets').innerHTML =
+      (sets.length
+        ? `<button class="chip" data-set="-1" aria-pressed="${!set}">${T('Tutti')}</button>` +
+          sets
+            .map((x, i) =>
+              x === set
+                ? `<span class="chip song on"><button class="sname" data-set="${i}" aria-pressed="true" title="${esc(x.n)}">${esc(x.n)}</button><button class="x" data-sdel="${i}" aria-label="${T('Elimina la scaletta')} ${esc(x.n)}">${XSVG}</button></span>`
+                : `<button class="chip" data-set="${i}" aria-pressed="false">${esc(x.n)}</button>`,
+            )
+            .join('')
+        : '') + `<button class="chip ghost" data-snew="1">+ ${T('Scaletta')}</button>`;
+    /* the songs: all of them, or the open list in its order */
+    const list = set
+      ? set.s.map((n) => songs.findIndex((x) => x.n === n)).filter((i) => i >= 0)
+      : songs.map((_, i) => i);
+    const rest = set ? songs.filter((x) => !set.s.includes(x.n)) : [];
+    $('songs').innerHTML =
+      (list.length
+        ? list
+            .map((i) => {
+              const s = songs[i],
+                cur = s.n === curSong;
+              return `<span class="chip song${cur ? ' cur' : ''}"><button class="sname" data-s="${i}" title="${esc(s.n)}"${cur ? ' aria-current="true"' : ''}>${esc(s.n)}</button>${
+                set
+                  ? `<button class="x" data-out="${i}" aria-label="${T('Togli dalla scaletta')} ${esc(s.n)}">${XSVG}</button>`
+                  : `<button class="x" data-del="${i}" aria-label="${T('Elimina')} ${esc(s.n)}">${XSVG}</button>`
+              }</span>`;
+            })
+            .join('')
+        : `<span class="none">${T(set ? 'Scaletta vuota' : 'Nessun brano salvato')}</span>`) +
+      (rest.length
+        ? `<select class="chip addsel" id="setadd" aria-label="${T('Aggiungi un brano alla scaletta')}"><option value="">+ ${T('Aggiungi brano')}</option>${rest
+            .map((x) => `<option value="${esc(x.n)}">${esc(x.n)}</option>`)
+            .join('')}</select>`
+        : '');
   }
+  $('sets').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.snew) {
+      const f = $('setform');
+      f.hidden = !f.hidden;
+      if (!f.hidden) $('setname').focus();
+    } else if (b.dataset.sdel) {
+      const i = Number(b.dataset.sdel),
+        [x] = sets.splice(i, 1);
+      st.set = '';
+      save();
+      songsRender();
+      if (!saveSongs()) return;
+      toast('«' + x.n + '» ' + T('eliminata'), {
+        l: T('Annulla'),
+        f: () => {
+          if (sets.some((y) => y.n === x.n)) return;
+          sets.splice(Math.min(i, sets.length), 0, x);
+          st.set = x.n;
+          save();
+          songsRender();
+          saveSongs();
+        },
+      });
+    } else if ('set' in b.dataset) {
+      const i = Number(b.dataset.set);
+      st.set = i >= 0 && sets[i] ? sets[i].n : '';
+      save();
+      songsRender();
+    }
+  };
+  $('setform').onsubmit = (e) => {
+    e.preventDefault();
+    const n = $('setname').value.trim().slice(0, 60) || T('Scaletta') + ' ' + (sets.length + 1);
+    if (!sets.some((x) => x.n === n)) sets.push({ n, s: [] });
+    st.set = n;
+    save();
+    $('setform').hidden = true;
+    $('setname').value = '';
+    songsRender();
+    if (saveSongs()) toast('«' + n + '» ' + T('creata: aggiungi i brani'));
+  };
+  $('songs').onchange = (e) => {
+    const set = curSet();
+    if (e.target.id !== 'setadd' || !set || !e.target.value) return;
+    const n = e.target.value;
+    if (!set.s.includes(n)) set.s.push(n);
+    songsRender();
+    if (saveSongs()) toast('«' + n + '» ' + T('aggiunto alla scaletta'));
+  };
   $('pre').onclick = (e) => {
     const b = e.target.closest('button');
     if (b) {
       st.q = PRE[b.dataset.i][1];
+      curSong = T(PRE[b.dataset.i][0]);
       $('q').value = st.q;
       render();
       save();
+      songsRender();
     }
   };
   $('songs').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.del) {
-      const i = Number(b.dataset.del),
-        [s] = songs.splice(i, 1);
-      saveSongs();
+    if (b.dataset.out) {
+      const set = curSet(),
+        n = songs[Number(b.dataset.out)].n,
+        j = set ? set.s.indexOf(n) : -1;
+      if (j < 0) return;
+      set.s.splice(j, 1);
       songsRender();
-      toast('«' + s.n + '» ' + T('eliminato'), {
+      if (!saveSongs()) return;
+      toast('«' + n + '» ' + T('tolto dalla scaletta'), {
         l: T('Annulla'),
         f: () => {
-          songs.splice(i, 0, s);
-          saveSongs();
+          if (!sets.includes(set) || set.s.includes(n)) return;
+          set.s.splice(Math.min(j, set.s.length), 0, n);
           songsRender();
+          saveSongs();
+        },
+      });
+    } else if (b.dataset.del) {
+      const i = Number(b.dataset.del),
+        [s] = songs.splice(i, 1),
+        next = songs[i],
+        /* it leaves its set lists too, and goes back into them with Undo */
+        inSets = sets.map((x) => [x, x.s.indexOf(s.n)]).filter(([, j]) => j >= 0);
+      inSets.forEach(([x, j]) => x.s.splice(j, 1));
+      songsRender();
+      if (!saveSongs()) return;
+      toast('«' + s.n + '» ' + T('eliminato'), {
+        l: T('Annulla'),
+        /* back in front of the song that followed it, even if the list changed in the meantime;
+           a song saved again under the same name in the meantime wins */
+        f: () => {
+          if (songs.some((x) => x.n === s.n)) return;
+          const j = next ? songs.indexOf(next) : songs.length;
+          songs.splice(j >= 0 ? j : Math.min(i, songs.length), 0, s);
+          inSets.forEach(([x, k]) => {
+            if (sets.includes(x) && !x.s.includes(s.n)) x.s.splice(Math.min(k, x.s.length), 0, s.n);
+          });
+          songsRender();
+          saveSongs();
         },
       });
     } else if (b.dataset.s) {
       const s = songs[Number(b.dataset.s)];
       st.q = s.q;
       if (s.from) st.from = s.from;
+      curSong = s.n;
       $('q').value = st.q;
       sync();
+      songsRender();
       toast('«' + s.n + '» ' + T('caricato'));
     }
   };
@@ -2374,15 +2588,39 @@
     e.preventDefault();
     const n = $('savename').value.trim() || T('Brano') + ' ' + (songs.length + 1);
     const i = songs.findIndex((s) => s.n === n);
-    const s = { n, q: st.q, from: st.from };
+    const s = { n, q: st.q, from: st.from },
+      set = curSet();
     if (i >= 0) songs[i] = s;
     else songs.unshift(s);
-    saveSongs();
+    /* saved while a set list is open: it goes to the end of that list */
+    if (set && !set.s.includes(n)) set.s.push(n);
+    curSong = n;
     songsRender();
     $('saveform').hidden = true;
     $('savename').value = '';
-    toast('«' + n + '» ' + T(i >= 0 ? 'aggiornato' : 'salvato'));
+    if (saveSongs()) toast('«' + n + '» ' + T(i >= 0 ? 'aggiornato' : 'salvato'));
   };
+  /* copy to the clipboard; older browsers and some WebViews only allow the old way, through a hidden field */
+  async function copyText(txt) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      return true;
+    } catch (e) {}
+    const ta = document.createElement('textarea'),
+      was = document.activeElement;
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {}
+    ta.remove();
+    if (was && was.focus) was.focus();
+    return ok;
+  }
   /* share one song as a link; export / import every song as a file */
   function songLink() {
     const u = new URL(location.href);
@@ -2406,19 +2644,29 @@
     } catch (e) {
       if (e.name === 'AbortError') return;
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      toast(T('Link copiato: chi lo apre vede questi accordi'));
-    } catch (e) {
-      prompt(T('Copia il link'), url);
-    }
+    if (await copyText(url)) toast(T('Link copiato: chi lo apre vede questi accordi'));
+    else showLink(url);
+  };
+  /* where the browser lets nobody copy for us: the link in a field, already selected */
+  function showLink(url) {
+    const box = $('linkbox'),
+      f = $('linkout');
+    f.value = url;
+    box.hidden = false;
+    f.focus();
+    f.select();
+  }
+  $('linkout').onfocus = (e) => e.target.select();
+  $('linkok').onclick = () => {
+    $('linkbox').hidden = true;
+    $('sharebtn').focus();
   };
   $('expbtn').onclick = () => {
     if (!songs.length) {
       toast(T('Nessun brano da esportare'));
       return;
     }
-    const blob = new Blob([JSON.stringify({ app: 'tonica', version: 1, songs }, null, 1)], {
+    const blob = new Blob([JSON.stringify({ app: 'tonica', version: 2, songs, sets }, null, 1)], {
         type: 'application/json',
       }),
       a = document.createElement('a');
@@ -2434,7 +2682,7 @@
   /* the ⋯ menu closes after a choice, on a tap outside it and on Esc */
   const more = $('moremenu');
   more.addEventListener('click', (e) => {
-    if (e.target.closest('.pop button')) more.open = false;
+    if (e.target.closest('.pop button:not(.keep)')) more.open = false;
   });
   document.addEventListener('click', (e) => {
     if (more.open && !more.contains(e.target)) more.open = false;
@@ -2454,9 +2702,14 @@
         if (i >= 0) songs[i] = x;
         else songs.push(x);
       }
-      saveSongs();
+      /* set lists in the file replace the ones with the same name */
+      for (const x of cleanSets(d.sets)) {
+        const i = sets.findIndex((y) => y.n === x.n);
+        if (i >= 0) sets[i] = x;
+        else sets.push(x);
+      }
       songsRender();
-      toast(list.length + ' ' + T(list.length === 1 ? 'brano importato' : 'brani importati'));
+      if (saveSongs()) toast(list.length + ' ' + T(list.length === 1 ? 'brano importato' : 'brani importati'));
     } catch (err) {
       toast(T('File non valido: scegli un file esportato da Tonica'));
     }
@@ -2470,23 +2723,148 @@
       toast(T('Niente da copiare'));
       return;
     }
-    try {
-      await navigator.clipboard.writeText(txt);
-      toast(T('Copiato:') + ' ' + txt);
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:0;opacity:0';
-      document.body.append(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (_) {}
-      ta.remove();
-      toast(ok ? T('Copiato:') + ' ' + txt : T('Copia non disponibile qui'));
+    toast((await copyText(txt)) ? T('Copiato:') + ' ' + txt : T('Copia non disponibile qui'));
+  };
+
+  /* ---------- transpose the whole chart by a semitone ---------- */
+  /* black keys as lead sheets spell them: D♭ E♭ F♯ A♭ B♭; minor chords C♯m E♭m F♯m G♯m B♭m */
+  const SPELL_MAJ = [0, -1, 0, -1, 0, 0, 1, 0, -1, 0, -1, 0],
+    SPELL_MIN = [0, 1, 0, -1, 0, 0, 1, 0, 1, 0, -1, 0];
+  const rootTxt = (n, it) => (it ? IT : LET)[n.L] + (n.A > 0 ? '#'.repeat(n.A) : 'b'.repeat(-n.A));
+  function transposeTok(tok, d) {
+    const c = chord(tok);
+    if (!c) return tok;
+    const pc = (PC[c.r.L] + c.r.A + d + 120) % 12,
+      minor = Q[c.q][0].split(' ').includes('b3'),
+      R = simple(pc, (minor ? SPELL_MIN : SPELL_MAJ)[pc] || 1);
+    let out = rootTxt(R, c.r.it) + c.r.rest;
+    /* the bass keeps its interval to the root, spelled from the new root's letter */
+    if (c.bass) out += '/' + rootTxt(trans(c.bass, (R.L - c.r.L + 7) % 7, (d + 12) % 12), c.bass.it);
+    return out;
+  }
+  function transposeChart(d) {
+    if (!lex(st.q).some((t) => kindOf(t) === 'chord')) {
+      toast(T('Scrivi prima qualche accordo'));
+      return;
     }
+    st.q = st.q.replace(LEX, (t) => (kindOf(t) === 'chord' ? transposeTok(t, d) : t));
+    $('q').value = st.q;
+    render();
+    save();
+    toast(T(d > 0 ? 'Alzato di mezzo tono' : 'Abbassato di mezzo tono'));
+  }
+  $('trup').onclick = () => transposeChart(1);
+  $('trdown').onclick = () => transposeChart(-1);
+
+  /* ---------- practise a part: tap the first and the last chord (or a section) in the player ---------- */
+  let part = null,
+    picking = false;
+  const PARTX = `<button class="partx" data-x="1" aria-label="${esc(T('Suona tutto il brano'))}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>${esc(T('Parte'))}</button>`;
+  const BARK = new Set(['bar', 'rs', 're', 'lbl']);
+  /* the chosen tokens, widened to whole bars (or to the chord and its / ) */
+  function partRange(P) {
+    if (!part || part.n !== P.length) return null;
+    let a = part.a,
+      b = part.b;
+    if (P.some((x) => x.k === 'bar' || x.k === 'rs' || x.k === 're')) {
+      while (a > 0 && !BARK.has(P[a - 1].k)) a--;
+      while (b < P.length - 1 && !BARK.has(P[b + 1].k)) b++;
+    } else while (b < P.length - 1 && P[b + 1].k === 'hold') b++;
+    return [a, b];
+  }
+  function markPart() {
+    const r = partRange(chart()),
+      tr = $('transport');
+    tr.classList.toggle('pick', picking);
+    tr.classList.toggle('haspart', !!(r || picking));
+    $('tchips')
+      .querySelectorAll('[data-t]')
+      .forEach((b) => {
+        const t = Number(b.dataset.t);
+        b.classList.toggle('inpart', !!r && t >= r[0] && t <= r[1]);
+      });
+    $('partbtn').querySelector('span').textContent = T(part || picking ? 'Suona tutto il brano' : 'Ripeti una parte');
+  }
+  function restartIfPlaying() {
+    if (eng && eng.mode === 'prog') start('prog');
+  }
+  function pickAt(t, isSection) {
+    const P = chart();
+    if (isSection) {
+      /* a section: from its label to the next one */
+      let b = t;
+      while (b + 1 < P.length && P[b + 1].k !== 'lbl') b++;
+      part = { a: t, b, n: P.length };
+      picking = false;
+    } else if (!part) {
+      part = { a: t, b: t, n: P.length };
+      toast(T("Ora tocca l'ultimo accordo, o premi play"));
+    } else {
+      part = { a: Math.min(part.a, t), b: Math.max(part.b, t), n: P.length };
+      picking = false;
+    }
+    markPart();
+    restartIfPlaying();
+  }
+  function clearPart() {
+    const had = !!part;
+    part = null;
+    picking = false;
+    markPart();
+    if (had) restartIfPlaying();
+  }
+  $('partbtn').onclick = () => {
+    if (part || picking) {
+      clearPart();
+      return;
+    }
+    if (!chart().some((x) => x.k === 'chord')) {
+      toast(T('Scrivi prima qualche accordo'));
+      return;
+    }
+    picking = true;
+    markPart();
+    toast(T("Tocca nel lettore il primo e l'ultimo accordo da ripetere, o una sezione"));
+  };
+
+  /* ---------- print, or save as PDF: the chart already transposed, then the cards ---------- */
+  let printTheme;
+  function preparePrint() {
+    printTheme = document.documentElement.dataset.theme;
+    document.documentElement.dataset.theme = 'light';
+    const P = chart(),
+      s = SAX[st.sax];
+    $('ptitle').textContent = curSong || 'Tonica';
+    $('pmeta').textContent =
+      T(s.s) +
+      ' · ' +
+      T('partitura in') +
+      ' ' +
+      (st.names === 'it' ? { C: 'Do', Eb: 'Mib', Bb: 'Sib', F: 'Fa' } : { C: 'C', Eb: 'E♭', Bb: 'B♭', F: 'F' })[
+        st.from
+      ];
+    $('pchart').innerHTML = P.map((x) =>
+      x.k === 'chord'
+        ? cards[x.ci]
+          ? `<b>${cards[x.ci].symH}</b>`
+          : `<s>${esc(x.tok)}</s>`
+        : x.k === 'lbl'
+          ? `<em>${esc(lblText(x.tok))}</em>`
+          : `<span>${esc(x.tok)}</span>`,
+    ).join(' ');
+  }
+  function endPrint() {
+    if (printTheme) document.documentElement.dataset.theme = printTheme;
+    else delete document.documentElement.dataset.theme;
+  }
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', endPrint);
+  $('printbtn').onclick = () => {
+    if (!chart().some((x) => x.k === 'chord')) {
+      toast(T('Scrivi prima qualche accordo'));
+      return;
+    }
+    window.print();
   };
 
   /* ---------- key view ---------- */
@@ -2901,7 +3279,22 @@
   };
   $('tchips').onclick = (e) => {
     const b = e.target.closest('button');
-    if (b) document.getElementById(b.dataset.c)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!b) return;
+    if (b.dataset.x) {
+      clearPart();
+      return;
+    }
+    if (picking && b.dataset.t) {
+      pickAt(Number(b.dataset.t), b.classList.contains('sect'));
+      return;
+    }
+    if (b.dataset.c) document.getElementById(b.dataset.c)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else if (b.dataset.t) {
+      /* a section label leads to the first card of its section */
+      const P = chart(),
+        x = P.slice(Number(b.dataset.t)).find((y) => y.k === 'chord');
+      if (x) document.getElementById('c' + x.ci)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
   $('out').onclick = (e) => {
     const b = e.target.closest('[data-p]');
@@ -3094,6 +3487,7 @@
   });
   /* ---------- tuner: microphone → YIN pitch → note written for the instrument ---------- */
   /* YIN: the lag where the signal best matches itself; returns Hz, or 0 when there is no clear note */
+  let yinBuf = null;
   function pitchOf(buf, sr) {
     const n = buf.length,
       W = n >> 1;
@@ -3101,8 +3495,10 @@
     for (let i = 0; i < n; i++) e += buf[i] * buf[i];
     if (Math.sqrt(e / n) < 0.01) return 0;
     const lo = Math.floor(sr / 2600),
-      hi = Math.min(W - 2, Math.floor(sr / 38)),
-      d = new Float32Array(hi + 2);
+      hi = Math.min(W - 2, Math.floor(sr / 38));
+    /* one work buffer, reused: no new allocation on every reading */
+    if (!yinBuf || yinBuf.length < hi + 2) yinBuf = new Float32Array(hi + 2);
+    const d = yinBuf;
     for (let tau = 1; tau <= hi + 1; tau++) {
       let s = 0;
       for (let i = 0; i < W; i++) {
@@ -3136,6 +3532,7 @@
     return (sr * k) / (t + (den ? (a - c) / (2 * den) : 0));
   }
   const tn = { on: false };
+  const TUNER_MS = 100;
   /* a point on the dial: c cents (±50) at radius r around the needle's pivot */
   const tpt = (c, r) => {
     const a = ((c * 1.1 - 90) * Math.PI) / 180;
@@ -3200,18 +3597,22 @@
     if (!tn.on) return;
     tn.an.getFloatTimeDomainData(tn.buf);
     const f = pitchOf(tn.buf, ctx.sampleRate);
+    /* 10 readings a second: the median of the last 3 keeps the needle steady and quick,
+       and about half a second without a note puts it back to rest */
     if (f) {
       tn.hist.push(f);
-      if (tn.hist.length > 5) tn.hist.shift();
+      if (tn.hist.length > 3) tn.hist.shift();
       tn.miss = 0;
       tunerShow([...tn.hist].sort((a, b) => a - b)[tn.hist.length >> 1]);
-    } else if (++tn.miss > 8) {
+    } else if (++tn.miss > 4) {
       tn.hist = [];
       tunerShow(0);
     }
-    tn.timer = setTimeout(tunerLoop, 50);
+    tn.timer = setTimeout(tunerLoop, TUNER_MS);
   }
   async function tunerStart() {
+    /* a second tap while the browser is still asking for the microphone does nothing */
+    if (tn.on || tn.asking) return;
     const msg = $('tmsg');
     msg.textContent = '';
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -3221,17 +3622,28 @@
       return;
     }
     setSession('play-and-record');
+    tn.asking = true;
+    tn.cancel = false;
     try {
       tn.stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch (e) {
+      tn.asking = false;
       setSession('playback');
       msg.textContent = T(
         e.name === 'NotFoundError'
           ? 'Nessun microfono trovato.'
           : 'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.',
       );
+      return;
+    }
+    tn.asking = false;
+    /* the permission came after leaving the tuner: the microphone must not stay on in the background */
+    if (tn.cancel || curView() !== 'accordatore') {
+      tn.stream.getTracks().forEach((t) => t.stop());
+      tn.stream = null;
+      setSession('playback');
       return;
     }
     ac();
@@ -3248,6 +3660,7 @@
     tunerLoop();
   }
   function tunerStop() {
+    if (tn.asking) tn.cancel = true;
     if (!tn.on) return;
     tn.on = false;
     clearTimeout(tn.timer);
@@ -3357,20 +3770,25 @@
   };
   /* clearing can be undone: one wrong tap must not lose a long chart */
   $('clr').onclick = () => {
-    const was = st.q;
+    const was = st.q,
+      wasSong = curSong;
     st.q = '';
+    curSong = null;
     $('q').value = '';
     render();
     save();
+    songsRender();
     $('q').focus();
     if (was.trim())
       toast(T('Accordi cancellati'), {
         l: T('Annulla'),
         f: () => {
           st.q = was;
+          curSong = wasSong;
           $('q').value = was;
           render();
           save();
+          songsRender();
           fitQ();
         },
       });
@@ -3662,28 +4080,30 @@ void main(){
     document.getElementById('intro')?.remove();
     document.documentElement.classList.remove('opening');
   }, 1800);
-  /* hooks for the automated tests in tests/ */
-  window.__tonica = {
-    chart,
-    timeline,
-    chord,
-    cards: () => cards,
-    st,
-    pitchOf,
-    tunerShow,
-    refMidi,
-    dicts: () => DICTS,
-    /* every label the app builds from its tables, so tests can check each one is translated */
-    labels: () => [
-      ...Object.values(Q).map((q) => q[1]),
-      ...Object.values(SC).flatMap((s) => [s[0], s[2]]),
-      ...Object.values(SAX).flatMap((s) => [s.s, s.n]),
-      ...PRE.map((p) => p[0]),
-    ],
-    sounding,
-    bassPlan,
-    audio: () => (ac(), { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }),
-  };
+  /* hooks for the automated tests in tests/ and the store screenshots: only when a test browser drives the page */
+  if (navigator.webdriver)
+    window.__tonica = {
+      chart,
+      timeline,
+      chord,
+      cards: () => cards,
+      st,
+      pitchOf,
+      tunerShow,
+      refMidi,
+      part: () => partRange(chart()),
+      dicts: () => DICTS,
+      /* every label the app builds from its tables, so tests can check each one is translated */
+      labels: () => [
+        ...Object.values(Q).map((q) => q[1]),
+        ...Object.values(SC).flatMap((s) => [s[0], s[2]]),
+        ...Object.values(SAX).flatMap((s) => [s.s, s.n]),
+        ...PRE.map((p) => p[0]),
+      ],
+      sounding,
+      bassPlan,
+      audio: () => (ac(), { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }),
+    };
   /* installable app (PWA) */
   let deferredInstall = null;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

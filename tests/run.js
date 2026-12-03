@@ -776,6 +776,329 @@ async function section(name, fn) {
       await mx.context().close();
     });
 
+    await section('Section labels', async () => {
+      await fresh(page, { q: '[Strofa] | C | F | [Ritornello finale] | G7 |' });
+      check('labels become headings', await page.$$eval('#out .sect', (e) => e.map((x) => x.textContent)), [
+        'Strofa',
+        'Ritornello finale',
+      ]);
+      check('and chips in the player', await page.$$eval('#tchips .sect', (e) => e.map((x) => x.textContent)), [
+        'Strofa',
+        'Ritornello finale',
+      ]);
+      check('no error cards', await page.$$eval('#out .err', (e) => e.length), 0);
+      check(
+        'labels take no time',
+        (await page.evaluate(() => __tonica.timeline())).ev.map((e) => [e.ci, e.start]),
+        [
+          [0, 0],
+          [1, 4],
+          [2, 8],
+        ],
+      );
+      await page.fill('#q', 'C [Rit');
+      check('a label being typed is not an error', await page.$$eval('#out .err', (e) => e.length), 0);
+    });
+
+    await section('Transpose by a semitone', async () => {
+      await fresh(page, { q: '[A] | Cm7 / F7 / | Bbmaj7 D/F# | Lam7 Rem7b5 |' });
+      await page.click('#moremenu summary');
+      await page.click('#trup');
+      check('up', await page.inputValue('#q'), '[A] | C#m7 / F#7 / | Bmaj7 Eb/G | Sibm7 Mibm7b5 |');
+      check('the menu stays open', await page.$eval('#moremenu', (d) => d.open), true);
+      await page.click('#trdown');
+      check('and back down', await page.inputValue('#q'), '[A] | Cm7 / F7 / | Bbmaj7 D/F# | Lam7 Rem7b5 |');
+      await page.click('#trdown');
+      check(
+        'down: usual spellings (D♭, G♯m, C♯m)',
+        await page.inputValue('#q'),
+        '[A] | Bm7 / E7 / | Amaj7 Db/F | Sol#m7 Do#m7b5 |',
+      );
+      check(
+        'saved',
+        await page.evaluate(() => JSON.parse(localStorage.getItem('saxst')).q.startsWith('[A] | Bm7')),
+        true,
+      );
+      await page.keyboard.press('Escape');
+    });
+
+    await section('Practise a part', async () => {
+      await fresh(page, { q: '[A] | C | F | [B] | G | Am |', bpm: 240 });
+      const inpart = () => page.$$eval('#tchips .inpart', (e) => e.map((x) => x.textContent));
+      await page.click('#moremenu summary');
+      await page.click('#partbtn');
+      check('picking marks the player', await page.$eval('#transport', (t) => t.classList.contains('pick')), true);
+      await page.click('#tchips [data-c="c1"]');
+      check('one tap: that bar', await inpart(), ['Re']);
+      await page.click('#tchips [data-c="c2"]');
+      check('second tap: up to there', await inpart(), ['Re', 'B', 'Mi']);
+      check(
+        'timeline of the part',
+        (await page.evaluate(() => __tonica.timeline(__tonica.part()))).ev.map((e) => e.ci),
+        [1, 2],
+      );
+      await page.click('#tplay');
+      await page.waitForFunction(() => document.querySelector('#out .card.now'));
+      check('playback starts from the part', await page.$eval('#out .card.now', (c) => c.id), 'c1');
+      await page.waitForTimeout(3000);
+      check('a part goes round even without repeat', await page.getAttribute('#tplay', 'aria-label'), 'Ferma');
+      await page.click('#tplay');
+      await page.click('#tchips .partx');
+      check('× plays the whole chart again', [await inpart(), await page.evaluate(() => __tonica.part())], [[], null]);
+      await page.click('#moremenu summary');
+      await page.click('#partbtn');
+      await page.click('#tchips .sect >> text=B');
+      check('a section label picks the section', await inpart(), ['B', 'Mi', 'Fa♯m']);
+      await page.fill('#q', '[A] | C | F |');
+      check('a new chart forgets the part', await page.evaluate(() => __tonica.part()), null);
+    });
+
+    await section('Print', async () => {
+      await fresh(page, { q: '[Strofa] | Dm7 G7 | Cmaj7 |', theme: 'dark' });
+      await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+      check('print header: chart transposed', await page.textContent('#pchart'), 'Strofa | Sim7 Mi7 | Lamaj7 |');
+      check('print header: instrument', await page.textContent('#pmeta'), 'Sax contralto · partitura in Do');
+      check('printed in ink on white', await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+      await page.emulateMedia({ media: 'print' });
+      check(
+        'print shows the cards, not the controls',
+        await page.evaluate(() => [
+          getComputedStyle(document.querySelector('.side')).display,
+          getComputedStyle(document.getElementById('transport')).display,
+          getComputedStyle(document.getElementById('printhead')).display,
+          document.querySelectorAll('#out .card').length,
+        ]),
+        ['none', 'none', 'block', 3],
+      );
+      await page.emulateMedia({ media: 'screen' });
+      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      check('the chosen theme comes back', await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    });
+
+    await section('Set lists', async () => {
+      await fresh(page, { q: 'C' });
+      await page.evaluate(() =>
+        localStorage.setItem(
+          'saxsongs',
+          JSON.stringify([
+            { n: 'Uno', q: 'C' },
+            { n: 'Due', q: 'D' },
+            { n: 'Tre', q: 'E' },
+          ]),
+        ),
+      );
+      await page.reload();
+      const shown = () => page.$$eval('#songs [data-s]', (e) => e.map((x) => x.textContent));
+      await page.click('#sets [data-snew]');
+      await page.fill('#setname', 'Sabato');
+      await page.click('#setform .prim');
+      check('a new list opens empty', await page.textContent('#songs .none'), 'Scaletta vuota');
+      await page.selectOption('#setadd', 'Tre');
+      await page.selectOption('#setadd', 'Uno');
+      check('songs in the order they were added', await shown(), ['Tre', 'Uno']);
+      await page.fill('#q', 'G7');
+      await page.click('#savebtn');
+      await page.fill('#savename', 'Quattro');
+      await page.click('#saveform .prim');
+      check('saved with the list open: added at the end', await shown(), ['Tre', 'Uno', 'Quattro']);
+      await page.click('#songs [data-out]');
+      check(
+        '× takes it out of the list only',
+        [await shown(), await page.$$eval('#songs option', (o) => o.length)],
+        [['Uno', 'Quattro'], 3],
+      );
+      await page.click('.tact');
+      check('undo puts it back', await shown(), ['Tre', 'Uno', 'Quattro']);
+      await page.click('#songs [data-s] >> text=Uno');
+      check(
+        'the song on screen is marked',
+        await page.$$eval('#songs [aria-current]', (e) => e.map((x) => x.textContent)),
+        ['Uno'],
+      );
+      await page.click('#sets [data-set="-1"]');
+      check('All shows every song', await shown(), ['Quattro', 'Uno', 'Due', 'Tre']);
+      await page.click('#songs [data-del="3"]');
+      check(
+        'deleting a song takes it out of its lists',
+        await page.evaluate(() => JSON.parse(localStorage.getItem('saxsets'))[0].s),
+        ['Uno', 'Quattro'],
+      );
+      await page.click('.tact');
+      check(
+        'and undo puts it back in them',
+        await page.evaluate(() => JSON.parse(localStorage.getItem('saxsets'))[0].s),
+        ['Tre', 'Uno', 'Quattro'],
+      );
+      const [dl] = await Promise.all([
+        page.waitForEvent('download'),
+        page.click('#moremenu summary').then(() => page.click('#expbtn')),
+      ]);
+      const file = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+      check('export carries the lists', file.sets, [{ n: 'Sabato', s: ['Tre', 'Uno', 'Quattro'] }]);
+      await page.evaluate(() => localStorage.clear());
+      await page.reload();
+      await page.setInputFiles('#impfile', {
+        name: 'b.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(file)),
+      });
+      check('import brings them back', await page.$$eval('#sets .chip', (e) => e.map((x) => x.textContent.trim())), [
+        'Tutti',
+        'Sabato',
+        '+ Scaletta',
+      ]);
+    });
+
+    await section('Songs: undo and full storage', async () => {
+      await fresh(page, { q: 'C' });
+      await page.evaluate(() =>
+        localStorage.setItem('saxsongs', JSON.stringify(['A', 'B', 'C'].map((n) => ({ n, q: 'C' })))),
+      );
+      await page.reload();
+      await page.click('#songs [data-del="1"]');
+      await page.click('.tact');
+      check(
+        'undo puts a song back in its place',
+        await page.$$eval('#songs [data-s]', (e) => e.map((x) => x.textContent)),
+        ['A', 'B', 'C'],
+      );
+      await fresh(page, { q: 'C' });
+      await page.evaluate(() => {
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) {
+          if (k === 'saxsongs') throw new DOMException('full', 'QuotaExceededError');
+          return set.call(this, k, v);
+        };
+      });
+      await page.click('#savebtn');
+      await page.fill('#savename', 'Pieno');
+      await page.click('#saveform .prim');
+      check(
+        'full storage: the warning stays',
+        await page.textContent('#toast'),
+        'Memoria piena: esporta i brani per non perderli',
+      );
+      check(
+        'and the song can still be exported',
+        await page.$$eval('#songs [data-s]', (e) => e.map((x) => x.textContent)),
+        ['Pieno'],
+      );
+    });
+
+    await section('Share without a clipboard', async () => {
+      await fresh(page, { q: 'Dm7 G7' });
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+        navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
+        document.execCommand = () => false;
+      });
+      await page.click('#sharebtn');
+      check(
+        'the link appears in a field, selected',
+        await page.evaluate(() => {
+          const f = document.getElementById('linkout');
+          return [
+            !document.getElementById('linkbox').hidden,
+            f.value.includes('?q=Dm7+G7'),
+            f.selectionEnd - f.selectionStart === f.value.length,
+          ];
+        }),
+        [true, true, true],
+      );
+      await page.click('#linkok');
+      check('and goes away', await page.$eval('#linkbox', (b) => b.hidden), true);
+    });
+
+    await section('Tuner: readings and microphone', async () => {
+      const tp = await open({ permissions: ['microphone'] });
+      await tp.addInitScript(() => {
+        window.__reads = 0;
+        const g = AnalyserNode.prototype.getFloatTimeDomainData;
+        AnalyserNode.prototype.getFloatTimeDomainData = function (b) {
+          window.__reads++;
+          return g.call(this, b);
+        };
+      });
+      await tp.goto(BASE + '#accordatore');
+      await tp.click('#tmic');
+      await tp.waitForFunction(() => window.__reads > 0);
+      const r0 = await tp.evaluate(() => window.__reads);
+      await tp.waitForTimeout(2000);
+      const r = (await tp.evaluate(() => window.__reads)) - r0;
+      check('about 10 readings a second', r >= 16 && r <= 22, true);
+      await tp.click('#tmic');
+      await tp.context().close();
+
+      const sp = await open();
+      await sp.addInitScript(() => {
+        window.__asked = 0;
+        navigator.mediaDevices.getUserMedia = () => {
+          window.__asked++;
+          return new Promise((res) =>
+            setTimeout(() => {
+              const c = new AudioContext(),
+                d = c.createMediaStreamDestination();
+              window.__track = d.stream.getAudioTracks()[0];
+              res(d.stream);
+            }, 500),
+          );
+        };
+      });
+      await sp.goto(BASE + '#accordatore');
+      await sp.click('#tmic');
+      await sp.click('#tmic');
+      check('a second tap while asking does not ask twice', await sp.evaluate(() => window.__asked), 1);
+      await sp.click('#tabs [data-v=accordi]');
+      await sp.waitForTimeout(800);
+      check('permission after leaving: microphone off', await sp.evaluate(() => window.__track.readyState), 'ended');
+      await sp.click('#tabs [data-v=accordatore]');
+      check('and the tuner is still off', await sp.textContent('#tmic'), "Avvia l'accordatore");
+      await sp.context().close();
+    });
+
+    await section('Security and focus', async () => {
+      check(
+        'page sets a Content-Security-Policy',
+        /http-equiv="Content-Security-Policy"/.test(read('index.html')),
+        true,
+      );
+      check('no inline scripts', /<script(?![^>]*\bsrc=)[^>]*>/.test(read('index.html')), false);
+      check('the offline cache has boot.js', read('sw.js').includes("'./boot.js'"), true);
+      const cp = await open();
+      await cp.addInitScript(() => {
+        window.__csp = [];
+        document.addEventListener('securitypolicyviolation', (e) =>
+          window.__csp.push(e.violatedDirective + ' ' + e.blockedURI),
+        );
+      });
+      await cp.goto(BASE + '#accordi');
+      await cp.fill('#q', '[A] | Dm7 G7 | Cmaj7 |');
+      await cp.click('#tplay');
+      await cp.waitForTimeout(400);
+      await cp.click('#tplay');
+      for (const v of ['tonalita', 'scale', 'metronomo', 'accordatore']) await cp.click(`#tabs [data-v=${v}]`);
+      await cp.click('#instbtn');
+      check('nothing blocked by the policy', await cp.evaluate(() => window.__csp), []);
+      await cp.context().close();
+      const fp = await open();
+      await fp.goto(BASE + '#accordi');
+      await fp.focus('#q');
+      check(
+        'focused field: an outline high contrast can show',
+        await fp.evaluate(() => {
+          const q = document.getElementById('q');
+          return [document.activeElement === q, getComputedStyle(q).outlineStyle];
+        }),
+        [true, 'solid'],
+      );
+      await fp.context().close();
+      const np = await open();
+      await np.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+      await np.goto(BASE);
+      check('test hooks only under a test browser', await np.evaluate(() => typeof window.__tonica), 'undefined');
+      await np.context().close();
+    });
+
     await section('English interface', async () => {
       const en = await open({ locale: 'en-US' });
       await en.goto(BASE + '#accordatore');
