@@ -17,6 +17,8 @@ const css = read('styles.css').replace(/url\(fonts\/([\w-]+\.woff2)\)/g, (_, f) 
 const out = read('index.html')
   .replace(/^[ \t]*<meta\s+http-equiv="Content-Security-Policy"[\s\S]*?\/>\n/m, '')
   .replace(/^[ \t]*<link rel="(manifest|icon|apple-touch-icon|preload)"[^>]*>\n/gm, '')
+  /* privacy.html does not travel with the single file: no link to a page that is not there */
+  .replace(' · <a href="privacy.html">Privacy</a>', '')
   .replace('<script src="boot.js"></script>', `<script>\n${read('boot.js')}</script>`)
   .replace('<link rel="stylesheet" href="styles.css" />', `<style>\n${css}\n</style>`)
   .replace('<script src="scene3d.js" defer></script>', () => `<script>\n${read('scene3d.js')}</script>`)
