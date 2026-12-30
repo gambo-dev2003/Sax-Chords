@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '1.9.0';
+  const APP_VERSION = '2.0.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -238,6 +238,10 @@
     fx: 'auto',
     lang: '',
     set: '',
+    /* circle of keys: [place, minor] as the score writes it (null: never opened yet), and whether touching a
+       key plays it */
+    cir: null,
+    csnd: true,
   };
   try {
     Object.assign(st, JSON.parse(localStorage.getItem('saxst') || '{}'));
@@ -255,6 +259,8 @@
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
   if (!INS[st.from]) st.from = 'C';
   if (typeof st.set !== 'string') st.set = '';
+  st.cir =
+    Array.isArray(st.cir) && st.cir[0] >= 0 && st.cir[0] < 12 ? [Math.floor(st.cir[0]), st.cir[1] ? 1 : 0] : null;
   if (st.beats) {
     st.sn = st.beats;
     st.sd = st.beats == 6 ? 8 : 4;
@@ -311,6 +317,10 @@
     'Cancella ultimo carattere': 'Delete last character',
     Esempi: 'Examples',
     'I miei brani': 'My songs',
+    Spartito: 'Lead sheet',
+    Leggio: 'Music stand',
+    'Leggio: lo spartito a tutto schermo': 'Music stand: the lead sheet in full screen',
+    'Chiudi il leggio': 'Close the music stand',
     '· salvati su questo dispositivo': '· saved on this device',
     'Salva brano': 'Save song',
     'Copia trasposti': 'Copy transposed',
@@ -631,6 +641,32 @@
     'creata: aggiungi i brani': 'created: now add the songs',
     'aggiunto alla scaletta': 'added to the set list',
     'tolto dalla scaletta': 'removed from the set list',
+    /* circle of keys */
+    Cerchio: 'Circle',
+    'Sposta il peso per cambiare il tempo; un tocco avvia e ferma il metronomo.':
+      'Move the weight to change the tempo; a tap starts and stops the metronome.',
+    'Cerchio delle tonalità': 'Circle of fifths',
+    "Gira il disco o tocca una tonalità: nella finestra d'ottone vedi i suoi accordi, già scritti per il tuo strumento.":
+      'Turn the disc or tap a key: the brass window shows its chords, already written for your instrument.',
+    Maggiore: 'Major',
+    'Suona la tonalità che tocchi': 'Play the key you tap',
+    'Esercizio nelle 12 tonalità': 'Practise in all 12 keys',
+    'Trovala dai miei accordi': 'Find it from my chords',
+    'Vedi sul cerchio': 'See it on the circle',
+    'Relativa maggiore': 'Relative major',
+    'Relativa minore': 'Relative minor',
+    'Aggiungi al brano': 'Add to the song:',
+    'Il tuo brano': 'Your song',
+    'Scrivi gli accordi di un brano nella sezione Accordi: qui vedrai la sua tonalità e come si muove sul cerchio.':
+      'Write the chords of a song in the Chords section: here you will see its key and how it moves around the circle.',
+    'Sembra in': 'It seems to be in',
+    'Tutti gli accordi sono di questa tonalità.': 'All its chords belong to this key.',
+    'accordi su': 'of its',
+    'sono di questa tonalità.': 'chords belong to this key.',
+    'Ascoltalo sul cerchio': 'Hear it on the circle',
+    'Porta qui il disco': 'Turn the disc there',
+    'Aggiunto al brano': 'Added to the song',
+    'Esercizio pronto: ii–V–I in tutte le tonalità': 'Exercise ready: ii–V–I in every key',
   };
   /* ---------- Spanish interface: same keys as EN, plus the few words English shares with Italian ---------- */
   const ES = {
@@ -676,6 +712,10 @@
     'Cancella ultimo carattere': 'Borrar el último carácter',
     Esempi: 'Ejemplos',
     'I miei brani': 'Mis canciones',
+    Spartito: 'Partitura',
+    Leggio: 'Atril',
+    'Leggio: lo spartito a tutto schermo': 'Atril: la partitura a pantalla completa',
+    'Chiudi il leggio': 'Cerrar el atril',
     '· salvati su questo dispositivo': '· guardadas en este dispositivo',
     'Salva brano': 'Guardar canción',
     'Copia trasposti': 'Copiar transportados',
@@ -1002,6 +1042,32 @@
     'creata: aggiungi i brani': 'creado: ahora añade las canciones',
     'aggiunto alla scaletta': 'añadida al repertorio',
     'tolto dalla scaletta': 'quitada del repertorio',
+    /* circle of keys */
+    Cerchio: 'Círculo',
+    'Sposta il peso per cambiare il tempo; un tocco avvia e ferma il metronomo.':
+      'Mueve la pesa para cambiar el tempo; un toque inicia y detiene el metrónomo.',
+    'Cerchio delle tonalità': 'Círculo de quintas',
+    "Gira il disco o tocca una tonalità: nella finestra d'ottone vedi i suoi accordi, già scritti per il tuo strumento.":
+      'Gira el disco o toca una tonalidad: en la ventana de latón ves sus acordes, ya escritos para tu instrumento.',
+    Maggiore: 'Mayor',
+    'Suona la tonalità che tocchi': 'Tocar la tonalidad que pulsas',
+    'Esercizio nelle 12 tonalità': 'Ejercicio en las 12 tonalidades',
+    'Trovala dai miei accordi': 'Encuéntrala con mis acordes',
+    'Vedi sul cerchio': 'Ver en el círculo',
+    'Relativa maggiore': 'Relativa mayor',
+    'Relativa minore': 'Relativa menor',
+    'Aggiungi al brano': 'Añadir a la canción:',
+    'Il tuo brano': 'Tu canción',
+    'Scrivi gli accordi di un brano nella sezione Accordi: qui vedrai la sua tonalità e come si muove sul cerchio.':
+      'Escribe los acordes de una canción en la sección Acordes: aquí verás su tonalidad y cómo se mueve por el círculo.',
+    'Sembra in': 'Parece estar en',
+    'Tutti gli accordi sono di questa tonalità.': 'Todos los acordes son de esta tonalidad.',
+    'accordi su': 'de sus',
+    'sono di questa tonalità.': 'acordes son de esta tonalidad.',
+    'Ascoltalo sul cerchio': 'Escúchala en el círculo',
+    'Porta qui il disco': 'Lleva el disco allí',
+    'Aggiunto al brano': 'Añadido a la canción',
+    'Esercizio pronto: ii–V–I in tutte le tonalità': 'Ejercicio listo: ii–V–I en todas las tonalidades',
   };
   /* Italian is the source language; English and Spanish are dictionaries keyed by the Italian text */
   const DICTS = { en: EN, es: ES };
@@ -1496,18 +1562,23 @@
     });
     return `<svg class="shape" viewBox="0 0 ${W} ${y0 + N * fh + 6}" role="img" aria-label="${T('Diteggiatura')}: ${v.f.map((f) => (f < 0 ? 'x' : f)).join(' ')}">${g}</svg>`;
   }
-  function shapesD(ns, B, I) {
-    const V = voicings(ns, B, I),
-      guitar = I.tun.length >= 6;
+  function shapesD(ns, B, I, V) {
+    const guitar = I.tun.length >= 6;
     const full = fretD(ns, B, I);
     if (!V.list.length) return full;
     return `<figure class="cd shapes"><div class="boxes">${V.list.map((v) => `<div>${box(v, I, V.lab, V.root)}<small>${v.mn <= 1 ? T('posizione aperta') : T('tasto') + ' ' + v.mn}</small></div>`).join('')}</div>
  <figcaption>${guitar ? T('Diteggiature suonabili') : T('Arpeggio in una posizione')} · R = ${T('fondamentale')} · × = ${T('corda muta')}</figcaption></figure>
  <details class="neck"><summary>${T('Tutte le note sul manico')} ${ARR}</summary>${full}</details>`;
   }
-  function dia(ns, B) {
+  function dia(ns, B, V) {
     const I = SAX[st.sax];
-    return I.dia === 'piano' ? pianoD(ns, B) : I.dia === 'fret' ? (I.nofret ? fretD(ns, B, I) : shapesD(ns, B, I)) : '';
+    return I.dia === 'piano'
+      ? pianoD(ns, B)
+      : I.dia === 'fret'
+        ? I.nofret
+          ? fretD(ns, B, I)
+          : shapesD(ns, B, I, V)
+        : '';
   }
   function scaleRow(base, id, label, hi, first) {
     const ns = spell(base, SC[id][1]);
@@ -1562,6 +1633,23 @@
       for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
     }
     return b;
+  }
+  /* what is playing goes through a bus of its own: starting something else, or pressing stop, fades out
+     what is still ringing instead of leaving a long chord hanging */
+  let bus = null;
+  const dest = () => bus || master;
+  function cutBus() {
+    if (!bus) return;
+    const b = bus;
+    bus = null;
+    b.gain.setTargetAtTime(0, ctx.currentTime, 0.035);
+    setTimeout(() => b.disconnect(), 400);
+  }
+  function newBus() {
+    ac();
+    cutBus();
+    bus = ctx.createGain();
+    bus.connect(master);
   }
   const setVol = (v) => {
     st.vol = v;
@@ -1715,7 +1803,7 @@
       node.connect(pk);
       node = pk;
     }
-    node.connect(g).connect(master);
+    node.connect(g).connect(dest());
     for (const det of P.chorus ? [-P.chorus, P.chorus] : [0]) {
       const o = ctx.createOscillator();
       o.type = P.w;
@@ -1738,7 +1826,7 @@
       oscs.push(o2);
     }
     env(g, t, P.a, v * P.v * (P.chorus ? 0.7 : 1), d, P.rel);
-    breath(t, d, P.br[0] || f * 2, P.br[1], v * P.br[2], master);
+    breath(t, d, P.br[0] || f * 2, P.br[1], v * P.br[2], dest());
     oscs.forEach((o) => {
       o.start(t);
       o.stop(t + d + P.rel * 6);
@@ -1793,7 +1881,7 @@
     lp.frequency.value = bass ? 2200 : 5500;
     g.gain.setValueAtTime(v * (bass ? 1.6 : 1.4), t);
     g.gain.setTargetAtTime(0, t + Math.min(d + 0.4, 2), 0.15);
-    s.connect(body).connect(lp).connect(g).connect(master);
+    s.connect(body).connect(lp).connect(g).connect(dest());
     s.start(t);
     s.stop(t + Math.min(d + 1.2, 2.6));
   }
@@ -1821,7 +1909,7 @@
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(v * 1.1, t + 0.004);
     g.gain.setTargetAtTime(0, t + d, 0.15);
-    g.connect(master);
+    g.connect(dest());
     const n = ctx.createBufferSource(),
       hb = ctx.createBiquadFilter(),
       hg = ctx.createGain();
@@ -1830,7 +1918,7 @@
     hb.frequency.value = Math.min(f * 6, 5000);
     hg.gain.setValueAtTime(v * 0.12, t);
     hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
-    n.connect(hb).connect(hg).connect(master);
+    n.connect(hb).connect(hg).connect(dest());
     n.start(t);
     n.stop(t + 0.05);
     oscs.forEach((o) => {
@@ -1865,7 +1953,7 @@
     og.gain.value = 0.35;
     o.connect(lp);
     o2.connect(og).connect(lp);
-    lp.connect(g).connect(master);
+    lp.connect(g).connect(dest());
     [o, o2].forEach((x) => {
       x.start(t);
       x.stop(t + d + 0.6);
@@ -1916,12 +2004,44 @@
     void f.offsetWidth;
     f.className = 'flash go' + (acc ? ' acc' : '');
   }
+  const soundRange = () => (st.tone === 'piano' ? [48, 84] : RANGE[st.sax] || [52, 86]);
   function sounding(notes) {
-    const [lo, hi] = st.tone === 'piano' ? [48, 84] : RANGE[st.sax] || [52, 86];
+    const [lo, hi] = soundRange();
     let ms = notes.map((n) => (n.o + 1) * 12 + PC[n.L] + n.A + SAX[st.sax].snd);
     while (Math.min(...ms) < lo) ms = ms.map((m) => m + 12);
     while (Math.max(...ms) > hi && Math.min(...ms) - 12 >= lo) ms = ms.map((m) => m - 12);
     return ms;
+  }
+  /* the next chord in the position closest to the last one, as a pianist or a sax section moves: common notes
+     stay, the others go to the nearest one. low: keep the lowest note at the bottom (a slash chord) */
+  function lead(prev, ms, low) {
+    if (!prev || !prev.length) return ms;
+    const [lo, hi] = soundRange(),
+      root = low ? ms.slice(0, 1) : [],
+      up = (low ? ms.slice(1) : ms).slice().sort((a, b) => a - b),
+      from = prev.slice().sort((a, b) => a - b),
+      near = (x, list) => Math.min(...list.map((y) => Math.abs(x - y))),
+      mean = (l) => l.reduce((s, m) => s + m, 0) / l.length,
+      home = mean(up);
+    let best = ms,
+      cost = Infinity;
+    for (let inv = 0; inv < up.length; inv++)
+      for (let oct = -2; oct <= 2; oct++) {
+        const c = up.map((m, i) => m + 12 * oct + (i < inv ? 12 : 0)).sort((a, b) => a - b);
+        if (c[0] < lo || c[c.length - 1] > hi || (low && c[0] <= root[0])) continue;
+        /* as many notes: how far each voice moves; otherwise how far each note is from the nearest one.
+           And a light pull back to the middle, or a long tune would sink or climb to the end of the range */
+        const d =
+          (c.length === from.length
+            ? c.reduce((s, m, i) => s + Math.abs(m - from[i]), 0)
+            : (c.reduce((s, m) => s + near(m, from), 0) + from.reduce((s, m) => s + near(m, c), 0)) / 2) +
+          0.35 * Math.abs(mean(c) - home);
+        if (d < cost) {
+          cost = d;
+          best = root.concat(c);
+        }
+      }
+    return best;
   }
   /* the electric bass never plays a close chord down low (it turns to mud): in the progression it plays the
      root (or the slash bass), on a card an arpeggio up from it, then the root again */
@@ -1929,35 +2049,50 @@
     let r = ms[0];
     while (r > 39) r -= 12;
     while (r < 28) r += 12;
-    return arp ? ms.slice(0, 4).map((m) => r + m - ms[0]).concat(r) : [r];
+    return arp
+      ? ms
+          .slice(0, 4)
+          .map((m) => r + m - ms[0])
+          .concat(r)
+      : [r];
   }
-  /* a card plays its notes one by one, then together; plucked strings strum, the piano adds a left-hand bass */
-  function playChord(notes, t, d, arp) {
-    const ms = sounding(notes),
-      k = timbre(),
+  /* a card plays its notes one by one, then together; plucked strings strum, the piano adds a left-hand bass.
+     o.arp: the notes first; o.shape: the guitar shape to strum (sounding notes); o.prev: the chord just heard, to
+     move from it by the shortest way; o.low: the first note is a slash bass. Returns the notes it played */
+  function playChord(notes, t, d, o = {}) {
+    let ms = sounding(notes);
+    const k = timbre(),
       v = 0.3 / Math.sqrt(ms.length),
       step = k === 'guitar' ? 0.022 : 0.01;
     if (k === 'bass') {
-      const line = bassPlan(ms, arp);
+      const line = bassPlan(ms, o.arp);
       line.forEach((m, i) => voice(m, t + i * 0.22, i === line.length - 1 ? d : 0.42, 0.32));
-      return;
+      return line;
     }
-    if (arp) {
+    if (o.arp) {
       ms.forEach((m, i) => voice(m, t + i * 0.22, 0.42, v * 1.5));
       t += ms.length * 0.22 + 0.1;
     }
-    ms.forEach((m, i) => voice(m, t + i * step, d, v));
+    const root = ms[0];
+    if (k === 'guitar' && o.shape) ms = o.shape;
+    else if (o.prev) ms = lead(o.prev, ms, o.low);
+    ms.forEach((m, i) => voice(m, t + i * step, d, 0.3 / Math.sqrt(ms.length)));
     if (k === 'piano') {
-      let b = ms[0];
+      let b = root;
       while (b > 47) b -= 12;
       bassV(b, t, d * 0.9, 0.3);
     }
+    return ms;
   }
   /* scheduler: one engine for progression and metronome */
   let eng = null,
     timer = null;
+  /* the sound leaves the speaker a little after it is made (a lot, with Bluetooth): what the screen shows waits
+     for it, so that light, rod and click fall together */
+  const lag = () => Math.min(0.3, Math.max(0, ctx.outputLatency || 0));
+  const heard = () => ctx.currentTime - lag();
   function uiAt(t, fn) {
-    setTimeout(fn, Math.max(0, (t - ctx.currentTime) * 1000));
+    setTimeout(fn, Math.max(0, (t - heard()) * 1000));
   }
   let wl = null;
   async function wake(on) {
@@ -1967,7 +2102,7 @@
         wl.addEventListener('release', () => {
           wl = null;
         });
-      } else if (!on && wl) {
+      } else if (!on && wl && $('stand').hidden) {
         const w = wl;
         wl = null;
         await w.release();
@@ -1975,9 +2110,10 @@
     } catch (e) {}
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && eng) wake(true);
+    if (!document.hidden && (eng || !$('stand').hidden)) wake(true);
   });
-  function start(mode) {
+  /* from: the token of the chart to start from */
+  function start(mode, from) {
     ac();
     stop(true);
     let tl = null,
@@ -1990,19 +2126,32 @@
         return;
       }
     }
-    eng = { mode, tl, part: !!range, next: ctx.currentTime + 0.08, beat: 0 };
-    timer = setInterval(tick, 25);
+    newBus();
+    const first = from >= 0 && tl && tl.ev.find((e) => e.t >= from);
+    eng = {
+      mode,
+      tl,
+      part: !!range,
+      next: ctx.currentTime + 0.08,
+      beat: first ? Math.floor(first.start) : 0,
+      prev: null,
+      la: 0.12,
+      seen: 0,
+    };
+    timer = setInterval(() => tick(), 25);
     tick();
     ui();
     wake(true);
+    N.n = -1;
     $('dial').classList.toggle('run', mode === 'metro');
   }
   function stop(quiet) {
     clearInterval(timer);
     timer = null;
+    if (eng) cutBus();
     eng = null;
     clearNow();
-    swingHome();
+    metroStop();
     $('mdots')
       .querySelectorAll('i')
       .forEach((i) => i.classList.remove('on'));
@@ -2012,12 +2161,19 @@
     }
   }
   function clearNow() {
-    document.querySelectorAll('.card.now,#tchips .now').forEach((e) => e.classList.remove('now'));
+    document.querySelectorAll('.card.now,#tchips .now,#lbars .now').forEach((e) => e.classList.remove('now'));
+    W.lit = -1;
+    wheelGo();
   }
-  function tick() {
+  function tick(ahead = 0) {
     if (!eng) return;
-    const spb = ((60 / st.bpm) * 4) / st.sd;
-    const la = document.hidden ? 1.2 : 0.12; /* timers are throttled in background tabs: schedule further ahead */
+    const spb = ((60 / st.bpm) * 4) / st.sd,
+      now = performance.now();
+    /* a busy phone calls late: from then on the clicks are prepared earlier, so none is ever late */
+    if (eng.seen && now - eng.seen > 60 && !document.hidden)
+      eng.la = Math.min(0.6, Math.max(eng.la, (now - eng.seen) / 400));
+    eng.seen = now;
+    const la = Math.max(ahead, document.hidden ? 1.2 : eng.la); /* timers are throttled in background tabs */
     while (eng && !eng.end && eng.next < ctx.currentTime + la) {
       sched(eng.beat, eng.next, spb);
       if (!eng || eng.end) break;
@@ -2048,13 +2204,7 @@
       if (eng !== e) return;
       const dots = $('mdots').querySelectorAll('i');
       for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === pos);
-      if (e.mode === 'metro') {
-        const d = $('dial');
-        d.classList.remove('pulse');
-        void d.offsetWidth;
-        d.classList.add('pulse');
-        swing(spb);
-      }
+      metroBeat(pos, gs.has(pos), t, spb, e.mode === 'metro');
       /* the stage light breathes with the music: stronger on the downbeat */
       stageBeat(pos === 0 ? 1 : gs.has(pos) ? 0.7 : 0.45);
       if (st.flash && (e.mode === 'metro' || st.click)) flash(pos === 0);
@@ -2067,15 +2217,18 @@
       const at = t + (ev.start - bb) * spb;
       if (ev.ci >= 0 && ev.attack) {
         const cd = cards[ev.ci];
-        if (cd) playChord(cd.notes, at, ev.len * spb * 0.95, false);
+        if (cd) e.prev = playChord(cd.notes, at, ev.len * spb * 0.95, { shape: cd.shape, low: cd.low, prev: e.prev });
       }
       uiAt(at, () => {
         if (eng !== e) return;
         clearNow();
+        pageNow(ev.t);
         if (ev.ci < 0) return;
         const cd = cards[ev.ci];
         if (!cd) return;
         document.getElementById(cd.id)?.classList.add('now');
+        wheelLit(cd.wid);
+        W.beat = 1;
         const ch = $('tchips').querySelector(`[data-c="${cd.id}"]`);
         if (ch) {
           ch.classList.add('now');
@@ -2091,6 +2244,7 @@
     $('tplay').setAttribute('aria-label', T(p ? 'Ferma' : 'Suona la progressione'));
     $('mplay').innerHTML = m ? STOP : PLAY;
     $('mplay').setAttribute('aria-label', T(m ? 'Ferma metronomo' : 'Avvia metronomo'));
+    if (curView() === 'cerchio' && st.cir) cirSong();
   }
 
   /* ---------- chart: chords, bars | , hold / , repeat % , N.C. , |: :| x3 ---------- */
@@ -2120,7 +2274,7 @@
   }
   /* timeline in beats: events {ci (-1 = silence), start, len, attack} */
   function timeline(range) {
-    let P = chart();
+    let P = chart().map((x, t) => ({ ...x, t }));
     const barMode = P.some((x) => x.k === 'bar' || x.k === 'rs' || x.k === 're'),
       bpc = Math.max(1, Math.round(st.sn * Number(st.dur)));
     /* practising a part: only those tokens, still counted in bars like the whole chart */
@@ -2128,14 +2282,14 @@
     const slot = (x) =>
       x.k === 'chord'
         ? cards[x.ci]
-          ? { c: x.ci }
+          ? { c: x.ci, t: x.t }
           : null
         : x.k === 'nc'
-          ? { c: -1 }
+          ? { c: -1, t: x.t }
           : x.k === 'hold'
-            ? { hold: 1 }
+            ? { hold: 1, t: x.t }
             : x.k === 'rep'
-              ? { rep: 1 }
+              ? { rep: 1, t: x.t }
               : null;
     let bars = [];
     if (barMode) {
@@ -2144,7 +2298,8 @@
       const reps = [];
       const close = () => {
         if (cur.length) {
-          if (cur.length === 1 && cur[0].rep && bars.length) bars.push(bars[bars.length - 1].map((s) => ({ ...s })));
+          if (cur.length === 1 && cur[0].rep && bars.length)
+            bars.push(bars[bars.length - 1].map((s) => ({ ...s, t: cur[0].t })));
           else bars.push(cur);
         }
         cur = [];
@@ -2192,14 +2347,14 @@
         const last = ev[ev.length - 1];
         if (s.hold) {
           if (last) last.len += L;
-          else ev.push({ ci: -1, start: pos, len: L, attack: false });
+          else ev.push({ ci: -1, start: pos, len: L, attack: false, t: s.t });
         } else if (s.rep) {
           ev.push(
             last
-              ? { ci: last.ci, start: pos, len: L, attack: last.ci >= 0 }
-              : { ci: -1, start: pos, len: L, attack: false },
+              ? { ci: last.ci, start: pos, len: L, attack: last.ci >= 0, t: s.t }
+              : { ci: -1, start: pos, len: L, attack: false, t: s.t },
           );
-        } else ev.push({ ci: s.c, start: pos, len: L, attack: s.c >= 0 });
+        } else ev.push({ ci: s.c, start: pos, len: L, attack: s.c >= 0, t: s.t });
         pos += L;
       }
     }
@@ -2238,8 +2393,22 @@
       B = c.bass ? trans(c.bass, dl, ds) : null;
     const sym = nm(R) + qsym(c.q) + (B ? '/' + nm(B) : ''),
       symH = csym(nm(R), c.q, B && nm(B));
-    const notes = (B ? [{ ...B, o: 3 }] : []).concat(ns.map((x) => x.t)),
-      card = { notes, id, sym, symH };
+    const I = SAX[st.sax],
+      V = I.dia === 'fret' && !I.nofret ? voicings(ns, B, I) : null,
+      first = V && V.list[0],
+      notes = (B ? [{ ...B, o: 3 }] : []).concat(ns.map((x) => x.t)),
+      card = {
+        notes,
+        id,
+        sym,
+        symH,
+        low: !!B,
+        /* its key on the circle */
+        wid: wheelId(R, c.q),
+        /* what the guitar strums is the first shape drawn on the card, string by string */
+        shape:
+          first && I.tun.length >= 6 ? first.f.map((f, i) => (f < 0 ? -1 : I.tun[i] + f)).filter((m) => m >= 0) : null,
+      };
     const ct = new Set(ns.map((x) => pcOf(x.t)));
     const rows = sc.split(' ').map((x, j) => {
       const [sid, deg] = x.split('@'),
@@ -2249,11 +2418,129 @@
     return {
       card,
       html: `<article class="card glass" id="${id}"><i class="glare" aria-hidden="true"></i><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
-  <button class="ibtn" data-p="${ci}" aria-label="${T('Ascolta')} ${esc(sym)}">${PLAY}</button></div>${staff(notes, B ? 1 : 0)}${dia(ns, B)}
+  <button class="ibtn" data-p="${ci}" aria-label="${T('Ascolta')} ${esc(sym)}">${PLAY}</button></div>${staff(notes, B ? 1 : 0)}${dia(ns, B, V)}
   <div class="tones">${ns.map((x) => `<div class="tone${x.k === '1' ? ' r' : ''}"><b>${esc(nm(x.t))}</b><span>${x.k === '1' ? T('fondam.') : esc(x.k.replace('bb', '𝄫').replace('b', '♭').replace('#', '♯'))}</span>${odd(x.t) ? `<span> = ${esc(nm(simple(pcOf(x.t), Math.sign(x.t.A))))}</span>` : ''}</div>`).join('')}</div>
   <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>· ${T("<i>evidenziate</i> le note dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
   ${rows.length > 3 ? `<details><summary>${T('Altre')} ${rows.length - 3} ${T('scale')} ${ARR}</summary>${rows.slice(3).join('')}</details>` : ''}</div></article>`,
     };
+  }
+  /* ---------- the whole tune on one sheet of paper, already transposed: four bars a line ---------- */
+  const SIMILE = `<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M5 18.5 21 1.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="6.4" cy="5.4" r="2.3" fill="currentColor"/><circle cx="19.6" cy="14.6" r="2.3" fill="currentColor"/></svg>`;
+  /* how many bars there are under each section mark, to know how many lines the sheet takes */
+  let pageSecs = [];
+  function pageRender(P) {
+    const barred = P.some((x) => x.k === 'bar' || x.k === 'rs' || x.k === 're'),
+      out = [];
+    let cell = null,
+      last = null,
+      opens = '';
+    const put = (h) => {
+      if (!cell) {
+        cell = last = { h: '', c: opens };
+        opens = '';
+        out.push(cell);
+      }
+      cell.h += h;
+      if (!barred) cell = null;
+    };
+    pageSecs = [0];
+    P.forEach((x, t) => {
+      if (x.k === 'chord')
+        put(
+          cards[x.ci]
+            ? `<button class="lc" data-t="${t}" aria-label="${esc(cards[x.ci].sym)}">${cards[x.ci].symH}</button>`
+            : `<s class="lc">${esc(x.tok)}</s>`,
+        );
+      else if (x.k === 'nc') put(`<span class="lc nc" data-t="${t}">N.C.</span>`);
+      else if (x.k === 'rep') put(`<span class="lc sim" data-t="${t}">${SIMILE}</span>`);
+      else if (x.k === 'hold') put('<i class="lh">/</i>');
+      else if (x.k === 'rx') {
+        if (last) last.x = x.tok.slice(1);
+      } else {
+        cell = null;
+        if (x.k === 'lbl') {
+          if (lblText(x.tok)) out.push({ sec: lblText(x.tok), t });
+        } else if (x.k === 'rs') opens = ' rs';
+        else if (last && x.k === 're') last.c += ' re';
+        else if (last && x.tok !== '|') last.c += ' dbl';
+      }
+    });
+    for (const x of out)
+      if (x.sec) pageSecs.push(0);
+      else pageSecs[pageSecs.length - 1]++;
+    if (last && !/ re/.test(last.c)) last.c = last.c.replace(' dbl', '') + ' end';
+    const n = out.filter((x) => !x.sec).length;
+    /* two or three chords are already whole in the player: no sheet for them */
+    $('lead').hidden = n < 4 && $('stand').hidden;
+    $('lbars').innerHTML = out
+      .map((x) =>
+        x.sec
+          ? `<button class="lsec" data-t="${x.t}" data-sec="1">${esc(x.sec)}</button>`
+          : `<div class="lb${x.c}"><div class="li">${x.h}</div>${x.x ? `<b class="lx">×${esc(x.x)}</b>` : ''}</div>`,
+      )
+      .join('');
+    pageTitle();
+    pageFit();
+  }
+  function pageTitle() {
+    $('ltit').textContent = curSong || T('Spartito');
+    $('lfor').textContent = T('per') + ' ' + T(SAX[st.sax].n);
+  }
+  /* the size of the writing: as large as the bars allow; in the music stand the whole tune fits the screen.
+     A bar with many chords is written smaller, as by hand */
+  function pageFit() {
+    const g = $('lbars'),
+      up = !$('stand').hidden,
+      marks = pageSecs.length - 1;
+    /* A, B, C stand in the margin, beside their line; longer names (Ritornello) take a line of their own */
+    const side =
+      marks > 0 &&
+      $('lead').clientWidth > 600 &&
+      [...g.querySelectorAll('.lsec')].every((e) => e.textContent.length < 3);
+    g.classList.toggle('margin', side);
+    const w = g.clientWidth - (side ? 44 : 0);
+    if (g.clientWidth < 1 || !pageSecs.some((n) => n)) return;
+    const lines = (c) => pageSecs.reduce((a, n) => a + Math.ceil(n / c), 0),
+      /* what the names on their own line take away from the height */
+      names = (f) => (side ? 0 : marks * 2.2 * Math.max(12, Math.min(26, f * 0.62)));
+    let cols = w > 1020 && pageSecs.reduce((a, n) => a + n, 0) > 4 ? 8 : 4,
+      f = Math.max(17, Math.min(29, w / cols / 5)),
+      row = f * 2.05;
+    if (up) {
+      const h = $('lead').clientHeight - g.offsetTop - 12;
+      f = 0;
+      for (const c of [4, 8]) {
+        let x = Math.min(76, (w / c) * 0.235);
+        while (x > 15 && lines(c) * x * 1.45 + names(x) > h) x -= 0.5;
+        if (x > f) [cols, f] = [c, x];
+      }
+      row = Math.max(f * 1.45, Math.min(f * 2.9, (h - names(f)) / lines(cols)));
+    }
+    g.style.setProperty('--n', cols);
+    g.style.setProperty('--row', row + 'px');
+    g.style.fontSize = f + 'px';
+    const li = [...g.querySelectorAll('.li')],
+      room = (e) => e.parentNode.clientWidth / (e.offsetWidth + f * 0.62);
+    li.forEach((e) => {
+      e.style.fontSize = '';
+      e.classList.remove('two');
+    });
+    let k = li.map(room);
+    /* too many chords to read them on one line: two lines */
+    const two = li.map((e, i) => k[i] * f < 11.5 && e.children.length > 2);
+    li.forEach((e, i) => two[i] && e.classList.add('two'));
+    k = k.map((x, i) => (two[i] ? Math.min(room(li[i]), row / (f * 2.5)) : x));
+    li.forEach((e, i) => {
+      if (k[i] < 1) e.style.fontSize = ([0.88, 0.78, 0.7, 0.62, 0.55, 0.48].find((x) => x <= k[i]) || 0.42) + 'em';
+    });
+  }
+  /* the playhead: the chord that sounds, and its bar */
+  function pageNow(t) {
+    const x = $('lbars').querySelector(`[data-t="${t}"]:not([data-sec])`);
+    if (!x) return;
+    x.classList.add('now');
+    x.closest('.lb').classList.add('now');
+    if (!$('stand').hidden) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   /* the chord box grows with the chart; browsers without CSS field-sizing get it from here */
   const AUTOFIT = !(window.CSS && CSS.supports('field-sizing', 'content'));
@@ -2296,6 +2583,8 @@
         html: `<div class="glass card empty">${note3d(96)}<div class="et">${T('Nessun accordo')}</div><p class="kind">${T('Scrivi gli accordi qui sopra o usa la tastiera: le note compaiono qui, già per il tuo strumento.')}</p></div>`,
       });
     patch($('out'), items);
+    [...$('out').querySelectorAll('.card')].forEach((c, i) => c.classList.toggle('first', !i));
+    pageRender(P);
     $('transport').style.display = P.length ? '' : 'none';
     $('tchips').innerHTML =
       PARTX +
@@ -2418,6 +2707,7 @@
     '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   const curSet = () => sets.find((x) => x.n === st.set) || null;
   function songsRender() {
+    pageTitle();
     $('pre').innerHTML = PRE.map((p, i) => `<button class="chip" data-i="${i}">${esc(T(p[0]))}</button>`).join('');
     const set = curSet();
     if (!set) st.set = '';
@@ -2518,7 +2808,12 @@
       render();
       save();
       songsRender();
+      toChart();
     }
+  };
+  /* on a phone the songs are below the chords: opening one leads back up to it */
+  const toChart = () => {
+    if (!wide.matches) $($('lead').hidden ? 'out' : 'lead').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   $('songs').onclick = (e) => {
     const b = e.target.closest('button');
@@ -2572,6 +2867,7 @@
       $('q').value = st.q;
       sync();
       songsRender();
+      toChart();
       toast('«' + s.n + '» ' + T('caricato'));
     }
   };
@@ -2777,12 +3073,10 @@
       tr = $('transport');
     tr.classList.toggle('pick', picking);
     tr.classList.toggle('haspart', !!(r || picking));
-    $('tchips')
-      .querySelectorAll('[data-t]')
-      .forEach((b) => {
-        const t = Number(b.dataset.t);
-        b.classList.toggle('inpart', !!r && t >= r[0] && t <= r[1]);
-      });
+    document.querySelectorAll('#tchips [data-t], #lbars [data-t]').forEach((b) => {
+      const t = Number(b.dataset.t);
+      b.classList.toggle('inpart', !!r && t >= r[0] && t <= r[1]);
+    });
     $('partbtn').querySelector('span').textContent = T(part || picking ? 'Suona tutto il brano' : 'Ripeti una parte');
   }
   function restartIfPlaying() {
@@ -2834,6 +3128,7 @@
     document.documentElement.dataset.theme = 'light';
     const P = chart(),
       s = SAX[st.sax];
+    $('printhead').classList.toggle('hassheet', !$('lead').hidden);
     $('ptitle').textContent = curSong || 'Tonica';
     $('pmeta').textContent =
       T(s.s) +
@@ -2904,6 +3199,17 @@
   function enSym(n, q) {
     return LET[n.L] + (n.A < 0 ? 'b'.repeat(-n.A) : '#'.repeat(n.A)) + q;
   }
+  /* the key typed in the box: { r: its note, minor }, or null */
+  function keyTyped() {
+    for (const it of [true, false]) {
+      const r = root(st.key.trim(), it);
+      if (r && /^\s*(m|M|min|mi|minore|minor|menor|maggiore|magg|major|maj|mayor|may|-)?\.?\s*$/i.test(r.rest)) {
+        const rest = r.rest.trim().replace(/\.$/, '');
+        return { r, minor: rest !== 'M' && /^(m|min|mi|minore|minor|menor|-)$/i.test(rest) };
+      }
+    }
+    return null;
+  }
   function keyRender() {
     const s = st.key.trim(),
       el = $('keyout');
@@ -2912,20 +3218,12 @@
       el.innerHTML = `<p class="kind">${T('Scrivi una tonalità.')}</p>`;
       return;
     }
-    let r = null;
-    for (const it of [true, false]) {
-      const x = root(s, it);
-      if (x && /^\s*(m|M|min|mi|minore|minor|menor|maggiore|magg|major|maj|mayor|may|-)?\.?\s*$/i.test(x.rest)) {
-        r = x;
-        break;
-      }
-    }
-    if (!r) {
+    const typed = keyTyped();
+    if (!typed) {
       el.innerHTML = `<p class="err">${T('Non capisco')} «${esc(s)}». ${T('Prova «Sib», «Fa maggiore», «Sol minore», «Ebm» o «C major».')}</p>`;
       return;
     }
-    const rest = r.rest.trim().replace(/\.$/, ''),
-      minor = rest !== 'M' && /^(m|min|mi|minore|minor|menor|-)$/i.test(rest),
+    const { r, minor } = typed,
       [dl, ds] = shift();
     let K = trans(r, dl, ds),
       f = fifths({ ...K, o: 4 }, minor);
@@ -2958,6 +3256,862 @@
     render();
     save();
     toast(T('Aggiunto') + ' ' + b.querySelector('b').textContent);
+  };
+
+  /* ---------- circle of keys: the music ---------- */
+  /* a place on the circle counts the fifths from C, clockwise: 0 C, 1 G … 6 F♯, 7 D♭ … 11 F; each minor key sits
+     under its relative major. st.cir holds the key as the score writes it, so changing instrument turns the disc
+     to the new written key instead of changing the song */
+  const wraps = (x, n) => ((x % n) + n) % n;
+  /* the note f fifths above C, spelled: −1 F, 6 F♯, 9 D♯ */
+  const nthFifth = (f) => ({ L: [0, 4, 1, 5, 2, 6, 3][wraps(f, 7)], A: Math.floor((f + 1) / 7) });
+  /* sharps (+) or flats (−) in that place. At the bottom of the circle six sharps are also six flats: F♯ major,
+     but E♭ minor, because D♯ minor would need double sharps */
+  const signs = (p, minor) => (p < 6 || (p === 6 && !minor) ? p : p - 12);
+  /* how many places the instrument's keys are ahead of the score's */
+  const cirShift = () => wraps(shift()[1] * 7, 12);
+  /* the same key in the score, spelled as the interval of transposition wants it (E♭ on the alto is G♭, not F♯) */
+  function scoreSigns(f) {
+    const d = cirShift(),
+      w = f - (d > 6 ? d - 12 : d);
+    return w < -6 ? w + 12 : w > 6 ? w - 12 : w;
+  }
+  function cirKey(place = wraps(st.cir[0] + cirShift(), 12), minor = !!st.cir[1]) {
+    const f = signs(place, minor),
+      wrote = scoreSigns(f);
+    return {
+      place,
+      minor,
+      f,
+      tonic: nthFifth(minor ? f + 3 : f),
+      score: nthFifth(minor ? wrote + 3 : wrote),
+      scoreF: wrote,
+    };
+  }
+  const modeName = (minor) => T(minor ? 'minore' : 'maggiore');
+  /* which key of the wheel a chord belongs to: majors 0–11 on the outer ring, minors 12–23 on the inner one */
+  function wheelId(n, q) {
+    const minor = Q[q][0].split(' ').includes('b3'),
+      pc = pcOf(n);
+    return minor ? 12 + wraps((pc + 3) * 7, 12) : wraps(pc * 7, 12);
+  }
+  /* the seven chords of the key, written for the instrument (n) and as in the score (o) */
+  function cirChords(K) {
+    return DIA[K.minor ? 'min' : 'maj'].map(([rn, deg, q]) => {
+      const n = addIv({ ...K.tonic, o: 4 }, IV[deg]),
+        o = addIv({ ...K.score, o: 4 }, IV[deg]);
+      return { rn, q, n, o, id: wheelId(n, q), notes: spell(n, Q[q][0]).map((x) => x.t) };
+    });
+  }
+
+  /* ---------- the key of a progression ---------- */
+  /* every chord votes for the keys it belongs to, by the job it would do there; resolutions (V → I) and the last
+     chord count most. Weights by semitones from the tonic and kind of chord: M major, m minor, D dominant
+     seventh, h half-diminished, o diminished */
+  const VOTES = [
+    {
+      0: { M: 3, D: 1.2 },
+      2: { m: 2, D: 0.7 },
+      4: { m: 1.2, D: 0.4 },
+      5: { M: 2, D: 1.2, m: 0.6 },
+      7: { D: 3, M: 2 },
+      9: { m: 1.8, D: 0.6 },
+      11: { h: 1.6, o: 1 },
+    },
+    {
+      0: { m: 3 },
+      2: { h: 2.2 },
+      3: { M: 1.6 },
+      5: { m: 2, D: 0.5 },
+      7: { D: 3, m: 1, M: 1.2 },
+      8: { M: 1.6, D: 0.5 },
+      10: { D: 1.2, M: 1.4 },
+      11: { o: 1.4 },
+    },
+  ];
+  function chordKind(q) {
+    const d = Q[q][0].split(' ');
+    if (d.includes('b3')) return d.includes('b5') ? (d.includes('bb7') ? 'o' : 'h') : 'm';
+    return d.includes('b7') ? 'D' : 'M';
+  }
+  /* list: [{ pc, q }]; returns { pc, minor, inside } or null. inside: how many chords only use notes of the key */
+  function findKey(list) {
+    if (!list.length) return null;
+    const C = list.map((c) => ({ pc: c.pc, k: chordKind(c.q), q: c.q }));
+    let best = null;
+    for (let minor = 0; minor < 2; minor++)
+      for (let t = 0; t < 12; t++) {
+        const home = minor ? 'm' : 'M',
+          at = (c) => wraps(c.pc - t, 12);
+        let s = 0;
+        C.forEach((c, i) => {
+          s += VOTES[minor][at(c)]?.[c.k] || 0;
+          const nx = C[i + 1];
+          if (nx && at(c) === 7 && c.k === 'D' && at(nx) === 0)
+            s += nx.k === home ? 2.5 : nx.k === 'D' && !minor ? 1 : 0;
+          if (nx && at(c) === 2 && at(nx) === 7 && nx.k === 'D') s += c.k === (minor ? 'h' : 'm') ? 1.5 : 0;
+        });
+        const last = C[C.length - 1];
+        if (at(last) === 0) s += last.k === home ? 2.5 : last.k === 'D' && !minor ? 1.5 : 0;
+        if (at(C[0]) === 0 && (C[0].k === home || (C[0].k === 'D' && !minor))) s += 1;
+        /* a turnaround: the last chord leads back to the first */
+        if (C.length > 2 && at(last) === 7 && last.k === 'D' && at(C[0]) === 0) s += 2;
+        /* a blues: I7, IV7 and V7 are all dominant sevenths, and I7 is home */
+        const doms = C.filter((c) => c.k === 'D').map(at);
+        if (!minor && at(C[0]) === 0 && C[0].k === 'D' && doms.includes(5) && doms.includes(7))
+          s += 2.2 * doms.filter((x) => x === 0).length;
+        if (!best || s > best.s + 1e-6) best = { s, pc: t, minor: !!minor };
+      }
+    /* the notes of the key; a minor key also lends its raised seventh */
+    const scale = new Set(
+      (best.minor ? [0, 2, 3, 5, 7, 8, 10, 11] : [0, 2, 4, 5, 7, 9, 11]).map((x) => (x + best.pc) % 12),
+    );
+    best.inside = C.filter((c) => Q[c.q][0].split(' ').every((k) => scale.has((c.pc + IV[k][1]) % 12))).length;
+    return best;
+  }
+  /* the chords of the chart, as the score writes them */
+  const songChords = () =>
+    chart()
+      .filter((x) => x.k === 'chord')
+      .map((x) => chord(x.tok))
+      .filter(Boolean)
+      .map((c) => ({ pc: pcOf(c.r), q: c.q, A: c.r.A }));
+  /* the key of the chart: its place on the score's circle [place, minor], and its tonic. A song with six flats
+     (or sharps) is named the way its chords are written */
+  function songKey() {
+    const list = songChords(),
+      k = findKey(list);
+    if (!k) return null;
+    const m = k.minor ? 1 : 0,
+      place = wraps((k.pc + m * 3) * 7, 12),
+      lean = list.reduce((n, c) => n + c.A, 0),
+      f = place === 6 && lean ? (lean < 0 ? -6 : 6) : signs(place, m);
+    return { at: [place, m], inside: k.inside, tonic: nthFifth(f + m * 3) };
+  }
+
+  /* ---------- moving things: shared by the disc and the metronome ---------- */
+  /* values sliding towards their targets (k: how fast); busy tells whether any of them is still on its way */
+  function glide(dt) {
+    const still = calm(),
+      g = {
+        busy: false,
+        to(v, to, k) {
+          if (still || Math.abs(to - v) < 0.004) return to;
+          g.busy = true;
+          return v + (to - v) * (1 - Math.exp(-k * dt));
+        },
+      };
+    return g;
+  }
+  /* they are drawn only while something moves, so a modest phone gets them solid too, starting with fewer pixels;
+     flat by choice, or where there is hardly any memory */
+  const flatOnly = () => st.fx === 'lite' || (st.fx === 'auto' && FEEBLE);
+  /* frames arriving late (under 37 a second): fewer pixels while it moves, all of them again when it stops. False when
+     even so the phone cannot draw 20 of them a second: the flat drawing is better than a jerky one */
+  function pace(o, gap, busy) {
+    /* never so few that the lettering cannot be read */
+    const least = Math.max(0.45, 0.75 / Math.min(2, window.devicePixelRatio || 1));
+    o.fine ??= st.fx === 'auto' && LOWEND ? Math.max(least, 0.6) : 1;
+    if (busy && gap > 5 && gap < 400) {
+      o.slow = Math.max(0, o.slow + (gap > 27 ? 1 : -0.5));
+      o.jerky = Math.max(0, o.jerky + (gap > 50 ? 1 : -0.5));
+    }
+    if (o.slow > 8 && o.fine > least) {
+      o.fine = Math.max(least, o.fine - 0.2);
+      o.slow = o.jerky = 0;
+    } else if (o.jerky > 30 && o.fine <= least && st.fx === 'auto') return false;
+    o.view.quality = busy ? o.fine : 1;
+    return true;
+  }
+  /* what is painted on them needs its fonts first */
+  const lettering = () =>
+    document.fonts?.load &&
+    Promise.race([
+      Promise.all([
+        document.fonts.load("800 40px 'Plus Jakarta Sans'"),
+        document.fonts.load("800 40px 'Tonica Accidentals'", '♯♭'),
+      ]).catch(() => {}),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]);
+  /* a canvas for one of them: draw is the name of its function in scene3d.js. Null without WebGL 2 */
+  function solid(host, draw, onlost) {
+    if (!window.Tonica3D) return null;
+    const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    host.prepend(cv);
+    let v = null;
+    if (eng) tick(1); /* getting ready takes a moment: the music must not notice */
+    try {
+      v = window.Tonica3D[draw](cv);
+    } catch (e) {}
+    if (!v) {
+      cv.remove();
+      return null;
+    }
+    v.canvas = cv;
+    v.onlost = onlost;
+    return v;
+  }
+  const isDay = () => getComputedStyle(document.documentElement).colorScheme === 'light';
+
+  /* ---------- circle of keys: the disc ---------- */
+  const CSTEP = Math.PI / 6,
+    WFONT = "'Plus Jakarta Sans','Tonica Accidentals','Noto Music',sans-serif",
+    /* the degree of each key in the window: outer ring left, middle, right, then the inner ring; the last one
+       is the major dominant of a minor key, four places clockwise */
+    WNUM = ['IV', 'I', 'V', 'ii', 'vi', 'iii', 'VI', 'III', 'VII', 'iv', 'i', 'v', 'V'],
+    turnOf = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  /* everything the drawing needs to know: turn (phi, clockwise), speed, where it is going, what is lit */
+  const W = {
+    view: null,
+    phi: 0,
+    vel: 0,
+    to: null,
+    free: false,
+    mode: 0,
+    enter: 1,
+    press: {},
+    down: -1,
+    now: {},
+    lit: -1,
+    leds: {},
+    cued: new Set(),
+    look: [0, 0],
+    aim: [0, 0],
+    beat: 0,
+    day: false,
+    pair: false,
+    raf: 0,
+    last: 0,
+    drag: null,
+    from: '',
+    off: 0,
+    /* quality while moving, frames that came late, and why the flat disc is in use */
+    fine: null,
+    slow: 0,
+    jerky: 0,
+    flat: false,
+    no3d: false,
+  };
+
+  /* the flat disc, for light effects or when WebGL 2 is missing: same shapes, same calls as the 3D one */
+  function flatWheel(host) {
+    const at = (r, a) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`,
+      key = (r0, r1) => {
+        const p = 1.9,
+          h = CSTEP / 2,
+          a1 = h - (p + 0.75) / r1,
+          a0 = h - (p + 0.75) / r0;
+        return `M${at(r1 - p, -a1)}A${r1 - p} ${r1 - p} 0 0 1 ${at(r1 - p, a1)}L${at(r0 + p, a0)}A${r0 + p} ${r0 + p} 0 0 0 ${at(r0 + p, -a0)}Z`;
+      },
+      RINGS = [
+        [64.5, 98.8, 81.5],
+        [40.2, 62.8, 51.5],
+      ],
+      num = (k, a, r) =>
+        `<text class="wnum${k > 11 ? ' wdom' : ''}" data-m="${k < 6 ? 0 : 1}" x="${(r * Math.sin(a)).toFixed(1)}" y="${(-r * Math.cos(a)).toFixed(1)}">${WNUM[k]}</text>`;
+    let g = '';
+    for (let ring = 0; ring < 2; ring++)
+      for (let k = 0; k < 12; k++) {
+        const [r0, r1] = RINGS[ring];
+        g += `<path class="wk" d="${key(r0, r1)}" transform="rotate(${k * 30})"/>`;
+      }
+    let nums = '';
+    for (let m = 0; m < 2; m++)
+      [-1, 0, 1].forEach((a, i) => {
+        nums += num(m * 6 + i, a * CSTEP, 107.6) + num(m * 6 + 3 + i, a * CSTEP, 32.4);
+      });
+    nums += num(12, 4 * CSTEP, 107.6);
+    host.innerHTML = `<svg class="wflat" viewBox="-122 -122 244 244" aria-hidden="true"><defs>
+<linearGradient id="wfb" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f7d58a"/><stop offset=".5" stop-color="#d9973a"/><stop offset="1" stop-color="#9a5c17"/></linearGradient>
+<linearGradient id="wfk" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#34353d"/><stop offset="1" stop-color="#22232a"/></linearGradient>
+<linearGradient id="wfl" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#f3c871"/><stop offset="1" stop-color="#d69133"/></linearGradient>
+<radialGradient id="wfh"><stop offset="0" stop-color="#2a1e0c"/><stop offset="1" stop-color="#0a0805"/></radialGradient></defs>
+<circle r="117.5" fill="url(#wfb)"/><circle r="113" class="wtk" pathLength="72"/><circle r="100.6" fill="#07070a"/>
+<g class="wring">${g}</g><g class="wlab">${Array.from({ length: 24 }, (_, i) => `<g class="wt${i > 11 ? ' in' : ''}"><text></text><text class="wo"></text><path class="wled" d="M-3.6 0H3.6"/></g>`).join('')}</g>
+<path class="wbar" d="M${at(38, -1.5 * CSTEP)}L${at(100.6, -1.5 * CSTEP)}M${at(38, 1.5 * CSTEP)}L${at(100.6, 1.5 * CSTEP)}"/>
+<circle r="38.6" fill="url(#wfb)"/><circle r="26.2" fill="url(#wfh)"/>${nums}
+<g class="whub"><text class="hk" y="-10"></text><text class="hs" y="8"></text></g></svg>`;
+    const svg = host.firstElementChild,
+      ring = svg.querySelector('.wring'),
+      keys = [...svg.querySelectorAll('.wk')],
+      labs = [...svg.querySelectorAll('.wt')],
+      numEls = [...svg.querySelectorAll('.wnum')];
+    return {
+      kind: 'flat',
+      labels(list) {
+        labs.forEach((el, i) => {
+          el.children[0].textContent = list[i][0];
+          el.children[1].textContent = list[i][1];
+          el.classList.toggle('two', !!list[i][1]);
+        });
+      },
+      hub(name, sign) {
+        svg.querySelector('.hk').textContent = name;
+        svg.querySelector('.hs').textContent = sign;
+      },
+      polar(x, y) {
+        const b = svg.getBoundingClientRect(),
+          dx = x - b.left - b.width / 2,
+          dy = y - b.top - b.height / 2;
+        return { r: (Math.hypot(dx, dy) / Math.min(b.width, b.height)) * 2.44, a: Math.atan2(dx, -dy) };
+      },
+      free() {},
+      render(s) {
+        ring.setAttribute('transform', `rotate(${((s.phi * 180) / Math.PI).toFixed(2)})`);
+        const minor = s.mode > 0.5;
+        labs.forEach((el, id) => {
+          const inner = id > 11,
+            a = turnOf((id % 12) * CSTEP + s.phi),
+            r = RINGS[inner ? 1 : 0][2],
+            on = Math.abs(a) < 0.79 || (minor && !inner && Math.abs(turnOf(a - 4 * CSTEP)) < 0.26);
+          el.setAttribute('transform', `translate(${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)})`);
+          el.classList.toggle('on', on);
+          el.classList.toggle('led', s.leds[id] > 0.5);
+          keys[id].classList.toggle('on', on);
+          keys[id].classList.toggle('tonic', Math.abs(a) < 0.26 && inner === minor);
+          keys[id].classList.toggle('now', s.now[id] > 0.35);
+          keys[id].classList.toggle('dn', s.press[id] > 0.4);
+        });
+        numEls.forEach((n) => (n.style.opacity = (n.dataset.m === '1') === minor ? 1 : 0));
+      },
+    };
+  }
+
+  /* the real one: scene3d.js draws it, here is only what is printed on it */
+  function solidWheel(host) {
+    host.replaceChildren();
+    const v = solid(host, 'wheel', () => {
+      /* the graphics card took the picture away: it happens to phones, mostly in the background */
+      W.view = null;
+      if (curView() === 'cerchio' && !document.hidden) wheelOpen(true);
+    });
+    if (!v) return null;
+    const paint = v.hub;
+    v.hub = (name, sign) =>
+      paint((c, s) => {
+        const g = c.createRadialGradient(s / 2, s * 0.35, 10, s / 2, s / 2, s * 0.6);
+        g.addColorStop(0, '#241a0a');
+        g.addColorStop(1, '#060504');
+        c.fillStyle = g;
+        c.fillRect(0, 0, s, s);
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        const text = (txt, y, px, wt, col, blur) => {
+          c.font = `${wt} ${px}px ${WFONT}`;
+          const m = c.measureText(txt).width;
+          if (m > s * 0.72) c.font = `${wt} ${(px * s * 0.72) / m}px ${WFONT}`;
+          c.shadowColor = 'rgba(255,170,60,.7)';
+          c.shadowBlur = blur;
+          c.fillStyle = col;
+          c.fillText(txt, s / 2, y);
+        };
+        text(sign, s * 0.56, s * 0.34, 800, '#ffc266', 26);
+        text(name.toUpperCase(), s * 0.28, s * 0.09, 800, '#dfae69', 8);
+      });
+    return v;
+  }
+
+  /* what is printed on the keys: the instrument's key large, the score's key small when they differ */
+  let wPrinted = '';
+  function wheelPrint() {
+    if (!W.view) return;
+    const d = cirShift(),
+      id = [W.view.kind, st.names, d].join();
+    W.pair = d !== 0;
+    if (id === wPrinted) return;
+    wPrinted = id;
+    const list = [];
+    for (let m = 0; m < 2; m++)
+      for (let k = 0; k < 12; k++) {
+        const f = signs(k, m),
+          name = (x) => nm(nthFifth(x + (m ? 3 : 0)));
+        list.push(m ? [name(f) + 'm', ''] : [name(f), d ? name(scoreSigns(f)) : '']);
+      }
+    W.view.labels(list, WNUM, WFONT);
+  }
+
+  function wheelFrame(t) {
+    W.raf = 0;
+    if (!W.view || curView() !== 'cerchio' || document.hidden) return;
+    const gap = t - W.last,
+      dt = Math.min(0.12, Math.max(0.001, gap / 1000)),
+      still = calm(),
+      g = glide(dt),
+      ease = g.to;
+    W.last = t;
+    g.busy = !!W.drag;
+    if (!W.drag && W.to !== null) {
+      if (still) {
+        W.phi = W.to;
+        W.vel = 0;
+      } else {
+        /* small steps, so the spring stays firm on a slow device too */
+        const n = Math.ceil(dt / 0.008);
+        for (let i = 0; i < n; i++) {
+          W.vel += (((W.to - W.phi) * 170 - W.vel * 19) * dt) / n;
+          W.phi += (W.vel * dt) / n;
+        }
+      }
+      if (Math.abs(W.to - W.phi) < 0.0008 && Math.abs(W.vel) < 0.012) {
+        W.phi = W.to;
+        W.vel = 0;
+        W.to = null;
+        wheelRest();
+      } else g.busy = true;
+    }
+    if (W.free) wheelTrack();
+    W.mode = ease(W.mode, st.cir[1], 9);
+    W.enter = ease(W.enter, 1, 3.4);
+    W.beat = ease(W.beat, 0, 5);
+    /* the disc leans with the pointer, and a little with its own spin */
+    W.look[0] = ease(W.look[0], W.aim[0] + Math.max(-1, Math.min(1, W.vel * 0.1)), 6);
+    W.look[1] = ease(W.look[1], W.aim[1], 6);
+    for (let id = 0; id < 24; id++) {
+      const go = (o, to, up, dn) => (o[id] = ease(o[id] || 0, to, to > (o[id] || 0) ? up : dn));
+      go(W.press, id === W.down ? 1 : 0, 40, 14);
+      go(W.now, id === W.lit ? 1 : 0, 34, 6);
+      go(W.leds, W.cued.has(id) ? 1 : 0, 12, 12);
+    }
+    W.day = isDay();
+    if (W.view.kind === '3d' && !pace(W, gap, g.busy)) {
+      W.flat = true;
+      wheelOpen(true);
+      return;
+    }
+    W.view.render(W);
+    if (g.busy) W.raf = requestAnimationFrame(wheelFrame);
+  }
+  function wheelGo() {
+    if (W.raf || !W.view) return;
+    W.last = performance.now();
+    W.raf = requestAnimationFrame(wheelFrame);
+  }
+  /* the place now under the window */
+  const wheelPlace = () => wraps(Math.round(-W.phi / CSTEP), 12);
+  /* turning by hand: every key that comes under the window becomes the chosen one, with a small tap in the hand */
+  function wheelTrack() {
+    const p = wheelPlace();
+    if (p === cirKey().place) return;
+    if (W.drag) navigator.vibrate?.(8);
+    cirPick(p, st.cir[1], { keep: true });
+  }
+  function wheelRest() {
+    if (!W.free) return;
+    wheelTrack();
+    W.free = false;
+    if (W.from !== st.cir.join()) cirTonic();
+  }
+  /* the shortest way to a place on the disc */
+  function wheelTo(place) {
+    W.free = false;
+    W.to = W.phi + turnOf(-place * CSTEP - W.phi);
+    wheelGo();
+  }
+
+  /* the drawing is made the first time the section opens, and again if the effects setting changes */
+  async function wheelOpen(again) {
+    const host = $('wheel').firstElementChild,
+      want = flatOnly() || W.flat ? 'flat' : '3d';
+    /* the first time, the disc starts from the key of the chart */
+    if (!st.cir) st.cir = songKey()?.at || [0, 0];
+    if (W.view && W.view.kind !== want && !(want === '3d' && W.no3d)) {
+      W.view.free();
+      W.view = null;
+    }
+    if (W.view && !again) {
+      cirRender();
+      wheelTo(cirKey().place);
+      return;
+    }
+    if (W.view) W.view.free();
+    W.view = want === '3d' && !W.no3d ? solidWheel(host) : null;
+    if (!W.view) {
+      W.no3d = want === '3d';
+      W.view = flatWheel(host);
+    }
+    host.dataset.kind = W.view.kind;
+    wPrinted = '';
+    W.phi = -cirKey().place * CSTEP;
+    W.to = null;
+    W.vel = 0;
+    /* it comes up from the table and turns into place */
+    if (W.view.kind === '3d' && !calm() && !again) {
+      W.enter = 0;
+      W.phi += 2.4;
+      W.to = W.phi - 2.4;
+    } else W.enter = 1;
+    await lettering();
+    wPrinted = '';
+    cirRender();
+    wheelGo();
+  }
+
+  /* fingers and mouse: drag to turn, flick to spin, tap to choose; the middle plays the cadence */
+  {
+    const el = $('wheel').querySelector('.whit'),
+      sticky = (raw) => raw - 0.045 * Math.sin(12 * raw);
+    const keyAt = (p) => {
+      if (p.r < 0.39) return -2;
+      if (p.r > 1.0) return -1;
+      return (p.r < 0.637 ? 12 : 0) + wraps(Math.round((p.a - W.phi) / CSTEP), 12);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (!W.view || (e.pointerType === 'mouse' && e.button)) return;
+      const p = W.view.polar(e.clientX, e.clientY);
+      if (p.r > 1.24) return;
+      el.setPointerCapture(e.pointerId);
+      W.from = st.cir.join();
+      W.drag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        a: p.a,
+        raw: W.phi,
+        t: e.timeStamp,
+        key: keyAt(p),
+        moved: false,
+      };
+      W.down = W.drag.key;
+      W.to = null;
+      W.vel = 0;
+      wheelGo();
+    });
+    el.addEventListener('pointermove', (e) => {
+      const d = W.drag;
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return;
+      const p = W.view.polar(e.clientX, e.clientY);
+      if (!d.moved) {
+        d.moved = true;
+        W.down = -1;
+        W.free = true;
+        el.classList.add('grab');
+      }
+      const da = turnOf(p.a - d.a),
+        dt = Math.max(1, e.timeStamp - d.t) / 1000;
+      /* near the middle a small movement would spin the disc wildly */
+      d.raw += da * Math.min(1, p.r / 0.4);
+      d.a = p.a;
+      d.t = e.timeStamp;
+      W.vel += (da / dt - W.vel) * 0.35;
+      W.phi = sticky(d.raw);
+      wheelGo();
+    });
+    const up = (e) => {
+      const d = W.drag;
+      if (!d || e.pointerId !== d.id) return;
+      W.drag = null;
+      W.down = -1;
+      el.classList.remove('grab');
+      if (d.moved) {
+        if (e.timeStamp - d.t > 90 || e.type === 'pointercancel') W.vel = 0;
+        W.vel = Math.max(-16, Math.min(16, W.vel));
+        W.to = Math.round((W.phi + W.vel * 0.2) / CSTEP) * CSTEP;
+      } else if (e.type === 'pointerup') {
+        if (d.key === -2) cirCadence();
+        else if (d.key >= 0) cirPick(d.key % 12, d.key > 11 ? 1 : 0, { play: true });
+      }
+      wheelGo();
+    };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $('wheel').addEventListener(
+        'pointermove',
+        (e) => {
+          if (calm() || light()) return;
+          const b = $('wheel').getBoundingClientRect();
+          W.aim = [((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1];
+          wheelGo();
+        },
+        { passive: true },
+      );
+      $('wheel').addEventListener('pointerleave', () => {
+        W.aim = [0, 0];
+        wheelGo();
+      });
+    }
+    $('wheel').addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (step) cirPick(cirKey().place + step, st.cir[1], { play: true });
+      else if (e.key === 'Home') cirPick(0, st.cir[1], { play: true });
+      else if (e.key === 'Enter' || e.key === ' ') cirCadence();
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    window.addEventListener('resize', wheelGo);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', wheelGo);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !W.view && curView() === 'cerchio') wheelOpen(true);
+      else wheelGo();
+    });
+  }
+
+  /* ---------- circle of keys: the panel ---------- */
+  /* choose a key. keep: the disc is already there (it was turned by hand); play: let it be heard */
+  function cirPick(place, minor, o = {}) {
+    st.cir = [wraps(place - cirShift(), 12), minor ? 1 : 0];
+    cirRender();
+    if (!o.keep) wheelTo(wraps(place, 12));
+    if (o.play) cirTonic();
+    save();
+  }
+  /* the armature on a staff, in the clef of the instrument */
+  function sigStaff(f) {
+    const clef = SAX[st.sax].clef || 'G',
+      cl = CLEF[clef],
+      low = { F: 14, C: 7 }[clef] || 0,
+      at = (f > 0 ? [38, 35, 39, 36, 33, 37, 34] : [34, 37, 33, 36, 32, 35, 31]).slice(0, Math.abs(f)),
+      top = cl.b + 8,
+      w = 142,
+      y = (v) => 20 + (top - v) * 5;
+    let g = '';
+    for (let v = cl.b; v <= top; v += 2)
+      g += `<line x1="4" x2="${w - 4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--staff)" stroke-width=".9"/>`;
+    g += `<text x="7" y="${y(cl.b)}" font-family="'Noto Music'" font-size="52" fill="var(--staff)">${cl.g}</text>`;
+    if (cl.oct)
+      g += `<text x="19" y="${y(cl.b) + 24}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--staff)">8</text>`;
+    at.forEach((v, i) => {
+      g += `<text x="${50 + i * 14}" y="${y(v - low) + 5}" font-family="'Noto Music'" font-size="21" fill="var(--hi)">${f > 0 ? '♯' : '♭'}</text>`;
+    });
+    return `<svg class="staff sg" viewBox="0 0 ${w} 84" role="img" aria-label="${T('Armatura')}: ${esc(sig(f))}">${g}</svg>`;
+  }
+  let cirNow = [];
+  const PLAYT = PLAY.replace(/width="\d+" height="\d+"/, 'width="13" height="13"');
+  function cirRender() {
+    const K = cirKey(),
+      same = st.from === SAX[st.sax].k,
+      mode = modeName(K.minor),
+      name = nm(K.tonic) + ' ' + mode,
+      rel = cirKey(K.place, !K.minor),
+      /* six sharps are also six flats: the same key with another name */
+      twin = Math.abs(K.f) === 6 ? nthFifth((K.f > 0 ? -6 : 6) + (K.minor ? 3 : 0)) : null;
+    $('cmode')
+      .querySelectorAll('button')
+      .forEach((b) => b.setAttribute('aria-pressed', (b.dataset.v === '1') === K.minor));
+    $('csnd').innerHTML = st.csnd
+      ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/></svg>'
+      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5"/></svg>';
+    $('csnd').setAttribute('aria-pressed', st.csnd);
+    const wh = $('wheel');
+    wh.setAttribute('aria-valuenow', K.place);
+    wh.setAttribute('aria-valuetext', name + ', ' + sig(K.f));
+    $('ckey').innerHTML =
+      `<p class="kfrom">${same ? T('Partitura già per il tuo strumento') : T('Brano in') + ' ' + esc(nm(K.score) + ' ' + mode) + ' · ' + esc(sig(K.scoreF))}</p>
+ <div class="big">${esc(name)}</div><p class="ksig">${T('Armatura')}: <b>${esc(sig(K.f))}</b></p><p class="ksig">${T(K.minor ? 'Relativa maggiore' : 'Relativa minore')}: <b>${esc(nm(rel.tonic) + ' ' + modeName(rel.minor))}</b>${twin ? ` · = <b>${esc(nm(twin) + ' ' + mode)}</b>` : ''}</p>${sigStaff(K.f)}`;
+    cirNow = cirChords(K);
+    $('cdia').innerHTML = cirNow
+      .map(
+        (c, i) =>
+          `<button data-i="${i}" aria-label="${T('Ascolta')} ${esc(nm(c.n) + qsym(c.q))}"><em>${c.rn}</em><b>${csym(nm(c.n), c.q)}</b>${same ? '' : `<small>${esc(nm(c.o) + qsym(c.q))}</small>`}</button>`,
+      )
+      .join('');
+    const two = K.minor ? 'ii – V – i' : 'ii – V – I';
+    $('ccad').innerHTML = PLAYT + two;
+    $('ccad').setAttribute('aria-label', T('Ascolta') + ' ' + two);
+    $('cscl').innerHTML = PLAYT + T('Ascolta');
+    $('cnotes').innerHTML = cirScale(K)
+      .map(
+        (x) =>
+          `<div class="tone${x.k === '1' ? ' r' : ''}"><b>${esc(nm(x.t))}</b><span>${x.k.replace('b', '♭')}</span></div>`,
+      )
+      .join('');
+    $('cadd').textContent = T('Aggiungi al brano') + ' ' + two;
+    /* the chords of the chart light a lamp on their keys */
+    const [dl, ds] = shift();
+    W.cued = new Set(
+      chart()
+        .filter((x) => x.k === 'chord')
+        .map((x) => chord(x.tok))
+        .filter(Boolean)
+        .map((c) => wheelId(trans(c.r, dl, ds), c.q)),
+    );
+    cirSong();
+    if (W.view) {
+      wheelPrint();
+      W.view.hub(name, K.f ? Math.abs(K.f) + (K.f > 0 ? '♯' : '♭') : '0');
+      wheelGo();
+    }
+  }
+  /* the notes of the key; in minor, the natural scale */
+  const cirScale = (K) => spell({ ...K.tonic, o: 4 }, K.minor ? SC.eol[1] : SC.ion[1]);
+
+  /* the chart on the circle: which key it is in, and the player that lights its chords as they go by */
+  function cirSong() {
+    const n = songChords().length,
+      k = n ? songKey() : null;
+    if (!k) {
+      $('csong').innerHTML =
+        `<div class="lab">${T('Il tuo brano')}</div><p class="muted">${T('Scrivi gli accordi di un brano nella sezione Accordi: qui vedrai la sua tonalità e come si muove sul cerchio.')}</p>`;
+      return;
+    }
+    const mine = cirKey(wraps(k.at[0] + cirShift(), 12), !!k.at[1]),
+      here = k.at.join() === st.cir.join(),
+      on = eng && eng.mode === 'prog';
+    $('csong').innerHTML =
+      `<div class="lab">${T('Il tuo brano')}</div><p class="csk">${T('Sembra in')} <b>${esc(nm(cirShift() ? mine.tonic : k.tonic) + ' ' + modeName(mine.minor))}</b>${cirShift() ? ` <span class="muted">(${T('in partitura')} ${esc(nm(k.tonic) + ' ' + modeName(mine.minor))})</span>` : ''}. ${k.inside === n ? T('Tutti gli accordi sono di questa tonalità.') : `${k.inside} ${T('accordi su')} ${n} ${T('sono di questa tonalità.')}`}</p>
+ <div class="cacts"><button class="chip" data-a="play">${on ? STOP : PLAYT}${T(on ? 'Ferma' : 'Ascoltalo sul cerchio')}</button>${here ? '' : `<button class="chip" data-a="go">${T('Porta qui il disco')}</button>`}</div>`;
+  }
+  $('csong').onclick = (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'go') {
+      const k = songKey();
+      if (k) cirPick(k.at[0] + cirShift(), k.at[1], { play: true });
+    } else if (a === 'play') {
+      if (eng && eng.mode === 'prog') stop();
+      else start('prog');
+    }
+  };
+
+  /* ---------- circle of keys: sounds ---------- */
+  /* lights a key of the disc for a while: called when a chord sounds */
+  function wheelLit(id, sec) {
+    W.lit = id;
+    clearTimeout(W.off);
+    if (sec)
+      W.off = setTimeout(() => {
+        if (W.lit === id) W.lit = -1;
+        wheelGo();
+      }, sec * 1000);
+    wheelGo();
+  }
+  /* chords one after the other: [{ notes, id, el }], each lasting `len` seconds */
+  function cirPlay(list, len) {
+    if (eng && eng.mode === 'prog') stop();
+    newBus();
+    const own = bus;
+    let t = ctx.currentTime + 0.06,
+      prev = null;
+    list.forEach((c, i) => {
+      const last = i === list.length - 1,
+        d = last ? len * 1.7 : len;
+      prev = playChord(c.notes, t, d * 0.96, { prev });
+      uiAt(t, () => {
+        if (bus !== own) return;
+        wheelLit(c.id, d);
+        $('cdia')
+          .querySelectorAll('button')
+          .forEach((b) => b.classList.toggle('now', Number(b.dataset.i) === c.i));
+        W.beat = 1;
+        stageBeat(0.8);
+      });
+      t += d;
+    });
+    uiAt(t, () => {
+      if (bus === own) $('cdia').querySelector('.now')?.classList.remove('now');
+    });
+  }
+  const cirChord = (i) => ({ ...cirNow[i], i });
+  /* the key by itself: its first chord, as a plain triad */
+  function cirTonic() {
+    if (!st.csnd || (eng && eng.mode === 'prog')) return;
+    const c = cirChord(0);
+    cirPlay([{ ...c, notes: spell(c.n, Q[cirKey().minor ? 'm' : ''][0]).map((x) => x.t) }], 0.75);
+  }
+  const cirCadence = () => cirPlay([cirChord(1), cirChord(4), cirChord(0)], 0.85);
+  function cirScalePlay() {
+    if (eng && eng.mode === 'prog') stop();
+    newBus();
+    const own = bus,
+      K = cirKey(),
+      ns = cirScale(K).map((x) => x.t),
+      up = ns.concat([{ ...ns[0], o: ns[0].o + 1 }]),
+      ms = sounding(up),
+      t0 = ctx.currentTime + 0.06;
+    ms.forEach((m, i) => {
+      const last = i === ms.length - 1;
+      voice(m, t0 + i * 0.27, last ? 0.9 : 0.27, 0.34);
+      uiAt(t0 + i * 0.27, () => {
+        if (bus !== own) return;
+        [...$('cnotes').children].forEach((x, k) => x.classList.toggle('now', k === i % ns.length));
+      });
+    });
+    uiAt(t0 + ms.length * 0.27 + 0.6, () => {
+      if (bus === own) $('cnotes').querySelector('.now')?.classList.remove('now');
+    });
+  }
+  $('cdia').onclick = (e) => {
+    const b = e.target.closest('[data-i]');
+    if (b) cirPlay([cirChord(Number(b.dataset.i))], 0.95);
+  };
+  $('ccad').onclick = cirCadence;
+  $('cscl').onclick = cirScalePlay;
+  $('cmode').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) cirPick(cirKey().place, Number(b.dataset.v), { play: true });
+  };
+  $('csnd').onclick = () => {
+    st.csnd = !st.csnd;
+    cirRender();
+    save();
+    cirTonic();
+  };
+
+  /* ---------- circle of keys: into the chart ---------- */
+  /* ii | V | I | % in a key of the score, as chart text */
+  function twoFiveOne(place, minor) {
+    const tonic = { ...cirKey(wraps(place + cirShift(), 12), minor).score, o: 4 },
+      D = DIA[minor ? 'min' : 'maj'];
+    return [1, 4, 0].map((i) => enSym(addIv(tonic, IV[D[i][1]]), D[i][2])).join(' | ') + ' | % |';
+  }
+  /* writes the chart, with the old one a tap away */
+  function putChart(q, msg) {
+    const was = st.q,
+      song = curSong;
+    st.q = q;
+    $('q').value = q;
+    render();
+    save();
+    cirRender();
+    toast(msg, {
+      l: T('Annulla'),
+      f: () => {
+        st.q = was;
+        curSong = song;
+        $('q').value = was;
+        render();
+        save();
+        songsRender();
+        cirRender();
+      },
+    });
+  }
+  $('cadd').onclick = () => {
+    const v = st.q.trim();
+    putChart((v ? v + '\n' : '') + twoFiveOne(st.cir[0], !!st.cir[1]), T('Aggiunto al brano'));
+  };
+  /* every key once, going down a fifth each time: the order musicians practise in */
+  $('cex').onclick = () => {
+    const minor = !!st.cir[1];
+    curSong = null;
+    putChart(
+      Array.from({ length: 12 }, (_, i) => `[${i + 1}] ${twoFiveOne(st.cir[0] - i, minor)}`).join('\n'),
+      T('Esercizio pronto: ii–V–I in tutte le tonalità'),
+    );
+    songsRender();
+    location.hash = 'accordi';
+    window.scrollTo(0, 0);
+  };
+  /* from the Keys section: find the key of the chart, or see the key typed there on the disc */
+  $('kfind').onclick = () => {
+    const k = songKey();
+    if (!k) {
+      toast(T('Scrivi prima qualche accordo'));
+      return;
+    }
+    st.key = rootTxt(k.tonic, st.names === 'it') + ' ' + modeName(k.at[1]);
+    $('key').value = st.key;
+    keyRender();
+    save();
+  };
+  $('kwheel').onclick = () => {
+    const k = keyTyped();
+    if (k) st.cir = [wraps((pcOf(k.r) + (k.minor ? 3 : 0)) * 7, 12), k.minor ? 1 : 0];
+    save();
+    location.hash = 'cerchio';
+    window.scrollTo(0, 0);
   };
 
   /* ---------- scale library ---------- */
@@ -3157,6 +4311,8 @@
     fillRange($('mslider'));
     fillRange($('mvol'));
     $('flashsw').setAttribute('aria-checked', !!st.flash);
+    metroPrint();
+    metroGo();
   }
   /* sliders paint their brass fill up to the knob */
   function fillRange(el) {
@@ -3173,6 +4329,318 @@
       return `<line x1="${(100 + r * s2).toFixed(2)}" y1="${(100 - r * c).toFixed(2)}" x2="${(100 + (r - l) * s2).toFixed(2)}" y2="${(100 - (r - l) * c).toFixed(2)}" stroke="currentColor" stroke-width="${i % 5 ? 0.6 : 1.3}" stroke-linecap="round"/>`;
     }).join('')}</svg>`,
   );
+  /* the metronome you see: a pyramid whose weight sets the tempo (scene3d.js draws it) or, with light effects, a
+     round dial. pos: where the weight is, from 0 at the bottom (260) to 1 at the top (30), evenly by ratio */
+  const N = {
+    view: null,
+    raf: 0,
+    last: 0,
+    pos: 0,
+    angle: 0,
+    /* the swing: how wide now, and its phase in beats (whole numbers: upright, on the click) */
+    amp: 0,
+    ph: 0,
+    n: -1,
+    at: 0,
+    spb: 0.5,
+    dot: -1,
+    wind: 0.5,
+    hold: 0,
+    look: [0, 0],
+    aim: [0, 0],
+    enter: 1,
+    beat: 0,
+    day: false,
+    drag: null,
+    moved: false,
+    fine: null,
+    slow: 0,
+    jerky: 0,
+    flat: false,
+    no3d: false,
+  };
+  const LOW = Math.log(30),
+    SPAN = Math.log(260) - LOW,
+    posOf = (bpm) => 1 - (Math.log(bpm) - LOW) / SPAN,
+    bpmAt = (pos) => Math.round(Math.exp(LOW + (1 - pos) * SPAN));
+  /* the marks of a mechanical metronome, those with a number, and the names beside them */
+  const TICKS = [
+      30, 33, 36, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 63, 66, 69, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108,
+      112, 116, 120, 126, 132, 138, 144, 152, 160, 168, 176, 184, 192, 200, 208, 220, 240, 260,
+    ],
+    NUMBERED = [30, 40, 50, 60, 72, 88, 108, 132, 160, 200, 240],
+    /* where each name begins, and which ones to print first when there is no room for all of them */
+    EDGES = [30, 45, 56, 66, 80, 108, 120, 130, 156, 176, 200, 260],
+    FIRST = [4, 7, 3, 1, 9, 5, 0, 10, 2, 8, 6];
+  let nScale = '',
+    nRead = '';
+  function metroPrint() {
+    if (!N.view) return;
+    const name = TN(st.bpm),
+      G = groupsNow(),
+      read = [st.bpm, st.sn, st.sd, G, N.dot].join();
+    /* one glass, two pictures: the same light runs across both. y0: where this one begins */
+    const glass = (c, w, h, y0) => {
+      const g = c.createRadialGradient(w / 2, 250 - y0, 20, w / 2, 430 - y0, 640);
+      g.addColorStop(0, '#2c200e');
+      g.addColorStop(1, '#080604');
+      c.shadowBlur = 0;
+      c.globalAlpha = 1;
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      c.textBaseline = 'middle';
+    };
+    if (name !== nScale) {
+      nScale = name;
+      N.view.scale((c, w, h, at, pivot) => {
+        const x = w / 2;
+        glass(c, w, h, 0);
+        c.strokeStyle = 'rgba(255,190,100,.2)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(x, at(1.03));
+        c.lineTo(x, pivot);
+        c.stroke();
+        for (const b of TICKS) {
+          const y = at(posOf(b)),
+            big = NUMBERED.includes(b);
+          c.strokeStyle = big ? '#e0a650' : 'rgba(214,156,78,.5)';
+          c.lineWidth = big ? 3 : 2;
+          c.beginPath();
+          c.moveTo(x - 18, y);
+          c.lineTo(x - (big ? 44 : 32), y);
+          c.moveTo(x + 18, y);
+          c.lineTo(x + (big ? 44 : 32), y);
+          c.stroke();
+          if (!big) continue;
+          c.textAlign = 'right';
+          c.fillStyle = '#eec07a';
+          c.font = `700 28px ${WFONT}`;
+          c.fillText(b, x - 54, y + 1);
+        }
+        c.textAlign = 'left';
+        const used = [];
+        for (const k of [EDGES.findIndex((b) => TN(b) === name), ...FIRST]) {
+          const on = !used.length,
+            y = at((posOf(EDGES[k]) + posOf(EDGES[k + 1])) / 2);
+          if (used.some((u) => Math.abs(u - y) < 28)) continue;
+          used.push(y);
+          c.shadowColor = 'rgba(255,170,60,.8)';
+          c.shadowBlur = on ? 16 : 0;
+          c.fillStyle = on ? '#ffd48c' : 'rgba(214,166,98,.7)';
+          c.font = `${on ? 800 : 600} ${on ? 29 : 25}px ${WFONT}`;
+          c.fillText(TN(EDGES[k]), x + 56, y + 1);
+        }
+        c.shadowBlur = 0;
+      });
+    }
+    if (read !== nRead) {
+      nRead = read;
+      N.view.readout((c, w, h) => {
+        glass(c, w, h, 736);
+        c.textAlign = 'center';
+        c.shadowColor = 'rgba(255,170,60,.75)';
+        c.shadowBlur = 26;
+        c.fillStyle = '#ffc266';
+        c.font = `800 146px ${WFONT}`;
+        c.fillText(st.bpm, w / 2, 78);
+        c.shadowBlur = 0;
+        c.fillStyle = '#dfae69';
+        c.font = `700 33px ${WFONT}`;
+        c.fillText(name + ' · ' + st.sn + '/' + st.sd, w / 2, 163);
+        /* the beats of the bar: a wider space before each group, the one playing lit */
+        const room = Math.min(38, 470 / (st.sn + (G.length - 1) * 0.6)),
+          r = Math.min(10, room * 0.27);
+        let x = w / 2 - ((st.sn - 1 + (G.length - 1) * 0.6) * room) / 2,
+          n = 0;
+        G.forEach((len, gi) => {
+          for (let k = 0; k < len; k++, n++, x += room) {
+            const on = n === N.dot;
+            c.shadowBlur = on ? 22 : 0;
+            c.fillStyle = on ? '#ffd48c' : k ? 'rgba(214,156,78,.3)' : 'rgba(224,166,80,.62)';
+            c.beginPath();
+            c.arc(x, 208, on ? r * 1.35 : k ? r * 0.8 : r, 0, 7);
+            c.fill();
+          }
+          if (gi < G.length - 1) x += room * 0.6;
+        });
+        c.shadowBlur = 0;
+      });
+    }
+  }
+  function metroFrame(t) {
+    N.raf = 0;
+    if (!N.view || curView() !== 'metronomo' || document.hidden) return;
+    const gap = t - N.last,
+      dt = Math.min(0.12, Math.max(0.001, gap / 1000)),
+      g = glide(dt),
+      held = !!N.drag?.moved,
+      swings = !!eng && !calm();
+    N.last = t;
+    N.amp = g.to(N.amp, swings && !held ? 1 : 0, swings && !held ? 5 : held ? 12 : 2);
+    /* with the clicks the phase comes from the sound itself, so it can never drift; stopped, it dies away */
+    if (eng && N.n >= 0) N.ph = N.n + (heard() - N.at) / N.spb;
+    else N.ph += dt / N.spb;
+    N.angle = calm() ? 0 : (0.26 + 0.16 * N.pos) * N.amp * Math.sin(Math.PI * N.ph);
+    if (swings) N.wind -= dt * 0.6;
+    N.pos = held ? N.drag.pos : g.to(N.pos, posOf(st.bpm), 13);
+    N.hold = g.to(N.hold, N.drag ? 1 : 0, 18);
+    N.enter = g.to(N.enter, 1, 3.2);
+    N.beat = g.to(N.beat, 0, 7);
+    N.look[0] = g.to(N.look[0], N.aim[0], 6);
+    N.look[1] = g.to(N.look[1], N.aim[1], 6);
+    N.day = isDay();
+    const busy = g.busy || swings || !!N.drag;
+    if (!pace(N, gap, busy)) {
+      N.flat = true;
+      metroOpen();
+      return;
+    }
+    N.view.render(N);
+    /* the invisible handle that a finger can grab sits on the weight */
+    const at = N.view.spot(N.pos);
+    if (at) $('mgrab').style.transform = `translate(${at[0].toFixed(1)}px, ${at[1].toFixed(1)}px)`;
+    if (busy) N.raf = requestAnimationFrame(metroFrame);
+  }
+  function metroGo() {
+    if (N.raf || !N.view) return;
+    N.last = performance.now();
+    N.raf = requestAnimationFrame(metroFrame);
+  }
+  /* made the first time the section opens, and again if the effects setting changes */
+  async function metroOpen(again) {
+    const want = !flatOnly() && !N.flat && !N.no3d;
+    if (N.view && (again || !want)) {
+      N.view.free();
+      N.view.canvas.remove();
+      N.view = null;
+    }
+    if (want && !N.view) {
+      N.view = solid($('mview'), 'metronome', () => {
+        N.view.canvas.remove();
+        N.view = null;
+        if (curView() === 'metronomo' && !document.hidden) metroOpen(true);
+      });
+      N.no3d = !N.view;
+      $('dial').classList.toggle('solid', !!N.view);
+      if (!N.view) return;
+      N.pos = posOf(st.bpm);
+      N.enter = again || calm() ? 1 : 0;
+      await lettering();
+      nScale = nRead = '';
+    }
+    $('dial').classList.toggle('solid', !!N.view);
+    metroPrint();
+    metroGo();
+  }
+  /* one beat, at the moment it is heard */
+  let side = 1;
+  function metroBeat(pos, accent, t, spb, alone) {
+    N.n++;
+    N.at = t;
+    N.spb = spb;
+    N.dot = pos;
+    N.beat = pos === 0 ? 1 : accent ? 0.7 : 0.4;
+    if (N.view) {
+      if (curView() !== 'metronomo') return;
+      metroPrint();
+      metroGo();
+    } else if (alone) {
+      const d = $('dial');
+      d.classList.remove('pulse');
+      void d.offsetWidth;
+      d.classList.add('pulse');
+      if (calm()) return;
+      const to = `rotate(${24 * side}deg)`;
+      side = -side;
+      /* out and back, crossing the middle on the click like a real one */
+      d.querySelector('.pend i').animate(
+        [
+          { transform: 'rotate(0deg)', easing: 'cubic-bezier(0.39, 0.575, 0.565, 1)' },
+          { transform: to, easing: 'cubic-bezier(0.47, 0, 0.745, 0.715)' },
+          { transform: 'rotate(0deg)' },
+        ],
+        { duration: spb * 1000, fill: 'forwards' },
+      );
+    }
+  }
+  function metroStop() {
+    const d = $('dial');
+    d.classList.remove('run');
+    d.querySelector('.pend i')?.animate([{ transform: 'rotate(0deg)' }], {
+      duration: 400,
+      easing: 'ease-out',
+      fill: 'forwards',
+    });
+    side = 1;
+    N.dot = N.n = -1;
+    metroPrint();
+    metroGo();
+  }
+  {
+    const grab = $('mgrab'),
+      end = (e) => {
+        const d = N.drag;
+        if (!d || e.pointerId !== d.id) return;
+        N.drag = null;
+        N.moved = d.moved;
+        grab.classList.remove('on');
+        metroGo();
+      };
+    grab.addEventListener('pointerdown', (e) => {
+      if (!N.view || (e.pointerType === 'mouse' && e.button)) return;
+      grab.setPointerCapture(e.pointerId);
+      N.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, off: 0, pos: N.pos, moved: false };
+      N.moved = false;
+      metroGo();
+    });
+    grab.addEventListener('pointermove', (e) => {
+      const d = N.drag;
+      if (!d || e.pointerId !== d.id || !N.view) return;
+      const at = N.view.hit(e.clientX, e.clientY, 0).pos;
+      if (!d.moved) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
+        d.moved = true;
+        d.off = at - N.pos;
+        grab.classList.add('on');
+      }
+      d.pos = Math.max(0, Math.min(1, at - d.off));
+      const was = TN(st.bpm),
+        b = bpmAt(d.pos);
+      if (b !== st.bpm) setBpm(b);
+      if (TN(b) !== was) navigator.vibrate?.(6);
+      metroGo();
+    });
+    grab.addEventListener('pointerup', end);
+    grab.addEventListener('pointercancel', end);
+    /* a tap anywhere on it starts and stops it, like the button */
+    $('dial').addEventListener('click', () => {
+      if (!N.moved) $('mplay').click();
+      N.moved = false;
+    });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const d = $('dial');
+      d.addEventListener(
+        'pointermove',
+        (e) => {
+          if (calm() || !N.view) return;
+          const b = d.getBoundingClientRect();
+          N.aim = [((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1];
+          metroGo();
+        },
+        { passive: true },
+      );
+      d.addEventListener('pointerleave', () => {
+        N.aim = [0, 0];
+        metroGo();
+      });
+    }
+    window.addEventListener('resize', metroGo);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', metroGo);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && curView() === 'metronomo') metroOpen();
+    });
+  }
   const setBpm = (v) => {
     st.bpm = Math.max(30, Math.min(260, Math.round(v)));
     tempoRender();
@@ -3296,12 +4764,84 @@
       if (x) document.getElementById('c' + x.ci)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+  /* on the sheet: while it plays, or on the music stand, a touch plays from there; otherwise it opens the chord */
+  $('lead').onclick = (e) => {
+    const b = e.target.closest('[data-t]');
+    if (!b) return;
+    const t = Number(b.dataset.t);
+    if (picking) {
+      pickAt(t, !!b.dataset.sec);
+      return;
+    }
+    if (!$('stand').hidden || (eng && eng.mode === 'prog')) {
+      start('prog', t);
+      return;
+    }
+    const P = chart(),
+      x = b.dataset.sec
+        ? P.slice(t).find((y) => y.k === 'chord')
+        : P.slice(0, t + 1)
+            .reverse()
+            .find((y) => y.k === 'chord');
+    if (x) document.getElementById('c' + x.ci)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  /* the music stand: only the sheet, as large as it can be, and the player; the screen stays on */
+  let standHome = [];
+  function standOpen() {
+    standHome = [$('transport'), $('lead')].map((e) => [e, e.parentNode, e.nextSibling]);
+    $('stand').append($('lead'), $('transport'));
+    $('stand').hidden = false;
+    wrapEl.inert = true;
+    document.body.classList.add('standing');
+    pageFit();
+    wake(true);
+    $('lclose').focus();
+    document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {});
+  }
+  function standClose() {
+    if ($('stand').hidden) return;
+    $('stand').hidden = true;
+    standHome.reverse().forEach(([e, p, next]) => p.insertBefore(e, next));
+    wrapEl.inert = false;
+    document.body.classList.remove('standing');
+    pageFit();
+    if (!eng) wake(false);
+    $('lopen').focus();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  $('lopen').onclick = standOpen;
+  $('lclose').onclick = standClose;
+  /* the system Back button leaves the full screen: the stand closes with it */
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) standClose();
+  });
+  let pageW = 0;
+  new ResizeObserver(([e]) => {
+    if (Math.abs(e.contentRect.width - pageW) < 1) return;
+    pageW = e.contentRect.width;
+    requestAnimationFrame(pageFit);
+  }).observe($('lbars'));
+  window.addEventListener('resize', () => $('stand').hidden || pageFit());
+  /* wide screen: the songs under the editor, in the side column. Phone: after the chords, one touch away */
+  const wide = matchMedia('(min-width: 1000px)');
+  const placeSongs = () =>
+    document.querySelector(wide.matches ? '#v-accordi .side' : '#v-accordi .cols').append($('library'));
+  wide.addEventListener?.('change', placeSongs);
+  placeSongs();
+  const toSongs = () => $('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('golib').onclick = toSongs;
+  $('gosave').onclick = () => {
+    if ($('saveform').hidden) $('savebtn').click();
+    if (!$('saveform').hidden) toSongs();
+  };
   $('out').onclick = (e) => {
     const b = e.target.closest('[data-p]');
     if (b) {
-      ac();
       const c = cards[Number(b.dataset.p)];
-      if (c) playChord(c.notes, ctx.currentTime + 0.05, 1.6, true);
+      if (!c) return;
+      if (eng && eng.mode === 'prog') stop();
+      newBus();
+      playChord(c.notes, ctx.currentTime + 0.05, 1.6, { arp: true, shape: c.shape });
     }
   };
 
@@ -3344,6 +4884,8 @@
     kbRender();
     render();
     keyRender();
+    if (curView() === 'cerchio') wheelOpen();
+    if (curView() === 'metronomo') metroOpen();
     libRender();
     tempoRender();
     songsRender();
@@ -3375,6 +4917,8 @@
     const b = e.target.closest('button');
     if (b) {
       st.fx = b.dataset.v;
+      /* a new choice starts afresh: whoever asks for full effects gets the solid disc back */
+      [W, N].forEach((o) => Object.assign(o, { fine: null, slow: 0, jerky: 0, flat: false }));
       sync();
     }
   };
@@ -3388,9 +4932,9 @@
   };
   /* a short taste of the chosen sound: the first chord, or C major */
   function preview() {
-    ac();
+    newBus();
     const n = cards[0]?.notes || [0, 2, 4].map((L) => ({ L, A: 0, o: 4 }));
-    playChord(n, ctx.currentTime + 0.05, 1.2, false);
+    playChord(n, ctx.currentTime + 0.05, 1.2, { shape: cards[0]?.shape });
   }
   $('theme').onclick = (e) => {
     const b = e.target.closest('button');
@@ -3446,6 +4990,10 @@
       closeSheet();
       return;
     }
+    if (e.key === 'Escape' && !$('stand').hidden) {
+      standClose();
+      return;
+    }
     /* the settings sheet is modal: Tab and Shift+Tab cycle inside it */
     if (e.key === 'Tab' && !sheet.hidden) {
       const f = [...sheet.querySelectorAll('button, select, input, a[href], [tabindex]:not([tabindex="-1"])')].filter(
@@ -3480,9 +5028,10 @@
     )
       return;
     const v = curView();
-    if (v === 'accordi' || v === 'metronomo') {
+    const b = { accordi: $('tplay'), metronomo: $('mplay'), cerchio: $('csong').querySelector('[data-a="play"]') }[v];
+    if (b) {
       e.preventDefault();
-      $(v === 'accordi' ? 'tplay' : 'mplay').click();
+      b.click();
     }
   });
   /* ---------- tuner: microphone → YIN pitch → note written for the instrument ---------- */
@@ -3688,13 +5237,13 @@
   /* as it sounds: the written note above middle C, moved by octaves into the instrument's range, at the chosen A */
   function refMidi() {
     let m = 60 + refPc() + SAX[st.sax].snd;
-    const [lo, hi] = st.tone === 'piano' ? [48, 84] : RANGE[st.sax] || [52, 86];
+    const [lo, hi] = soundRange();
     while (m > hi - 4) m -= 12;
     while (m < lo) m += 12;
     return m + 12 * Math.log2(st.ref / 440);
   }
   function playRef() {
-    ac();
+    newBus();
     voice(refMidi(), ctx.currentTime + 0.05, 2, 0.35);
   }
   $('trefn').onclick = (e) => {
@@ -3719,19 +5268,25 @@
     if (document.hidden) tunerStop();
   });
   tunerUi();
-  /* phones with few cores or little memory get the light effects automatically */
-  const LOWEND = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
-  const VIEWS = ['accordi', 'tonalita', 'scale', 'metronomo', 'accordatore'];
+  /* phones with few cores or little memory get the light effects automatically. Apple devices are left out of the
+     count: every iPhone reports 4 cores, however fast it is */
+  const APPLE = /^(iPhone|iPad|Mac)/.test(navigator.platform || ''),
+    LOWEND = !APPLE && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3),
+    FEEBLE = !APPLE && ((navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 1);
+  const VIEWS = ['accordi', 'tonalita', 'cerchio', 'scale', 'metronomo', 'accordatore'];
   function curView() {
     const h = location.hash.slice(1);
     return VIEWS.includes(h) ? h : 'accordi';
   }
   function route() {
     const v = curView();
+    if (v !== 'accordi') standClose();
     VIEWS.forEach((x) => ($('v-' + x).hidden = x !== v));
     document.body.classList.remove('bars-off');
     if (v !== 'accordatore') tunerStop();
     else if (eng) stop(); /* the microphone would hear the app's own playback */
+    if (v === 'cerchio') wheelOpen();
+    if (v === 'metronomo') metroOpen();
     $('tabs')
       .querySelectorAll('button')
       .forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
@@ -3842,30 +5397,9 @@
   const iv = document.querySelector('#intro .intro-in');
   if (iv) iv.querySelector('svg')?.replaceWith(document.createRange().createContextualFragment(note3d(112)));
 
-  /* the metronome pendulum: one swing per beat, scheduled with the click, so it never drifts */
-  $('dial').insertAdjacentHTML('afterbegin', '<div class="pend" aria-hidden="true"><i></i></div>');
-  let side = 1;
-  function swing(spb) {
-    if (calm()) return;
-    const arm = $('dial').querySelector('.pend i'),
-      to = 24 * side;
-    side = -side;
-    arm.animate([{ transform: `rotate(${-to}deg)` }, { transform: `rotate(${to}deg)` }], {
-      duration: spb * 1000,
-      easing: 'cubic-bezier(0.37, 0, 0.63, 1)',
-      fill: 'forwards',
-    });
-  }
-  function swingHome() {
-    const d = $('dial');
-    d.classList.remove('run');
-    d.querySelector('.pend i')?.animate([{ transform: 'rotate(0deg)' }], { duration: 400, easing: 'ease-out', fill: 'forwards' });
-    side = 1;
-  }
-
   /* cards and displays lean towards the pointer, with a highlight that follows it (transform only) */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const SEL = '.card:not(.empty), .dial, .tdial, .keyres';
+    const SEL = '.card:not(.empty), .dial:not(.solid), .tdial, .keyres';
     let cur = null,
       raf = 0,
       ev = null;
@@ -3878,7 +5412,8 @@
         k = cur.classList.contains('card') ? 3.2 : 6;
       cur.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * k).toFixed(2)}deg) rotateY(${((x - 0.5) * k).toFixed(2)}deg) translateZ(0)`;
       const g = cur.querySelector(':scope > .glare');
-      if (g) g.style.transform = `translate(${(x * r.width - r.width * 0.7).toFixed(0)}px, ${(y * r.height - r.width * 0.7).toFixed(0)}px)`;
+      if (g)
+        g.style.transform = `translate(${(x * r.width - r.width * 0.7).toFixed(0)}px, ${(y * r.height - r.width * 0.7).toFixed(0)}px)`;
     };
     document.addEventListener(
       'pointermove',
@@ -3921,33 +5456,44 @@
     cv.setAttribute('aria-hidden', 'true');
     let gl = null;
     try {
-      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+      gl = cv.getContext('webgl', {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        powerPreference: 'low-power',
+      });
     } catch (e) {}
     if (!gl) return;
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const FS = `precision mediump float;
+    /* the dust is one speck per cell of three grids, near and far: fine points that shine only where the light falls.
+       The grain at the end hides the steps between nearly equal dark colours */
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 R;uniform float T,B,D;uniform vec2 M;uniform vec3 A;
 float h(float n){return fract(sin(n)*43758.5453);}
 float nz(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);float a=h(i.x+i.y*57.),b=h(i.x+1.+i.y*57.),c=h(i.x+(i.y+1.)*57.),d=h(i.x+1.+(i.y+1.)*57.);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float motes(vec2 p,float n,float v,float s){
+ p=p*n+vec2(.35*sin(T*.05*v+s),-T*.05*v);
+ vec2 i=floor(p);float r=h(i.x*12.99+i.y*78.23+s);
+ if(r<.6)return 0.;
+ vec2 o=.3*vec2(sin(T*.23*v+r*40.),cos(T*.19*v+r*70.));
+ float d=length(fract(p)-.5-o)*R.y/n;
+ return smoothstep(1.7,.2,d)*(.35+.65*sin(T*(.4+r)+r*50.)*sin(T*.31+r*20.))*(r-.5)*2.;}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
- float top=.5*R.y/R.y;
- vec2 src=vec2(.06*sin(T*.11)+M.x*.05,top+.32);
+ vec2 src=vec2(.06*sin(T*.11)+M.x*.05,.82);
  vec2 d=p-src;float ang=atan(d.x,-d.y);float dist=length(d);
- float cone=smoothstep(.62,.0,abs(ang-M.x*.04));
- float rays=.5+.5*nz(vec2(ang*10.,T*.12))*nz(vec2(ang*27.-T*.05,3.));
+ float cone=smoothstep(.66,.0,abs(ang-M.x*.04));
+ float rays=.62+.38*nz(vec2(ang*7.,T*.1))*(.6+.8*nz(vec2(ang*17.-T*.04,3.)));
  float fall=exp(-dist*1.05);
  float L=cone*rays*fall;
- float dust=0.;
- float w=R.x/R.y*.5;
- for(int i=0;i<24;i++){float f=float(i);float z=h(f*7.13);
-  vec2 q=vec2((h(f*1.7)*2.-1.)*w,mod(h(f*3.1)+T*.006*(.4+z),1.25)-.62);
-  q.x+=.035*sin(T*.18+f*1.3);q+=M*.03*z;
-  float s=mix(.0035,.016,z),b=mix(.0015,.02,z*z);
-  float c=smoothstep(s+b,s*.4,length(p-q));
-  dust+=c*(.3+.7*z)*(.25+1.6*cone*fall);}
+ float dust=max(0.,motes(p+M*.012,9.,1.,1.)+.8*motes(p+M*.006,15.,.7,7.)+.6*motes(p,24.,.5,13.))*(.05+3.*cone*fall);
  float k=mix(.42,.95,D)*(.8+.45*B);
- vec3 col=A*L*k*.62+vec3(1.,.84,.58)*dust*mix(.22,.38,D);
+ vec3 col=A*L*k*.62+vec3(1.,.86,.62)*dust*mix(.3,.62,D);
+ col=max(vec3(0.),col+(h(gl_FragCoord.x*.713+gl_FragCoord.y*1.917)-.5)*.007);
  float a=clamp(max(col.r,max(col.g,col.b)),0.,1.);
  gl_FragColor=vec4(col,a);
 }`;
@@ -4061,7 +5607,10 @@ void main(){
     document.addEventListener('visibilitychange', go);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', go);
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', go);
-    new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    new MutationObserver(go).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+    });
     cv.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       run = false;
@@ -4088,6 +5637,16 @@ void main(){
       chord,
       cards: () => cards,
       st,
+      nthFifth,
+      cirKey,
+      cirChords,
+      findKey,
+      songKey,
+      lead,
+      sharps: (p) => signs(p),
+      wheel: () => W,
+      metro: () => N,
+      pace,
       pitchOf,
       tunerShow,
       refMidi,
@@ -4102,7 +5661,10 @@ void main(){
       ],
       sounding,
       bassPlan,
-      audio: () => (ac(), { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }),
+      audio: () => (
+        ac(),
+        { noise: noise.duration, ksBuf, ksBytes: () => [...ksCache.values()].reduce((s, r) => s + r.b.length * 4, 0) }
+      ),
     };
   /* installable app (PWA) */
   let deferredInstall = null;

@@ -1,9 +1,13 @@
 // Tonica checks. Run with: npm test   (needs: npm install, npx playwright install chromium)
+// Only some sections: npm test -- 'Circle|Print'
 // Serves the app on a local port and drives it in headless Chromium.
-// Every section runs on its own: a section that crashes is reported as failed and the others still run.
+// Every section runs on its own page, a few at a time: a section that crashes is reported as failed and the
+// others still run.
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { AsyncLocalStorage } = require('async_hooks');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
@@ -32,10 +36,13 @@ const server = http.createServer((req, res) => {
 
 let failed = 0,
   passed = 0;
+/* sections run side by side: each one writes its lines together, when it is over */
+const lines = new AsyncLocalStorage();
+const say = (t) => (lines.getStore() || { push: console.log }).push(t);
 function check(name, got, want) {
   const ok = JSON.stringify(got) === JSON.stringify(want);
   ok ? passed++ : failed++;
-  console.log(
+  say(
     `${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     got:  ${JSON.stringify(got)}\n     want: ${JSON.stringify(want)}`}`,
   );
 }
@@ -62,21 +69,35 @@ function smallestDiagramText() {
   return Math.round(min * 10) / 10;
 }
 /* one group of checks; if it throws, it counts as a failure and the run goes on */
-async function section(name, fn) {
-  console.log(`\n# ${name}`);
-  try {
-    await fn();
-  } catch (e) {
-    failed++;
-    console.log(`FAIL ${name}: the section stopped\n     ${String(e.message || e).split('\n')[0]}`);
-  }
+const todo = [];
+const section = (name, fn) => todo.push([name, fn]);
+async function runSection([name, fn], page) {
+  const out = [],
+    t0 = Date.now();
+  await lines.run(out, async () => {
+    try {
+      await fn(page);
+    } catch (e) {
+      failed++;
+      say(`FAIL ${name}: the section stopped\n     ${String(e.message || e).split('\n')[0]}`);
+    }
+  });
+  console.log([`\n# ${name} (${((Date.now() - t0) / 1000).toFixed(1)} s)`, ...out].join('\n'));
 }
 
 (async () => {
   await new Promise((r) => server.listen(0, 'localhost', r));
   const BASE = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch({
-    args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'],
+    args: [
+      '--use-fake-ui-for-media-stream',
+      '--use-fake-device-for-media-stream',
+      '--autoplay-policy=no-user-gesture-required',
+      /* WebGL without a graphics card, for the disc and the metronome in three dimensions */
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader',
+      '--ignore-gpu-blocklist',
+    ],
   });
   const errors = [];
   /* a page with its own context, so one section cannot leave state behind for the next */
@@ -97,10 +118,9 @@ async function section(name, fn) {
   };
 
   try {
-    const page = await open();
-    const titles = () => page.$$eval('#out .card .to', (e) => e.map((x) => x.textContent));
+    const titles = (page) => page.$$eval('#out .card .to', (e) => e.map((x) => x.textContent));
 
-    await section('Project files', async () => {
+    section('Project files', async (page) => {
       const ver = read('app.js').match(/APP_VERSION = '([\d.]+)'/)[1];
       check('sw.js has the app version', read('sw.js').includes(`'tonica-${ver}'`), true);
       check('package.json has the app version', JSON.parse(read('package.json')).version, ver);
@@ -110,12 +130,16 @@ async function section(name, fn) {
       check(
         'manifest shortcuts',
         man.shortcuts.map((s) => s.url),
-        ['./#accordi', './#tonalita', './#scale', './#metronomo', './#accordatore'],
+        ['./#accordi', './#cerchio', './#scale', './#metronomo', './#accordatore'],
       );
-      check('every manifest screenshot exists', man.screenshots.every((s) => fs.existsSync(path.join(ROOT, s.src))), true);
+      check(
+        'every manifest screenshot exists',
+        man.screenshots.every((s) => fs.existsSync(path.join(ROOT, s.src))),
+        true,
+      );
     });
 
-    await section('Chord parsing', async () => {
+    section('Chord parsing', async (page) => {
       await fresh(page, { from: 'C', sax: 'piano', names: 'en' });
       const parse = (list) =>
         page.evaluate(
@@ -143,10 +167,10 @@ async function section(name, fn) {
       );
     });
 
-    await section('Transposition', async () => {
+    section('Transposition', async (page) => {
       await fresh(page, { from: 'C', sax: 'alto', names: 'it' });
       await page.fill('#q', 'Cm7 F7 Bbmaj7 Cø7 C9sus4 Cm6/9 Bb/D Sol-7 Re7♭9');
-      check('alto sax transposition', await titles(), [
+      check('alto sax transposition', await titles(page), [
         'Lam7',
         'Re7',
         'Solmaj7',
@@ -161,7 +185,8 @@ async function section(name, fn) {
       check('unknown chord shows an error card', await page.$$eval('#out .err', (e) => e.length), 1);
     });
 
-    await section('Chart syntax', async () => {
+    section('Chart syntax', async (page) => {
+      await fresh(page, { from: 'C', sax: 'piano', names: 'en' });
       const tl = async (q) => {
         await page.fill('#q', q);
         return page.evaluate(() => __tonica.timeline().ev.map((e) => [e.ci, e.start, e.len]));
@@ -184,7 +209,8 @@ async function section(name, fn) {
       check('repeat x3', (await tl('|: C | F :| x3 G')).length, 7);
     });
 
-    await section('Tuner: pitch detection', async () => {
+    section('Tuner: pitch detection', async (page) => {
+      await fresh(page);
       const cents = await page.evaluate(() =>
         [41.2, 82.41, 233.08, 440, 987.77, 2093].map((f) => {
           const b = new Float32Array(4096);
@@ -205,7 +231,7 @@ async function section(name, fn) {
       );
     });
 
-    await section('Tuner: note names', async () => {
+    section('Tuner: note names', async (page) => {
       /* the written note for every concert pitch class from C4 up, on one instrument of each kind */
       const names = async (sax) => {
         await fresh(page, { sax, names: 'en' });
@@ -267,8 +293,9 @@ async function section(name, fn) {
       check('tenor shows the concert note', tenor[1].includes('suona Do♯'), true);
     });
 
-    await section('Tuner: reference note', async () => {
-      const ref = (st) => fresh(page, st, '#accordatore').then(() => page.evaluate(() => Math.round(__tonica.refMidi() * 100) / 100));
+    section('Tuner: reference note', async (page) => {
+      const ref = (st) =>
+        fresh(page, st, '#accordatore').then(() => page.evaluate(() => Math.round(__tonica.refMidi() * 100) / 100));
       /* written G on saxophones, A elsewhere, as it sounds in the instrument's range */
       check('alto sax: written G = concert B♭3', await ref({ sax: 'alto' }), 58);
       check('tenor sax: written G = concert F3', await ref({ sax: 'tenor' }), 53);
@@ -288,23 +315,31 @@ async function section(name, fn) {
       check('the choice is remembered', await page.textContent('#trefn [aria-pressed=true]'), 'La');
     });
 
-    await section('Tuner: screen readers', async () => {
+    section('Tuner: screen readers', async (page) => {
       await fresh(page, { sax: 'alto', names: 'it' });
       check(
         'announces note changes only',
         await page.evaluate(() => {
           const say = document.getElementById('tsay');
           let n = 0;
-          new MutationObserver((recs) => (n += recs.length)).observe(say, { childList: true, characterData: true, subtree: true });
+          new MutationObserver((recs) => (n += recs.length)).observe(say, {
+            childList: true,
+            characterData: true,
+            subtree: true,
+          });
           for (const f of [440, 441, 439.5, 442, 440.3, 440, 466.16, 467]) __tonica.tunerShow(f);
           return new Promise((r) => setTimeout(() => r([n, say.textContent]), 0));
         }),
         [2, 'Sol5'],
       );
-      check('the reading is not a live region', await page.$$eval('.tread[aria-live], #tnote[aria-live]', (e) => e.length), 0);
+      check(
+        'the reading is not a live region',
+        await page.$$eval('.tread[aria-live], #tnote[aria-live]', (e) => e.length),
+        0,
+      );
     });
 
-    await section('Tuner on iPhone: audio session', async () => {
+    section('Tuner on iPhone: audio session', async (page) => {
       const ip = await open({ permissions: ['microphone'] });
       await ip.addInitScript(() => Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } }));
       await ip.goto(BASE + '#accordatore');
@@ -318,7 +353,7 @@ async function section(name, fn) {
       await ip.context().close();
     });
 
-    await section('Key view', async () => {
+    section('Key view', async (page) => {
       await page.goto(BASE + '#tonalita');
       for (const [k, want] of [
         ['Sib', 'Sol maggiore'],
@@ -331,7 +366,7 @@ async function section(name, fn) {
       }
     });
 
-    await section('Guitar and bass', async () => {
+    section('Guitar and bass', async (page) => {
       await fresh(page, { from: 'C', sax: 'guitar', names: 'en', q: 'Am Dm7' });
       const shapes = await page.$$eval('.shapes svg', (e) => e.map((s) => s.getAttribute('aria-label').split(': ')[1]));
       check('Am open shape', shapes[0], 'x 0 2 2 1 0');
@@ -349,7 +384,8 @@ async function section(name, fn) {
       );
     });
 
-    await section('Audio', async () => {
+    section('Audio', async (page) => {
+      await fresh(page);
       const mem = await page.evaluate(() => {
         const a = __tonica.audio();
         for (let m = 28; m < 100; m++) a.ksBuf(m, m < 52);
@@ -359,7 +395,7 @@ async function section(name, fn) {
       check('breath noise is not a short loop', mem.noise >= 1, true);
     });
 
-    await section('Playback', async () => {
+    section('Playback', async (page) => {
       await fresh(page, { q: 'C F', loop: false, bpm: 240 });
       await page.click('#tplay');
       await page.waitForTimeout(2600);
@@ -369,10 +405,14 @@ async function section(name, fn) {
       check('playing', await page.getAttribute('#tplay', 'aria-label'), 'Ferma');
       await page.click('#tabs [data-v=accordatore]');
       await page.click('#tabs [data-v=accordi]');
-      check('opening the tuner stops the playback', await page.getAttribute('#tplay', 'aria-label'), 'Suona la progressione');
+      check(
+        'opening the tuner stops the playback',
+        await page.getAttribute('#tplay', 'aria-label'),
+        'Suona la progressione',
+      );
     });
 
-    await section('Songs and editor', async () => {
+    section('Songs and editor', async (page) => {
       await fresh(page, { q: 'Dm7 G7 | Cmaj7' });
       await page.click('#savebtn');
       await page.fill('#savename', 'Uno');
@@ -401,9 +441,13 @@ async function section(name, fn) {
       await page.keyboard.press('Escape');
     });
 
-    await section('Sliders', async () => {
+    section('Sliders', async (page) => {
       await fresh(page, { bpm: 145 }, '#metronomo');
-      check('tempo slider paints its fill', await page.$eval('#mslider', (e) => e.style.getPropertyValue('--p')), '50%');
+      check(
+        'tempo slider paints its fill',
+        await page.$eval('#mslider', (e) => e.style.getPropertyValue('--p')),
+        '50%',
+      );
       await page.click('[data-d="5"]');
       check(
         'fill follows the tempo',
@@ -412,20 +456,22 @@ async function section(name, fn) {
       );
     });
 
-    await section('Phone layout', async () => {
+    section('Phone layout', async (page) => {
       for (const w of [360, 390]) {
         const p = await open({ viewport: { width: w, height: 760 } });
         await p.goto(BASE);
         check(`${w} px: tab labels fit with room to spare`, await p.$$eval('#tabs button', labelsFit), true);
         check(
           `${w} px: chord placeholder on one line`,
-          await p.$eval('#q', (q) => (q.value = '', q.dispatchEvent(new Event('input')), q.offsetHeight <= 66)),
+          await p.$eval('#q', (q) => ((q.value = ''), q.dispatchEvent(new Event('input')), q.offsetHeight <= 66)),
           true,
         );
         await p.goto(BASE + '#metronomo');
         check(
           `${w} px: subdivision buttons fit`,
-          await p.$$eval('#msub button', (b) => b.every((x) => x.scrollWidth <= x.clientWidth && x.getBoundingClientRect().right <= innerWidth)),
+          await p.$$eval('#msub button', (b) =>
+            b.every((x) => x.scrollWidth <= x.clientWidth && x.getBoundingClientRect().right <= innerWidth),
+          ),
           true,
         );
         await p.context().close();
@@ -450,7 +496,11 @@ async function section(name, fn) {
         ),
         true,
       );
-      check('320 px: no sideways scroll', await small.evaluate(() => document.documentElement.scrollWidth <= 320), true);
+      check(
+        '320 px: no sideways scroll',
+        await small.evaluate(() => document.documentElement.scrollWidth <= 320),
+        true,
+      );
       check(
         '320 px: editor label on one line',
         await small.$eval('.edhead .lab', (e) => e.getClientRects().length === 1 && e.offsetHeight < 24),
@@ -487,7 +537,7 @@ async function section(name, fn) {
       await land.context().close();
     });
 
-    await section('Readable details', async () => {
+    section('Readable details', async (page) => {
       const p = await open({ viewport: { width: 360, height: 740 } });
       for (const [sax, q] of [
         ['piano', 'Dbmaj7'],
@@ -504,7 +554,11 @@ async function section(name, fn) {
         await p.$$eval('#tchips sup', (s) => s.every((x) => parseFloat(getComputedStyle(x).fontSize) >= 10.5)),
         true,
       );
-      check('BPM label at least 10.5 px', await p.$eval('#tbpm small', (s) => parseFloat(getComputedStyle(s).fontSize)), 10.5);
+      check(
+        'BPM label at least 10.5 px',
+        await p.$eval('#tbpm small', (s) => parseFloat(getComputedStyle(s).fontSize)),
+        10.5,
+      );
       await fresh(p, { sax: 'guitar', q: 'Am7' });
       check(
         'guitar shapes: two whole shapes in view at 360 px',
@@ -515,7 +569,10 @@ async function section(name, fn) {
         true,
       );
       await p.evaluate(() =>
-        localStorage.setItem('saxsongs', JSON.stringify([{ n: 'Autumn Leaves, versione lunghissima con intro e coda', q: 'Am7' }])),
+        localStorage.setItem(
+          'saxsongs',
+          JSON.stringify([{ n: 'Autumn Leaves, versione lunghissima con intro e coda', q: 'Am7' }]),
+        ),
       );
       await p.reload();
       check(
@@ -523,7 +580,9 @@ async function section(name, fn) {
         await p.$eval('#songs .chip', (c) => {
           const n = c.querySelector('.sname'),
             x = c.querySelector('.x').getBoundingClientRect();
-          return getComputedStyle(n).textOverflow === 'ellipsis' && n.scrollWidth > n.clientWidth && x.right <= innerWidth;
+          return (
+            getComputedStyle(n).textOverflow === 'ellipsis' && n.scrollWidth > n.clientWidth && x.right <= innerWidth
+          );
         }),
         true,
       );
@@ -537,12 +596,17 @@ async function section(name, fn) {
         ['Suona una nota', '0'],
       );
       await p.evaluate(() => __tonica.tunerShow(440));
-      await p.waitForTimeout(300);
+      /* it fades in: a busy computer takes longer */
+      await p
+        .waitForFunction(() => getComputedStyle(document.getElementById('tneedle')).opacity === '1', null, {
+          timeout: 5000,
+        })
+        .catch(() => {});
       check('tuner hearing a note: needle on', await p.$eval('#tneedle', (n) => getComputedStyle(n).opacity), '1');
       await p.context().close();
     });
 
-    await section('Touch targets, keyboard, undo', async () => {
+    section('Touch targets, keyboard, undo', async (page) => {
       /* a finger 21 px off the centre in any direction still hits the control */
       const hit = (p, sel) =>
         p.$eval(sel, (el) => {
@@ -559,7 +623,17 @@ async function section(name, fn) {
         });
       const p = await open({ viewport: { width: 390, height: 844 } });
       await fresh(p, { q: 'Dm7 G7 | Cmaj7' });
-      for (const sel of ['#tminus', '#tplus', '#tloop', '#tplay', '#copybtn', '#sharebtn', '#moremenu summary', '#clr', '#pre .chip'])
+      for (const sel of [
+        '#tminus',
+        '#tplus',
+        '#tloop',
+        '#tplay',
+        '#copybtn',
+        '#sharebtn',
+        '#moremenu summary',
+        '#clr',
+        '#pre .chip',
+      ])
         check(`44 px to the finger: ${sel}`, await hit(p, sel), true);
       check(
         '390 px: editor tools on the label line',
@@ -610,9 +684,13 @@ async function section(name, fn) {
       await d.context().close();
     });
 
-    await section('Opening animation', async () => {
+    section('Opening animation', async (page) => {
       /* automation normally skips it: pretend to be a person to see it run */
-      const c = await browser.newContext({ locale: 'it-IT', viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+      const c = await browser.newContext({
+        locale: 'it-IT',
+        viewport: { width: 390, height: 844 },
+        serviceWorkers: 'block',
+      });
       await c.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
       const p = await c.newPage();
       p.on('pageerror', (e) => errors.push(e.message));
@@ -629,23 +707,41 @@ async function section(name, fn) {
       await p.waitForTimeout(2100);
       check(
         'then removes itself and leaves the app usable',
-        await p.evaluate(() => [!!document.getElementById('intro'), !!document.documentElement, document.querySelectorAll('#out .card').length > 0]),
+        await p.evaluate(() => [
+          !!document.getElementById('intro'),
+          !!document.documentElement,
+          document.querySelectorAll('#out .card').length > 0,
+        ]),
         [false, true, true],
       );
       await p.reload();
-      check('not again in the same session', await p.evaluate(() => document.documentElement.classList.contains('opening')), false);
+      check(
+        'not again in the same session',
+        await p.evaluate(() => document.documentElement.classList.contains('opening')),
+        false,
+      );
       await c.close();
       const rm = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' });
       await rm.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
       const q = await rm.newPage();
       await q.goto(BASE);
-      check('never with reduced motion', await q.evaluate(() => document.documentElement.classList.contains('opening')), false);
+      check(
+        'never with reduced motion',
+        await q.evaluate(() => document.documentElement.classList.contains('opening')),
+        false,
+      );
       await rm.close();
     });
 
-    await section('Large screens', async () => {
+    section('Large screens', async (page) => {
       const cols = (p) =>
-        p.$eval('#out', (g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter((x) => x.endsWith('px')).length);
+        p.$eval(
+          '#out',
+          (g) =>
+            getComputedStyle(g)
+              .gridTemplateColumns.split(' ')
+              .filter((x) => x.endsWith('px')).length,
+        );
       for (const [w, n, sub] of [
         [1280, 2, false],
         [1440, 2, false],
@@ -661,7 +757,11 @@ async function section(name, fn) {
             const s = document.querySelector('.ttl small'),
               r = s.getBoundingClientRect(),
               tabs = document.getElementById('tabs').getBoundingClientRect();
-            return r.width === 0 ? 'hidden' : r.right <= tabs.left && s.scrollWidth <= s.clientWidth + 1 ? 'whole' : 'cut';
+            return r.width === 0
+              ? 'hidden'
+              : r.right <= tabs.left && s.scrollWidth <= s.clientWidth + 1
+                ? 'whole'
+                : 'cut';
           }),
           sub ? 'whole' : 'hidden',
         );
@@ -674,31 +774,38 @@ async function section(name, fn) {
           }),
           true,
         );
-        check(`${w} px: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        check(
+          `${w} px: no sideways scroll`,
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          true,
+        );
         await p.context().close();
       }
     });
 
-    await section('Spanish interface', async () => {
+    section('Spanish interface', async (page) => {
       const es = await open({ locale: 'es-ES', viewport: { width: 360, height: 740 } });
       await es.goto(BASE);
       check('html lang', await es.evaluate(() => document.documentElement.lang), 'es');
       check('tabs', await es.$$eval('#tabs button', (e) => e.map((x) => x.textContent.trim())), [
         'Acordes',
         'Tonalidad',
+        'Círculo',
         'Escalas',
         'Metrónomo',
         'Afinador',
       ]);
-      check('tab names for screen readers', await es.$$eval('#tabs button', (e) => e.map((x) => x.getAttribute('aria-label'))), [
-        'Acordes',
-        'Tonalidad',
-        'Escalas',
-        'Metrónomo',
-        'Afinador',
-      ]);
+      check(
+        'tab names for screen readers',
+        await es.$$eval('#tabs button', (e) => e.map((x) => x.getAttribute('aria-label'))),
+        ['Acordes', 'Tonalidad', 'Círculo', 'Escalas', 'Metrónomo', 'Afinador'],
+      );
       check('360 px: tab labels fit', await es.$$eval('#tabs button', labelsFit), true);
-      check('first start: Do Re Mi', await es.$$eval('#out .card .to', (e) => e.map((x) => x.textContent)), ['Lam7', 'Re7', 'Solmaj7']);
+      check('first start: Do Re Mi', await es.$$eval('#out .card .to', (e) => e.map((x) => x.textContent)), [
+        'Lam7',
+        'Re7',
+        'Solmaj7',
+      ]);
       check('chord kind', await es.textContent('#out .card .kind'), 'menor séptima');
       check('placeholder', await es.getAttribute('#q', 'placeholder'), 'Escribe los acordes…');
       /* the same keys as English, plus only words that English shares with Italian */
@@ -706,12 +813,19 @@ async function section(name, fn) {
         const d = __tonica.dicts();
         return { en: Object.keys(d.en), es: Object.keys(d.es) };
       });
-      check('every English entry has a Spanish one', D.en.filter((k) => !D.es.includes(k)), []);
       check(
-        'Spanish-only entries',
-        D.es.filter((k) => !D.en.includes(k)).sort(),
-        ['Beep', 'Click', 'Tap tempo', 'Trombone', 'Volume', 'trombone'],
+        'every English entry has a Spanish one',
+        D.en.filter((k) => !D.es.includes(k)),
+        [],
       );
+      check('Spanish-only entries', D.es.filter((k) => !D.en.includes(k)).sort(), [
+        'Beep',
+        'Click',
+        'Tap tempo',
+        'Trombone',
+        'Volume',
+        'trombone',
+      ]);
       /* every text the code passes to T() and every fixed text of the page has a translation */
       const lits = [...read('app.js').matchAll(/\bT\(\s*(['"])((?:\\.|(?!\1).)*)\1\s*[,)]/g)].map((m) =>
         m[2].replace(/\\'/g, "'"),
@@ -722,11 +836,13 @@ async function section(name, fn) {
             out = new Set(),
             doc = new DOMParser().parseFromString(html, 'text/html'),
             w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT),
-            same = /^(Tonica|Hz|BPM|N\.C\.|Do Re Mi|C D E|Italiano|English|Español|maj7?|m7?|m7♭5|m6|m9|dim7|7alt|sus4|7sus4|aug|add9|7|6|9|spazio)$/;
+            same =
+              /^(Tonica|Hz|BPM|N\.C\.|Do Re Mi|C D E|Italiano|English|Español|maj7?|m7?|m7♭5|m6|m9|dim7|7alt|sus4|7sus4|aug|add9|7|6|9|spazio)$/;
           let n;
           while ((n = w.nextNode())) {
             const t = n.nodeValue.trim().replace(/\s+/g, ' ');
-            if (/[A-Za-zÀ-ú]/.test(t) && n.parentElement.tagName !== 'SCRIPT' && d[t] === undefined && !same.test(t)) out.add(t);
+            if (/[A-Za-zÀ-ú]/.test(t) && n.parentElement.tagName !== 'SCRIPT' && d[t] === undefined && !same.test(t))
+              out.add(t);
           }
           doc.querySelectorAll('[aria-label],[placeholder],optgroup[label]').forEach((el) => {
             for (const a of ['aria-label', 'placeholder', 'label']) {
@@ -735,7 +851,8 @@ async function section(name, fn) {
             }
           });
           for (const s of lits) if (d[s] === undefined) out.add(s);
-          for (const s of __tonica.labels()) if (d[s] === undefined && !/^(Bebop|Viola|viola|[\d/ #♭♯maj]+)$/.test(s)) out.add(s);
+          for (const s of __tonica.labels())
+            if (d[s] === undefined && !/^(Bebop|Viola|viola|[\d/ #♭♯maj]+)$/.test(s)) out.add(s);
           return [...out];
         },
         [lits, read('index.html')],
@@ -776,7 +893,7 @@ async function section(name, fn) {
       await mx.context().close();
     });
 
-    await section('Section labels', async () => {
+    section('Section labels', async (page) => {
       await fresh(page, { q: '[Strofa] | C | F | [Ritornello finale] | G7 |' });
       check('labels become headings', await page.$$eval('#out .sect', (e) => e.map((x) => x.textContent)), [
         'Strofa',
@@ -800,7 +917,7 @@ async function section(name, fn) {
       check('a label being typed is not an error', await page.$$eval('#out .err', (e) => e.length), 0);
     });
 
-    await section('Transpose by a semitone', async () => {
+    section('Transpose by a semitone', async (page) => {
       await fresh(page, { q: '[A] | Cm7 / F7 / | Bbmaj7 D/F# | Lam7 Rem7b5 |' });
       await page.click('#moremenu summary');
       await page.click('#trup');
@@ -822,7 +939,7 @@ async function section(name, fn) {
       await page.keyboard.press('Escape');
     });
 
-    await section('Practise a part', async () => {
+    section('Practise a part', async (page) => {
       await fresh(page, { q: '[A] | C | F | [B] | G | Am |', bpm: 240 });
       const inpart = () => page.$$eval('#tchips .inpart', (e) => e.map((x) => x.textContent));
       await page.click('#moremenu summary');
@@ -853,7 +970,7 @@ async function section(name, fn) {
       check('a new chart forgets the part', await page.evaluate(() => __tonica.part()), null);
     });
 
-    await section('Print', async () => {
+    section('Print', async (page) => {
       await fresh(page, { q: '[Strofa] | Dm7 G7 | Cmaj7 |', theme: 'dark' });
       await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
       check('print header: chart transposed', await page.textContent('#pchart'), 'Strofa | Sim7 Mi7 | Lamaj7 |');
@@ -875,7 +992,7 @@ async function section(name, fn) {
       check('the chosen theme comes back', await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
     });
 
-    await section('Set lists', async () => {
+    section('Set lists', async (page) => {
       await fresh(page, { q: 'C' });
       await page.evaluate(() =>
         localStorage.setItem(
@@ -949,7 +1066,7 @@ async function section(name, fn) {
       ]);
     });
 
-    await section('Songs: undo and full storage', async () => {
+    section('Songs: undo and full storage', async (page) => {
       await fresh(page, { q: 'C' });
       await page.evaluate(() =>
         localStorage.setItem('saxsongs', JSON.stringify(['A', 'B', 'C'].map((n) => ({ n, q: 'C' })))),
@@ -985,7 +1102,7 @@ async function section(name, fn) {
       );
     });
 
-    await section('Share without a clipboard', async () => {
+    section('Share without a clipboard', async (page) => {
       await fresh(page, { q: 'Dm7 G7' });
       await page.evaluate(() => {
         Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
@@ -1009,7 +1126,7 @@ async function section(name, fn) {
       check('and goes away', await page.$eval('#linkbox', (b) => b.hidden), true);
     });
 
-    await section('Tuner: readings and microphone', async () => {
+    section('Tuner: readings and microphone', async (page) => {
       const tp = await open({ permissions: ['microphone'] });
       await tp.addInitScript(() => {
         window.__reads = 0;
@@ -1056,7 +1173,7 @@ async function section(name, fn) {
       await sp.context().close();
     });
 
-    await section('Security and focus', async () => {
+    section('Security and focus', async (page) => {
       check(
         'page sets a Content-Security-Policy',
         /http-equiv="Content-Security-Policy"/.test(read('index.html')),
@@ -1099,25 +1216,466 @@ async function section(name, fn) {
       await np.context().close();
     });
 
-    await section('English interface', async () => {
+    /* ---------- the whole tune on one sheet, and the music stand ---------- */
+    const TUNE =
+      '[A] Am7 | D7 | Gmaj7 | Cmaj7 | F#m7b5 | B7b9 | Em7 | % [B] |: F#m7b5 B7b9 | Em7 / / A7 | N.C. | Dm7 G7 Cm7 F7 :| x3';
+    const sheet = (p) =>
+      p.evaluate(() => ({
+        bars: [...document.querySelectorAll('#lbars .lb')].map((b) =>
+          [...b.querySelectorAll('.lc, .lh')].map((x) => (x.classList.contains('sim') ? '%' : x.textContent)).join(' '),
+        ),
+        names: [...document.querySelectorAll('#lbars .lsec')].map((b) => b.textContent),
+        /* the writing stays inside its bar, and at least 9 px high */
+        fits: [...document.querySelectorAll('#lbars .lb')].every(
+          (b) =>
+            b.querySelector('.li').lastElementChild.getBoundingClientRect().right <=
+              b.getBoundingClientRect().right + 1 && parseFloat(getComputedStyle(b.querySelector('.li')).fontSize) >= 9,
+        ),
+      }));
+
+    section('Lead sheet', async (page) => {
+      await fresh(page, { q: 'Dm7 G7 | Cmaj7', sax: 'alto', from: 'C' });
+      check('two bars need no sheet', await page.isHidden('#lead'), true);
+      await page.fill('#q', TUNE);
+      check('the whole tune, transposed, bar by bar', await sheet(page), {
+        bars: [
+          'Fa♯m7',
+          'Si7',
+          'Mimaj7',
+          'Lamaj7',
+          'Re♯m7♭5',
+          'Sol♯7♭9',
+          'Do♯m7',
+          '%',
+          'Re♯m7♭5 Sol♯7♭9',
+          'Do♯m7 / / Fa♯7',
+          'N.C.',
+          'Sim7 Mi7 Lam7 Re7',
+        ],
+        names: ['A', 'B'],
+        fits: true,
+      });
+      check(
+        'repeat signs and their number',
+        await page.$$eval('#lbars .lb', (e) =>
+          e.map((x) => [x.className, x.querySelector('.lx')?.textContent]).slice(8),
+        ),
+        [
+          ['lb rs', null],
+          ['lb', null],
+          ['lb', null],
+          ['lb re', '×3'],
+        ],
+      );
+      await page.click('#lbars .lc >> text=Do♯m7');
+      await page.waitForFunction(() => Math.abs(document.getElementById('c6').getBoundingClientRect().top) < 140);
+      check('a touch opens the chord', true, true);
+
+      /* the playhead follows the chart, also on % and in the repeats */
+      check(
+        'every event knows its place on the sheet',
+        await page.evaluate(() => {
+          const P = __tonica.chart();
+          return __tonica
+            .timeline()
+            .ev.slice(5, 16)
+            .map((e) => P[e.t].tok)
+            .join(' ');
+        }),
+        'B7b9 Em7 % F#m7b5 B7b9 Em7 A7 N.C. Dm7 G7 Cm7',
+      );
+      await fresh(page, { q: 'C | % | F | G', sax: 'piano', from: 'C', bpm: 240, dur: 1 });
+      await page.click('#tplay');
+      await page.waitForFunction(() => document.querySelector('#lbars .lc.sim.now'));
+      check(
+        'the bar that sounds is lit, one at a time',
+        await page.$$eval('#lbars .lb.now, #lbars .lc.now', (e) => e.length),
+        2,
+      );
+      await page.click('#lbars .lc >> text=Sol');
+      await page.waitForFunction(() => document.querySelector('#lbars .lc.now')?.textContent === 'Sol');
+      check('while it plays, a touch jumps there', await page.getAttribute('#tplay', 'aria-label'), 'Ferma');
+      await page.click('#tplay');
+      check('stopped: nothing lit', await page.$$eval('#lbars .now', (e) => e.length), 0);
+      await page.click('#moremenu summary');
+      await page.click('#partbtn');
+      await page.click('#lbars .lc >> nth=1');
+      await page.click('#lbars .lc >> nth=2');
+      check(
+        'a part is chosen on the sheet too',
+        [await page.evaluate(() => __tonica.part()), await page.$$eval('#lbars .inpart', (e) => e.length)],
+        [[2, 4], 2],
+      );
+    });
+
+    section('Lead sheet on every screen', async () => {
+      for (const [w, h, n] of [
+        [360, 780, 4],
+        [820, 1180, 4],
+        [1250, 640, 4],
+        [1920, 1000, 8],
+      ]) {
+        const p = await open({ viewport: { width: w, height: h } });
+        await fresh(p, { q: TUNE, sax: 'alto', from: 'C' });
+        const cols = () =>
+          p.$eval('#lbars', (g) => {
+            const y = g.querySelector('.lb').offsetTop;
+            return [...g.querySelectorAll('.lb')].filter((b) => b.offsetTop === y).length;
+          });
+        check(`${w} px: ${n} bars a line, all inside`, [await cols(), (await sheet(p)).fits], [n, true]);
+        await p.click('#lopen');
+        check(
+          `${w}×${h}: on the stand the whole tune fits the screen`,
+          await p.evaluate(() => {
+            const l = document.getElementById('lead'),
+              t = document.getElementById('transport').getBoundingClientRect();
+            return [
+              l.scrollHeight <= l.clientHeight + 1,
+              l.getBoundingClientRect().bottom <= t.top,
+              t.bottom <= innerHeight,
+              document.querySelector('.wrap').inert,
+            ];
+          }),
+          [true, true, true, true],
+        );
+        check(`${w}×${h}: and stays inside its bars`, (await sheet(p)).fits, true);
+        await p.context().close();
+      }
+    });
+
+    section('Music stand', async (page) => {
+      await fresh(page, { q: TUNE, sax: 'alto', from: 'C' });
+      await page.click('#lopen');
+      await page.click('#lbars .lc >> text=Lamaj7');
+      await page.waitForFunction(() => document.querySelector('#lbars .lc.now')?.textContent === 'Lamaj7');
+      check('a touch plays from that bar', await page.getAttribute('#tplay', 'aria-label'), 'Ferma');
+      await page.click('#tplay');
+      await page.keyboard.press('Escape');
+      check(
+        'Esc: the sheet and the player go back to their place, the focus to the button',
+        await page.evaluate(() => [
+          document.getElementById('stand').hidden,
+          [...document.querySelector('.chords').children].map((e) => e.id),
+          document.querySelector('.wrap').inert,
+          document.activeElement.id,
+        ]),
+        [true, ['transport', 'printhead', 'lead', 'out'], false, 'lopen'],
+      );
+      await page.click('#lopen');
+      await page.evaluate(() => (location.hash = 'scale'));
+      await page.waitForFunction(() => document.getElementById('stand').hidden);
+      check('another section closes it', await page.isVisible('#v-scale'), true);
+    });
+
+    section('Songs within reach', async (page) => {
+      await fresh(page, { q: 'Dm7 | G7 | Cmaj7 | Cmaj7' });
+      const order = (p) =>
+        p.evaluate(() =>
+          ['.editor', '#lead', '#out', '#library']
+            .map((q) => [q, document.querySelector(q).getBoundingClientRect().top])
+            .sort((a, b) => a[1] - b[1])
+            .map((x) => x[0]),
+        );
+      check('phone: the chords right after the keypad', await order(page), ['.editor', '#lead', '#out', '#library']);
+      await page.click('#gosave');
+      await page.fill('#savename', 'Prova');
+      await page.click('#saveform .prim');
+      check('save from under the keypad', await page.textContent('#ltit'), 'Prova');
+      await page.fill('#q', 'C');
+      await page.click('#golib');
+      await page.click('#songs [data-s]');
+      await page.waitForFunction(() => Math.abs(document.getElementById('lead').getBoundingClientRect().top) < 60);
+      check('opening a song leads back to its chart', await page.inputValue('#q'), 'Dm7 | G7 | Cmaj7 | Cmaj7');
+      await page.setViewportSize({ width: 1250, height: 640 });
+      await page.waitForFunction(() => document.querySelector('.side #library'));
+      check('tablet: the songs in the side column', await page.isHidden('#golib'), true);
+    });
+
+    /* ---------- circle of keys ---------- */
+    section('Circle of keys: music', async (page) => {
+      await fresh(page, { from: 'C', sax: 'piano', names: 'en' });
+      const res = await page.evaluate(() => {
+        const T = __tonica,
+          nm = (n) => 'CDEFGAB'[n.L] + (n.A > 0 ? '#'.repeat(n.A) : 'b'.repeat(-n.A)),
+          PC = [0, 2, 4, 5, 7, 9, 11],
+          L = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'],
+          keys = (m) => [...Array(12)].map((_, k) => nm(T.cirKey(k, m).tonic)).join(' '),
+          find = (q) => {
+            T.st.q = q;
+            const cs = T.chart()
+              .map((x) => T.chord(x.tok))
+              .map((c) => ({ pc: (PC[c.r.L] + c.r.A + 12) % 12, q: c.q }));
+            const k = T.findKey(cs);
+            return L[k.pc] + (k.minor ? 'm' : '');
+          };
+        return {
+          major: keys(false),
+          minor: keys(true),
+          signs: [...Array(12)].map((_, k) => T.sharps(k)).join(' '),
+          G: T.cirChords(T.cirKey(1, false))
+            .map((c) => nm(c.n) + c.q)
+            .join(' '),
+          Am: T.cirChords(T.cirKey(0, true))
+            .map((c) => nm(c.n) + c.q)
+            .join(' '),
+          found: [
+            'Dm7 G7 Cmaj7',
+            'F7 Bb7 F7 Cm7 F7 Bb7 Bdim7 F7 Am7 D7 Gm7 C7',
+            'Am7b5 D7b9 Gm6',
+            'Cm7 F7 Bbmaj7 Ebmaj7 Am7b5 D7 Gm Gm Cm7 F7 Bbmaj7 Ebmaj7 Am7b5 D7 Gm Gm Am7b5 D7 Gm Gm',
+            'C6 E7 A7 Dm7 E7 Am7 D7 Dm7 G7 C6 E7 A7 Dm7 Fmaj7 Fm6 Em7 A7 Dm7 G7 C6',
+            'G D Em C G D Em C',
+            'C G Am F',
+            'Fm7 Bbm7 Eb7 Abmaj7 Dbmaj7 G7 Cmaj7 Cmaj7 Fm7 Bbm7 Eb7 Abmaj7',
+            'Am Am Am Am7 Dm Am E7 Am',
+          ].map(find),
+        };
+      });
+      check('major keys, a fifth apart', res.major, 'C G D A E B F# Db Ab Eb Bb F');
+      check('their relative minors', res.minor, 'A E B F# C# G# Eb Bb F C G D');
+      check('sharps and flats', res.signs, '0 1 2 3 4 5 6 -5 -4 -3 -2 -1');
+      check('chords of G major', res.G, 'Gmaj7 Am7 Bm7 Cmaj7 D7 Em7 F#m7b5');
+      check('chords of A minor', res.Am, 'Am7 Bm7b5 Cmaj7 Dm7 E7 Fmaj7 G#dim7');
+      check('the key of a tune from its chords', res.found, ['C', 'F', 'Gm', 'Gm', 'C', 'G', 'C', 'Ab', 'Am']);
+    });
+
+    for (const fx of ['full', 'lite'])
+      section(`Circle of keys: the disc, ${fx === 'full' ? '3D' : 'flat'}`, async () => {
+        const p = await open({ viewport: { width: 420, height: 900 } });
+        await fresh(p, { q: 'Dm7 | G7 | Cmaj7 | % |', sax: 'alto', from: 'C', fx, bpm: 200 }, '#cerchio');
+        const still = () =>
+          p.waitForFunction(() => __tonica.wheel().view && !__tonica.wheel().raf, null, {
+            timeout: 25000,
+            polling: 80,
+          });
+        const key = () => p.$eval('#ckey .big', (e) => e.firstChild.textContent);
+        /* where a point of the disc (radius 0-1, degrees from the top) is on the screen */
+        const at = (r, deg) =>
+          p.evaluate(
+            ([r, deg]) => {
+              const b = document.querySelector('.whit').getBoundingClientRect(),
+                a = (deg * Math.PI) / 180;
+              let best = [1e9];
+              for (let x = b.left; x < b.right; x += 4)
+                for (let y = b.top; y < b.bottom; y += 4) {
+                  const q = __tonica.wheel().view.polar(x, y),
+                    e = Math.hypot(q.r * Math.sin(q.a) - r * Math.sin(a), q.r * Math.cos(q.a) - r * Math.cos(a));
+                  if (e < best[0]) best = [e, x, y];
+                }
+              return best.slice(1);
+            },
+            [r, deg],
+          );
+        await still();
+        check('drawn as it should', await p.evaluate(() => __tonica.wheel().view.kind), fx === 'full' ? '3d' : 'flat');
+        check('it opens on the key of the instrument', await key(), 'La maggiore');
+        await p.mouse.click(...(await at(0.82, 90)));
+        check('a touch chooses the key', await key(), 'Fa♯ maggiore');
+        await still();
+        await p.mouse.click(...(await at(0.52, -60)));
+        await still();
+        check('the inner ring is the minor keys', await key(), 'Do♯ minore');
+        const arc = [];
+        for (let d = 0; d <= 60; d += 10) arc.push(await at(0.82, d));
+        await p.mouse.move(...arc[0]);
+        await p.mouse.down();
+        for (const q of arc.slice(1)) {
+          await p.mouse.move(...q);
+          await p.waitForTimeout(40);
+        }
+        await p.waitForTimeout(200);
+        await p.mouse.up();
+        await still();
+        check('turned by hand two places', await key(), 'Si minore');
+        await p.focus('#wheel');
+        await p.keyboard.press('ArrowRight');
+        check('arrow keys: one fifth', await key(), 'Fa♯ minore');
+        check('read aloud', (await p.getAttribute('#wheel', 'aria-valuetext')).startsWith('Fa♯ minore, 3 ♯'), true);
+        await p.keyboard.press('Home');
+        await p.click('#cmode [data-v="0"]');
+        check('back to the top, major', await key(), 'Do maggiore');
+        await p.click('#csong [data-a=play]');
+        await p.waitForFunction(() => __tonica.wheel().lit >= 0);
+        check('the tune lights its chords on the disc', await p.textContent('#csong [data-a=play]'), 'Ferma');
+        await p.click('#csong [data-a=play]');
+        await p.click('#cadd');
+        const q = () => p.evaluate(() => __tonica.st.q);
+        check('ii–V–I added to the tune', await q(), 'Dm7 | G7 | Cmaj7 | % |\nFm7 | Bb7 | Ebmaj7 | % |');
+        await p.click('#toast button');
+        check('and taken back', await q(), 'Dm7 | G7 | Cmaj7 | % |');
+        await p.click('#cex');
+        await p.waitForFunction(() => location.hash === '#accordi');
+        check('the exercise in the 12 keys', await p.evaluate(() => __tonica.cards().length), 36);
+        await p.context().close();
+      });
+
+    section('Circle of keys: the panel', async (page) => {
+      await fresh(page, { q: 'Am7 | D7 | Gmaj7 | Cmaj7', sax: 'tenor', from: 'C', key: 'Sib' }, '#tonalita');
+      await page.click('#kfind');
+      check('the key found from the chords, as written in the score', await page.inputValue('#key'), 'Sol maggiore');
+      await page.click('#kwheel');
+      await page.waitForSelector('#ckey .big');
+      check(
+        'and shown on the circle, for the instrument',
+        await page.$eval('#ckey .big', (e) => e.firstChild.textContent),
+        'La maggiore',
+      );
+      check('its seven chords', await page.$$eval('#cdia button', (e) => e.map((b) => b.textContent)), [
+        'ILamaj7Solmaj7',
+        'iiSim7Lam7',
+        'iiiDo♯m7Sim7',
+        'IVRemaj7Domaj7',
+        'VMi7Re7',
+        'viFa♯m7Mim7',
+        'viiSol♯m7♭5Fa♯m7♭5',
+      ]);
+      check('its scale', await page.$$eval('#cnotes b', (e) => e.map((b) => b.textContent)), [
+        'La',
+        'Si',
+        'Do♯',
+        'Re',
+        'Mi',
+        'Fa♯',
+        'Sol♯',
+      ]);
+    });
+
+    /* ---------- metronome in three dimensions ---------- */
+    section('Metronome, 3D', async () => {
+      const p = await open();
+      await fresh(p, { bpm: 100, fx: 'full' }, '#metronomo');
+      const still = () =>
+        p.waitForFunction(
+          () => {
+            const N = __tonica.metro();
+            return N.view && !N.raf && N.enter === 1;
+          },
+          null,
+          { timeout: 25000, polling: 100 },
+        );
+      await still();
+      const bpm = () => p.evaluate(() => __tonica.st.bpm);
+      const grab = async () => {
+        const b = await p.locator('#mgrab').boundingBox();
+        return [b.x + b.width / 2, b.y + b.height / 2];
+      };
+      const drag = async (dy) => {
+        const [x, y] = await grab();
+        await p.mouse.move(x, y);
+        await p.mouse.down();
+        for (let i = 1; i <= 6; i++) await p.mouse.move(x, y + (dy * i) / 6);
+        await p.mouse.up();
+      };
+      await drag(-60);
+      const slow = await bpm();
+      check('the weight up: slower', slow < 80 && slow >= 30, true);
+      await still();
+      await drag(120);
+      check('the weight down: faster', (await bpm()) > 150, true);
+      const d = await p.locator('#dial').boundingBox();
+      await p.mouse.click(d.x + d.width * 0.45, d.y + d.height * 0.85);
+      check('a touch starts it', await p.getAttribute('#mplay', 'aria-label'), 'Ferma metronomo');
+      await p.waitForFunction(() => Math.abs(__tonica.metro().angle) > 0.15);
+      check('the rod swings', true, true);
+      await p.mouse.click(d.x + d.width * 0.45, d.y + d.height * 0.85);
+      check('and stops it', await p.getAttribute('#mplay', 'aria-label'), 'Avvia metronomo');
+      await p.context().close();
+    });
+
+    section('Metronome, flat', async (page) => {
+      await fresh(page, { bpm: 100, fx: 'lite' }, '#metronomo');
+      check('no canvas in light effects', await page.$$eval('#dial canvas', (e) => e.length), 0);
+      await page.click('#dial');
+      check('the dial starts it', await page.getAttribute('#mplay', 'aria-label'), 'Ferma metronomo');
+      await page.click('#mplay');
+    });
+
+    section('3D on modest devices', async () => {
+      /* a device with 8 cores and this much memory (GB), effects on automatic */
+      const device = async (gb) => {
+        const p = await open({ viewport: { width: 320, height: 520 } });
+        await p.addInitScript((gb) => {
+          Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
+          Object.defineProperty(navigator, 'deviceMemory', { get: () => gb });
+        }, gb);
+        await fresh(p, { sax: 'alto', from: 'C' }, '#cerchio');
+        await p.waitForFunction(() => __tonica.wheel().view);
+        return p;
+      };
+      const kind = (p) => p.evaluate(() => __tonica.wheel().view?.kind);
+      const [small, tiny] = await Promise.all([device(2), device(1)]);
+      check('little memory: light effects', await small.evaluate(() => document.documentElement.className), 'lite');
+      check('little memory: the disc is still solid', await kind(small), '3d');
+      check('hardly any memory: flat', await kind(tiny), 'flat');
+      await tiny.context().close();
+      /* what happens when each picture takes this many milliseconds, turning for a long time and then stopping */
+      const turning = (fx, ms) =>
+        small.evaluate(
+          ([fx, ms]) => {
+            const was = __tonica.st.fx,
+              o = { view: {}, fine: null, slow: 0, jerky: 0 };
+            __tonica.st.fx = fx;
+            let solid = true;
+            for (let i = 0; i < 400 && solid; i++) solid = __tonica.pace(o, ms, true);
+            const moving = o.view.quality;
+            if (solid) __tonica.pace(o, ms, false);
+            __tonica.st.fx = was;
+            return solid ? [moving < 1 ? 'fewer pixels' : 'all pixels', o.view.quality] : 'flat';
+          },
+          [fx, ms],
+        );
+      check('60 pictures a second, full effects', await turning('full', 16.7), ['all pixels', 1]);
+      check('30 a second: fewer pixels while it moves', await turning('auto', 33), ['fewer pixels', 1]);
+      check('14 a second: the flat drawing', await turning('auto', 70), 'flat');
+      check('14 a second, but full effects were chosen', await turning('full', 70), ['fewer pixels', 1]);
+      /* the same on the real disc */
+      await small.evaluate(() => Object.assign(__tonica.wheel(), { fine: 0.1, jerky: 1000 }));
+      await small.focus('#wheel');
+      await small.keyboard.press('ArrowRight');
+      await small.waitForFunction(() => __tonica.wheel().view?.kind === 'flat');
+      check('a device that cannot keep up: flat disc', await small.$$eval('#wheel svg', (e) => e.length > 0), true);
+      await small.evaluate(() => document.querySelector('#fx [data-v=full]').click());
+      check('choosing full effects brings it back', await kind(small), '3d');
+      await small.context().close();
+    });
+
+    section('Voice leading', async (page) => {
+      await fresh(page, { sax: 'piano', from: 'C' });
+      check(
+        'common notes stay, the others go to the nearest one',
+        await page.evaluate(() => {
+          const a = __tonica.lead(null, [62, 65, 69, 72]),
+            b = __tonica.lead(a, [67, 71, 74, 77]),
+            c = __tonica.lead(b, [60, 64, 67, 71]);
+          return [a, b, c];
+        }),
+        [
+          [62, 65, 69, 72],
+          [62, 65, 67, 71],
+          [60, 64, 67, 71],
+        ],
+      );
+    });
+
+    section('English interface', async (page) => {
       const en = await open({ locale: 'en-US' });
       await en.goto(BASE + '#accordatore');
       check('tabs', await en.$$eval('#tabs button', (e) => e.map((x) => x.textContent.trim())), [
         'Chords',
         'Keys',
+        'Circle',
         'Scales',
         'Metronome',
         'Tuner',
       ]);
-      check(
-        'tuner labels',
-        await en.$$eval('#v-accordatore .lab', (e) => e.map((x) => x.textContent.trim())),
-        ['Reference A', 'Reference note · as written for your instrument'],
-      );
+      check('tuner labels', await en.$$eval('#v-accordatore .lab', (e) => e.map((x) => x.textContent.trim())), [
+        'Reference A',
+        'Reference note · as written for your instrument',
+      ]);
       await en.context().close();
     });
 
-    await section('Offline', async () => {
+    section('Offline', async (page) => {
       const op = await open();
       await op.goto(BASE);
       await op.evaluate(() => navigator.serviceWorker.ready);
@@ -1128,6 +1686,18 @@ async function section(name, fn) {
       await op.context().close();
     });
 
+    const only = process.argv[2] && new RegExp(process.argv[2], 'i'),
+      list = todo.filter(([name]) => !only || only.test(name));
+    await Promise.all(
+      Array.from({ length: Math.max(1, Math.min(3, os.cpus().length - 1)) }, async () => {
+        for (let job; (job = list.shift()); ) {
+          const page = await open();
+          await runSection(job, page);
+          await page.context().close();
+        }
+      }),
+    );
+    console.log('');
     check('no JavaScript errors', errors, []);
   } finally {
     await browser.close();

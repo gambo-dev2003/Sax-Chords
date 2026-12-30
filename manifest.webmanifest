@@ -1,7 +1,7 @@
 {
   "name": "Tonica – Accordi, scale e trasporto",
   "short_name": "Tonica",
-  "description": "Accordi, scale, tonalità, trasporto, metronomo e accordatore per sax, piano, chitarra, archi e fiati. In italiano, inglese e spagnolo. Funziona offline.",
+  "description": "Accordi, cerchio delle tonalità, scale, trasporto, metronomo e accordatore per sax, piano, chitarra, archi e fiati. In italiano, inglese e spagnolo. Funziona offline.",
   "lang": "it",
   "id": "./",
   "start_url": "./",
@@ -47,8 +47,8 @@
       ]
     },
     {
-      "name": "Tonalità",
-      "url": "./#tonalita",
+      "name": "Cerchio delle tonalità",
+      "url": "./#cerchio",
       "icons": [
         {
           "src": "icon-192.png",
@@ -89,39 +89,67 @@
   ],
   "screenshots": [
     {
-      "src": "store/screenshot-it-1-accordi.png",
+      "src": "store/telefono-it-1-accordi.jpg",
       "sizes": "1080x1920",
-      "type": "image/png",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Scrivi gli accordi"
     },
     {
-      "src": "store/screenshot-it-2-scheda.png",
+      "src": "store/telefono-it-2-cerchio.jpg",
       "sizes": "1080x1920",
-      "type": "image/png",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Il cerchio delle tonalità in 3D"
+    },
+    {
+      "src": "store/telefono-it-3-leggio.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Tutto il brano sul leggio"
+    },
+    {
+      "src": "store/telefono-it-4-scheda.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Note già trasposte per il tuo strumento"
     },
     {
-      "src": "store/screenshot-it-3-chitarra.png",
+      "src": "store/telefono-it-5-metronomo.jpg",
       "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Diteggiature per chitarra"
-    },
-    {
-      "src": "store/screenshot-it-4-metronomo.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Metronomo"
     },
     {
-      "src": "store/screenshot-it-7-accordatore.png",
+      "src": "store/telefono-it-6-accordatore.jpg",
       "sizes": "1080x1920",
-      "type": "image/png",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Accordatore"
+    },
+    {
+      "src": "store/tablet-it-1-cerchio.jpg",
+      "sizes": "1920x1200",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Il cerchio delle tonalità in 3D"
+    },
+    {
+      "src": "store/tablet-it-2-spartito.jpg",
+      "sizes": "1920x1200",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tutto il brano, già trasposto"
+    },
+    {
+      "src": "store/tablet-it-3-metronomo.jpg",
+      "sizes": "1920x1200",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Metronomo"
     }
   ]
 }

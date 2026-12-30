@@ -19,7 +19,8 @@ const out = read('index.html')
   .replace(/^[ \t]*<link rel="(manifest|icon|apple-touch-icon|preload)"[^>]*>\n/gm, '')
   .replace('<script src="boot.js"></script>', `<script>\n${read('boot.js')}</script>`)
   .replace('<link rel="stylesheet" href="styles.css" />', `<style>\n${css}\n</style>`)
-  .replace('<script src="app.js" defer></script>', `<script>\n${read('app.js')}\n</script>`);
+  .replace('<script src="scene3d.js" defer></script>', () => `<script>\n${read('scene3d.js')}</script>`)
+  .replace('<script src="app.js" defer></script>', () => `<script>\n${read('app.js')}\n</script>`);
 
 fs.writeFileSync(path.join(ROOT, 'Tonica.html'), out);
 console.log(`Tonica.html  ${(Buffer.byteLength(out) / 1024 / 1024).toFixed(2)} MB`);

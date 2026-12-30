@@ -1,10 +1,11 @@
 // Tonica service worker: works offline, picks up new versions as soon as it is online.
-const VERSION = 'tonica-1.9.0';
+const VERSION = 'tonica-2.0.0';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './boot.js',
+  './scene3d.js',
   './app.js',
   './manifest.webmanifest',
   './privacy.html',
@@ -23,7 +24,8 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches
       .open(VERSION)
-      .then((c) => c.addAll(SHELL))
+      /* straight from the network: a copy left in the browser's own cache could belong to the old version */
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
