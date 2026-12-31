@@ -9,8 +9,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Tonica</title>
     <meta name="description" content="Tonica: accordi, scale, trasporto, metronomo e accordatore per ogni strumento." />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#7c2839" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4d1623" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,37 +19,30 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/franklin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="boot.js"></script>
   </head>
   <body>
     <div class="intro" id="intro" aria-hidden="true">
       <div class="intro-in">
-        <svg width="88" height="88" viewBox="0 0 64 64">
+        <svg width="112" height="112" viewBox="-16 -17 32 34" aria-hidden="true">
           <defs>
-            <linearGradient id="ibg" x2="0" y2="1">
-              <stop offset="0" stop-color="#2b2c32" />
-              <stop offset="1" stop-color="#0d0e11" />
-            </linearGradient>
-            <linearGradient id="iau" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffd58a" />
-              <stop offset="1" stop-color="#e8902a" />
+            <linearGradient id="ibg" x1=".1" y1="0" x2=".8" y2="1">
+              <stop offset="0" stop-color="#fff3cf" />
+              <stop offset=".38" stop-color="#e6b95f" />
+              <stop offset=".7" stop-color="#b9812f" />
+              <stop offset="1" stop-color="#e9c274" />
             </linearGradient>
           </defs>
-          <rect width="64" height="64" rx="15" fill="url(#ibg)" />
-          <g transform="translate(9.2 9.6) scale(1.9)">
-            <path
-              d="M9 18V5l12-2v13"
-              fill="none"
-              stroke="#f3eee6"
-              stroke-width="2.3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <circle cx="6" cy="18" r="3.2" fill="#f3eee6" />
-            <circle cx="18" cy="16" r="3.2" fill="url(#iau)" />
-          </g>
+          <path
+            fill="url(#ibg)"
+            stroke="url(#ibg)"
+            stroke-width=".7"
+            stroke-linejoin="round"
+            d="M10.53 -9.12 -3.22 -10.91V5.9Q-3.22 8.82 -4.93 10.76Q-6.64 12.7 -9.51 12.7Q-12.37 12.7 -12.37 10.25Q-12.37 9.02 -11.7 7.92Q-11.04 6.82 -9.91 6.13Q-8.79 5.44 -7.46 5.44Q-6.18 5.44 -5.06 5.9V-15L12.37 -12.7V8.15Q12.37 10.25 11.45 11.81Q10.53 13.36 9.12 14.18Q7.72 15 6.13 15Q3.27 15 3.27 12.5Q3.27 10.45 4.8 9.07Q6.34 7.69 8.28 7.69Q9.45 7.69 10.53 8.15Z"
+          />
         </svg>
         <b>Tonica</b>
       </div>
@@ -57,31 +50,22 @@
     <div class="wrap">
       <header class="appbar">
         <div class="brand">
-          <svg class="logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="logo" width="36" height="38" viewBox="-16 -17 32 34" aria-hidden="true">
             <defs>
-              <linearGradient id="lgbg" x2="0" y2="1">
-                <stop offset="0" stop-color="#2b2c32" />
-                <stop offset="1" stop-color="#0d0e11" />
-              </linearGradient>
-              <linearGradient id="lgau" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffd58a" />
-                <stop offset="1" stop-color="#e8902a" />
+              <linearGradient id="lgg" x1=".1" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#fff3cf" />
+                <stop offset=".38" stop-color="#e6b95f" />
+                <stop offset=".7" stop-color="#b9812f" />
+                <stop offset="1" stop-color="#e9c274" />
               </linearGradient>
             </defs>
-            <rect width="64" height="64" rx="15" fill="url(#lgbg)" />
-            <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".1" />
-            <g transform="translate(9.2 9.6) scale(1.9)">
-              <path
-                d="M9 18V5l12-2v13"
-                fill="none"
-                stroke="#f3eee6"
-                stroke-width="2.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle cx="6" cy="18" r="3.2" fill="#f3eee6" />
-              <circle cx="18" cy="16" r="3.2" fill="url(#lgau)" />
-            </g>
+            <path
+              fill="url(#lgg)"
+              stroke="url(#lgg)"
+              stroke-width=".7"
+              stroke-linejoin="round"
+              d="M10.53 -9.12 -3.22 -10.91V5.9Q-3.22 8.82 -4.93 10.76Q-6.64 12.7 -9.51 12.7Q-12.37 12.7 -12.37 10.25Q-12.37 9.02 -11.7 7.92Q-11.04 6.82 -9.91 6.13Q-8.79 5.44 -7.46 5.44Q-6.18 5.44 -5.06 5.9V-15L12.37 -12.7V8.15Q12.37 10.25 11.45 11.81Q10.53 13.36 9.12 14.18Q7.72 15 6.13 15Q3.27 15 3.27 12.5Q3.27 10.45 4.8 9.07Q6.34 7.69 8.28 7.69Q9.45 7.69 10.53 8.15Z"
+            />
           </svg>
           <div class="ttl">Tonica<small>Accordi, scale e trasporto per ogni strumento</small></div>
         </div>
@@ -197,7 +181,7 @@
           <div class="side">
             <div class="glass panel editor">
               <div class="edhead">
-                <label class="lab" for="q">Accordi della partitura</label>
+                <label class="lab" for="q" id="qlab">Partitura in</label>
                 <div class="tools">
                   <button class="tbtn" id="copybtn" aria-label="Copia trasposti">
                     <svg
@@ -621,9 +605,7 @@
                 <div class="sigs" id="msig"></div>
               </div>
               <div class="custom" style="margin-top: 12px">
-                <span class="lab"
-                  >Tempo personalizzato <span style="font-weight: 500">· battiti / unità · accenti</span></span
-                >
+                <span class="lab">Tempo personalizzato <span>battiti / unità · accenti</span></span>
                 <div class="crow">
                   <input
                     id="sn"
@@ -677,9 +659,7 @@
                 ></button>
               </div>
               <div style="margin-top: 14px">
-                <span class="lab"
-                  >Battute per accordo <span style="font-weight: 500">· se non usi le stanghette |</span></span
-                >
+                <span class="lab">Battute per accordo <span>se non usi le stanghette |</span></span>
                 <div class="seg" id="mdur">
                   <button data-v="0.5">½</button><button data-v="1">1</button><button data-v="2">2</button>
                 </div>
@@ -719,7 +699,7 @@
                 </div>
               </div>
               <div style="margin-top: 14px">
-                <span class="lab">Nota di riferimento <span class="sub">· scritta per il tuo strumento</span></span>
+                <span class="lab">Nota di riferimento <span class="sub">scritta per il tuo strumento</span></span>
                 <div class="seg" id="trefn"></div>
               </div>
               <p class="note">
@@ -737,7 +717,7 @@
     <div class="scrim" id="scrim" hidden>
       <div class="glass sheet" role="dialog" aria-modal="true" aria-labelledby="sett">
         <div class="row" style="justify-content: space-between">
-          <h2 id="sett" style="font-size: 24px">Impostazioni</h2>
+          <h2 id="sett">Impostazioni</h2>
           <button class="ibtn" id="close" aria-label="Chiudi">
             <svg
               width="18"
@@ -807,6 +787,13 @@
           <div class="seg" id="theme">
             <button data-v="auto">Automatico</button><button data-v="light">Chiaro</button
             ><button data-v="dark">Scuro</button>
+          </div>
+        </div>
+        <div>
+          <span class="lab">Velluto</span>
+          <div class="seg velvets" id="velvet">
+            <button data-v="red"><i></i>Bordeaux</button><button data-v="blue"><i></i>Blu</button
+            ><button data-v="green"><i></i>Verde</button><button data-v="black"><i></i>Nero</button>
           </div>
         </div>
         <div>

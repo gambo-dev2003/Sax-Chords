@@ -54,6 +54,25 @@ function labelsFit(bs) {
       t.width > 1 && t.left >= b.left + 1 && t.right <= b.right - 1 && (!i || t.left >= boxes[i - 1][0].right + 2),
   );
 }
+/* runs in the page: buttons whose words stick out of them, and a page wider than the screen */
+function sticksOut() {
+  const out = [],
+    wide = document.documentElement.scrollWidth;
+  if (wide > innerWidth) out.push(`page ${wide} px wide`);
+  document.querySelectorAll('button, summary, select').forEach((b) => {
+    const q = b.getBoundingClientRect();
+    if (!q.width || b.closest('[inert]') || getComputedStyle(b).textOverflow === 'ellipsis') return;
+    const words = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    for (let n; (n = words.nextNode()); ) {
+      if (!n.data.trim() || getComputedStyle(n.parentElement).position === 'absolute') continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const r = range.getBoundingClientRect();
+      if (r.width && (r.left < q.left - 0.5 || r.right > q.right + 0.5)) out.push(b.textContent.trim().slice(0, 24));
+    }
+  });
+  return [...new Set(out)];
+}
 /* runs in the page: the smallest label in the chord diagrams, in real screen pixels */
 function smallestDiagramText() {
   let min = Infinity;
@@ -108,6 +127,9 @@ async function runSection([name, fn], page) {
     p.on('pageerror', (e) => errors.push(e.message));
     return p;
   };
+  /* the 3D checks look at how things behave: a quarter of the pixels is enough, and much quicker without a graphics
+     card */
+  const COARSE = { deviceScaleFactor: 0.5 };
   const fresh = async (p, state, hash = '') => {
     await p.goto(BASE + hash);
     await p.evaluate((s) => {
@@ -131,6 +153,25 @@ async function runSection([name, fn], page) {
         'manifest shortcuts',
         man.shortcuts.map((s) => s.url),
         ['./#accordi', './#cerchio', './#scale', './#metronomo', './#accordatore'],
+      );
+      /* one missing file and the browser would not keep any of them */
+      const shell = [...read('sw.js').matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
+      check(
+        'every file kept for offline use exists',
+        shell.filter((f) => !fs.existsSync(path.join(ROOT, f))),
+        [],
+      );
+      check(
+        'every font is kept for offline use',
+        [...read('styles.css').matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]).filter((f) => !shell.includes(f)),
+        [],
+      );
+      check(
+        'every font has its licence notice',
+        fs
+          .readdirSync(path.join(ROOT, 'fonts'))
+          .filter((f) => f.endsWith('.woff2') && !read('fonts/OFL.txt').includes(f)),
+        [],
       );
       check(
         'every manifest screenshot exists',
@@ -436,9 +477,56 @@ async function runSection([name, fn], page) {
       check(
         'forced theme sets the browser bar',
         await page.$$eval('meta[name=theme-color]', (m) => m.map((x) => x.content)),
-        ['#0c0d10', '#0c0d10'],
+        ['#4d1623', '#4d1623'],
       );
       await page.keyboard.press('Escape');
+    });
+
+    section('Velvet', async (page) => {
+      await fresh(page, { theme: 'dark', sax: 'alto', from: 'C' });
+      const now = () =>
+        page.evaluate(() => [
+          document.documentElement.dataset.velvet || 'none',
+          document.querySelector('meta[name=theme-color]').content,
+          document.querySelector('#velvet [aria-pressed=true]').dataset.v,
+          getComputedStyle(document.documentElement).getPropertyValue('--velvet').trim(),
+        ]);
+      check('red to begin with', await now(), ['none', '#4d1623', 'red', '#38101a']);
+      await page.click('#instbtn');
+      const seen = [];
+      for (const v of ['blue', 'green', 'black']) {
+        await page.click(`#velvet [data-v=${v}]`);
+        seen.push(await now());
+      }
+      check(
+        'each colour changes the ground and the browser bar',
+        [seen.map((s) => [s[0], s[2]]), new Set(seen.map((s) => s[1])).size, new Set(seen.map((s) => s[3])).size],
+        [
+          [
+            ['blue', 'blue'],
+            ['green', 'green'],
+            ['black', 'black'],
+          ],
+          3,
+          3,
+        ],
+      );
+      /* the first frame has it already: it does not wait for the app */
+      await page.route('**/app.js', (r) => r.abort());
+      await page.reload();
+      check(
+        'kept, and there before the app runs',
+        await page.evaluate(() => ({ ...document.documentElement.dataset })),
+        {
+          theme: 'dark',
+          velvet: 'black',
+        },
+      );
+      await page.unroute('**/app.js');
+      await page.reload();
+      await page.click('#instbtn');
+      await page.click('#velvet [data-v=red]');
+      check('back to red', await now(), ['none', '#4d1623', 'red', '#38101a']);
     });
 
     section('Sliders', async (page) => {
@@ -537,6 +625,39 @@ async function runSection([name, fn], page) {
       await land.context().close();
     });
 
+    section('Every word inside its button', async () => {
+      /* the longest names there are, on the smallest phones and where the columns are narrowest */
+      const state = {
+        q: '| Cm7 | Fm7 | Dm7b5 G7 | Ebm7 Ab7 | Dbmaj7 |',
+        sax: 'alto',
+        names: 'it',
+        fx: 'lite',
+        key: 'Do#m',
+      };
+      for (const [locale, width] of [
+        ['it-IT', 320],
+        ['es-ES', 320],
+        ['en-US', 320],
+        ['es-ES', 360],
+        ['it-IT', 900],
+      ]) {
+        const p = await open({ viewport: { width, height: 800 }, locale, reducedMotion: 'reduce' });
+        await fresh(p, state);
+        const found = {};
+        for (const view of ['accordi', 'tonalita', 'cerchio', 'scale', 'metronomo', 'accordatore']) {
+          await p.evaluate((v) => (location.hash = v), view);
+          await p.waitForSelector(`#v-${view}:not([hidden])`);
+          const out = await p.evaluate(sticksOut);
+          if (out.length) found[view] = out;
+        }
+        await p.click('#instbtn');
+        const out = await p.evaluate(sticksOut);
+        if (out.length) found.settings = out;
+        check(`${width} px, ${locale}`, found, {});
+        await p.context().close();
+      }
+    });
+
     section('Readable details', async (page) => {
       const p = await open({ viewport: { width: 360, height: 740 } });
       for (const [sax, q] of [
@@ -587,22 +708,18 @@ async function runSection([name, fn], page) {
         true,
       );
       await p.goto(BASE + '#accordatore');
+      const needle = () => p.$eval('#tneedle', (n) => n.style.transform);
       check(
-        'tuner at rest: an invitation, no needle',
-        await p.evaluate(() => [
-          document.getElementById('tnote').textContent,
-          getComputedStyle(document.getElementById('tneedle')).opacity,
-        ]),
-        ['Suona una nota', '0'],
+        'tuner at rest: an invitation, the needle on its pin',
+        [await p.textContent('#tnote'), await needle()],
+        ['Suona una nota', 'rotate(-61deg)'],
       );
-      await p.evaluate(() => __tonica.tunerShow(440));
-      /* it fades in: a busy computer takes longer */
-      await p
-        .waitForFunction(() => getComputedStyle(document.getElementById('tneedle')).opacity === '1', null, {
-          timeout: 5000,
-        })
-        .catch(() => {});
-      check('tuner hearing a note: needle on', await p.$eval('#tneedle', (n) => getComputedStyle(n).opacity), '1');
+      const show = async (hz) => {
+        await p.evaluate((hz) => __tonica.tunerShow(hz), hz);
+        return [await needle(), await p.$eval('#tdial', (d) => d.classList.contains('ok'))];
+      };
+      check('tuner: a note in tune, needle upright', await show(440), ['rotate(0deg)', true]);
+      check('tuner: far too sharp, needle on the right', await show(440 * 2 ** (40 / 1200)), ['rotate(44deg)', false]);
       await p.context().close();
     });
 
@@ -990,6 +1107,18 @@ async function runSection([name, fn], page) {
       await page.emulateMedia({ media: 'screen' });
       await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
       check('the chosen theme comes back', await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+      /* bar lines are backgrounds, and browsers leave backgrounds out of a printout unless they are told not to */
+      await fresh(page, { q: '| Dm7 | G7 | Cmaj7 | A7 |' });
+      await page.emulateMedia({ media: 'print' });
+      check(
+        'the sheet is printed with its bar lines, without the list of songs',
+        await page.evaluate(() => [
+          getComputedStyle(document.querySelector('.lb')).webkitPrintColorAdjust,
+          getComputedStyle(document.getElementById('library')).display,
+        ]),
+        ['exact', 'none'],
+      );
+      await page.emulateMedia({ media: 'screen' });
     });
 
     section('Set lists', async (page) => {
@@ -1441,7 +1570,7 @@ async function runSection([name, fn], page) {
 
     for (const fx of ['full', 'lite'])
       section(`Circle of keys: the disc, ${fx === 'full' ? '3D' : 'flat'}`, async () => {
-        const p = await open({ viewport: { width: 420, height: 900 } });
+        const p = await open({ viewport: { width: 420, height: 900 }, ...COARSE });
         await fresh(p, { q: 'Dm7 | G7 | Cmaj7 | % |', sax: 'alto', from: 'C', fx, bpm: 200 }, '#cerchio');
         const still = () =>
           p.waitForFunction(() => __tonica.wheel().view && !__tonica.wheel().raf, null, {
@@ -1542,7 +1671,7 @@ async function runSection([name, fn], page) {
 
     /* ---------- metronome in three dimensions ---------- */
     section('Metronome, 3D', async () => {
-      const p = await open();
+      const p = await open(COARSE);
       await fresh(p, { bpm: 100, fx: 'full' }, '#metronomo');
       const still = () =>
         p.waitForFunction(
@@ -1594,6 +1723,7 @@ async function runSection([name, fn], page) {
       /* a device with 8 cores and this much memory (GB), effects on automatic */
       const device = async (gb) => {
         const p = await open({ viewport: { width: 320, height: 520 } });
+        p.setDefaultTimeout(30000);
         await p.addInitScript((gb) => {
           Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
           Object.defineProperty(navigator, 'deviceMemory', { get: () => gb });
@@ -1670,7 +1800,7 @@ async function runSection([name, fn], page) {
       ]);
       check('tuner labels', await en.$$eval('#v-accordatore .lab', (e) => e.map((x) => x.textContent.trim())), [
         'Reference A',
-        'Reference note · as written for your instrument',
+        'Reference note as written for your instrument',
       ]);
       await en.context().close();
     });

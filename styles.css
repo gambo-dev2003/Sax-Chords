@@ -1,8 +1,11 @@
-/* Self-hosted fonts: SIL Open Font License 1.1 (fonts/OFL.txt); sharp and flat signs from DejaVu (fonts/DejaVu-LICENSE.txt) */
+/* Self-hosted fonts, all under the SIL Open Font License 1.1 (fonts/OFL.txt):
+   Besley, a Clarendon like the ones on jazz record covers, for titles, chords and figures; its italic for the
+   small headings, as expression marks are set in a score; Libre Franklin for everything small; Tonica Hand (from
+   MuseJazz) for the chart, written by hand; sharps and flats engraved as in printed music */
 @font-face {
   font-family: 'Tonica Accidentals';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400 900;
   font-display: swap;
   src: url(fonts/accidentals.woff2) format('woff2');
   unicode-range: U+266D-266F;
@@ -16,180 +19,368 @@
   unicode-range: U+25CC, U+2669-266F, U+1D000-1D0F5, U+1D100-1D245;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Besley';
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(fonts/besley.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Besley';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(fonts/besley-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Libre Franklin';
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url(fonts/jakarta-latin-ext.woff2) format('woff2');
+  src: url(fonts/franklin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
     U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Libre Franklin';
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url(fonts/jakarta-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url(fonts/franklin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A,
+    U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Tonica Hand';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(fonts/hand.woff2) format('woff2');
 }
 
-/* Brass on ink: a calm stage-dark surface (or warm paper by day), one brass accent for
-   what sounds or matters (play, the current chord, the root), everything else neutral. */
+/* The inside of an instrument case. Velvet is the ground; on it, lacquered plates with a brass inlay (ivory ones by
+   day). Each material always means the same thing: ivory and ebony are the keys you play, mother-of-pearl is what a
+   finger rests on (play, knobs), brass is what sounds or is chosen, paper is written music. */
 :root {
   color-scheme: light;
-  --bg: #f4f1ea;
-  --glow: rgba(232, 150, 47, 0.16);
-  --surface: #ffffff;
-  --surface-2: #f2eee6;
-  --surface-3: #e8e3d9;
-  --line: rgba(23, 20, 15, 0.08);
-  --line-2: rgba(23, 20, 15, 0.15);
-  --ink: #17140f;
-  --mute: #6b6458;
-  --staff: #221e18;
-  --accent: #e8962f;
-  --onaccent: #1c1206;
-  --hi: #bf6a12;
-  --accent-ink: #96500a;
-  --accent-soft: #fbebd3;
-  --danger: #c23b22;
-  --sel: #17140f;
-  --onsel: #f4f1ea;
-  --seg-on: #ffffff;
-  --seg-shadow: 0 1px 2px rgba(23, 20, 15, 0.08), 0 2px 8px -2px rgba(23, 20, 15, 0.14);
-  --shadow: 0 1px 2px rgba(23, 20, 15, 0.04), 0 10px 28px -14px rgba(23, 20, 15, 0.14);
-  --shadow-lg: 0 2px 6px rgba(23, 20, 15, 0.06), 0 28px 56px -18px rgba(23, 20, 15, 0.3);
-  --glowsh: 0 8px 22px -8px rgba(232, 150, 47, 0.75);
-  --bar: rgba(255, 255, 255, 0.84);
-  --solid: #ffffff;
-  --scrim: rgba(23, 20, 15, 0.34);
-  --key-w: #ffffff;
-  --key-w-line: #cfc8bb;
-  --key-w-on: #ffe3b8;
-  --key-b: #1b1a1d;
-  --key-b-on: #e0922f;
-  --board: rgba(23, 20, 15, 0.045);
-  --toast-bg: #17140f;
-  --toast-ink: #f4f1ea;
-  --toast-act: #f4ae45;
-  --hero: linear-gradient(160deg, #fde6c4, #fdf5e9 70%);
-  --hero-line: #f0d2a2;
-  /* polished brass for what plays, a lit top edge for every surface, a recess for every track */
-  --brass: linear-gradient(180deg, #f8c977 0%, #eb9b36 48%, #d07a1e 100%);
-  --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(122, 58, 0, 0.2);
-  --surface-hi: #ffffff;
-  --surface-lo: #fdfbf7;
-  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --inset: inset 0 1px 2px rgba(60, 40, 10, 0.1);
-  --key-edge: inset 0 -2px 0 rgba(60, 40, 10, 0.09);
-  --ring: rgba(232, 150, 47, 0.42);
-  --grain-op: 0.045;
-  --shade: rgba(140, 90, 20, 0.08);
-  --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23946a2c' stroke-opacity='.13' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
+  --display: 'Besley', 'Tonica Accidentals', 'Noto Music', Georgia, 'Times New Roman', serif;
+  --text: 'Libre Franklin', 'Tonica Accidentals', 'Noto Music', system-ui, sans-serif;
+  --hand: 'Tonica Hand', 'Tonica Accidentals', 'Noto Music', Georgia, serif;
+
+  /* the lining: lit from above, its own colour, in the shade */
+  --velvet-lit: #7e2839;
+  --velvet: #5e1927;
+  --velvet-deep: #360e17;
+  --on-velvet: #fff4e2;
+  --on-velvet-mute: #f0cfc0;
+  --on-velvet-gold: #f7d896;
+
+  /* the plates: their top and foot, a recess cut into them, something raised */
+  --surface-hi: #fffbf2;
+  --surface-lo: #f8efdf;
+  --surface: #fcf6ea;
+  --surface-2: #efe4cf;
+  --surface-3: #dfd0b4;
+  --line: rgba(74, 44, 20, 0.15);
+  --line-2: rgba(74, 44, 20, 0.28);
+  --inlay: rgba(160, 106, 32, 0.62);
+  --inlay-2: rgba(160, 106, 32, 0.3);
+  --ink: #241915;
+  --mute: #6a5848;
+  --staff: #1f1914;
+  --accent: #c48a30;
+  --onaccent: #21150a;
+  --hi: #a0560c;
+  --on-hi: #fff7e8;
+  --accent-ink: #85500f;
+  --accent-soft: rgba(196, 138, 48, 0.2);
+  --danger: #a8321d;
+  --sel: #2b1d19;
+  --onsel: #fbf1de;
+  --bar: #fbf4e6;
+  --solid: #fcf6ea;
+  --scrim: rgba(30, 14, 12, 0.55);
+  --shadow: 0 1px 2px rgba(20, 8, 6, 0.32), 0 22px 40px -24px rgba(16, 5, 4, 0.8);
+  --shadow-lg: 0 2px 6px rgba(20, 8, 6, 0.32), 0 30px 60px -20px rgba(16, 5, 4, 0.75);
+  --rim: inset 0 1px 0 #ffffff;
+  --well: inset 0 1px 3px rgba(74, 44, 20, 0.28), inset 0 0 0 1px rgba(74, 44, 20, 0.08);
+  --ring: rgba(196, 138, 48, 0.5);
+
+  /* brass: a plate, the light on its edge, a turned ring */
+  --brass: linear-gradient(180deg, #f8e4b0 0%, #dfb366 42%, #b98841 100%);
+  --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(90, 50, 0, 0.35);
+  --brass-ring: conic-gradient(
+    from 215deg,
+    #7d5422,
+    #f3dca0 10%,
+    #c08c3e 24%,
+    #76501f 40%,
+    #dcae5f 56%,
+    #fff1c9 68%,
+    #b07c31 84%,
+    #7d5422
+  );
+  /* mother-of-pearl: white with faint pink, green and blue veins */
+  --pearl: radial-gradient(circle at 33% 25%, #ffffff 0 8%, rgba(255, 255, 255, 0) 46%),
+    conic-gradient(
+      from 205deg at 56% 58%,
+      #f8f0e6,
+      #f5dfe2 13%,
+      #dfeaf0 27%,
+      #f8f2dc 42%,
+      #dff0e4 56%,
+      #f3dfec 71%,
+      #e2eaf6 85%,
+      #f8f0e6
+    );
+  --on-pearl: #2a1b14;
+  --ivory: linear-gradient(180deg, #fffefa 0%, #f8f1e2 62%, #ede2cb 100%);
+  --ivory-lip: 0 3px 0 #c3b08c, 0 6px 9px -2px rgba(74, 44, 20, 0.35);
+  --on-ivory: #251a15;
+  --ebony: linear-gradient(180deg, #43352f 0%, #241b18 52%, #171110 100%);
+  --ebony-lip: 0 3px 0 #000000, 0 6px 9px -2px rgba(20, 8, 6, 0.5);
+  --on-ebony: #f6ecda;
+  /* the other keys: the same stuff as the plate, a little raised */
+  --tile: linear-gradient(180deg, #fffdf8, #f4ebda);
+  --tile-lip: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(74, 44, 20, 0.12), 0 2px 0 rgba(120, 88, 48, 0.34),
+    0 4px 8px -3px rgba(74, 44, 20, 0.25);
+
+  /* a plate covered with the same velvet, for the answer of a page */
+  --plush-lit: #8c2e44;
+  --plush-mid: #671a2a;
+  --plush-deep: #40101b;
+  --plush: radial-gradient(130% 150% at 12% -20%, var(--plush-lit) 0%, var(--plush-mid) 46%, var(--plush-deep) 100%);
+
+  /* piano, guitar and bass diagrams */
+  --key-w: #fffdf8;
+  --key-w-line: #b9a98c;
+  --key-w-on: #f3d694;
+  --key-b: #1f1715;
+  --key-b-on: #c98f35;
+  --board: rgba(74, 44, 20, 0.07);
+
+  --toast-bg: #241915;
+  --toast-ink: #fbf1de;
+  --toast-act: #f0cd86;
+
+  --paper: radial-gradient(130% 100% at 50% 0%, #fffdf6, #f1e7d2);
+  --sheet: radial-gradient(120% 150% at 50% -20%, #fffdf6 0%, #f8f0de 46%, #eadfc4 100%);
+  --sheet-ink: #211913;
+  --sheet-mark: #f6cf72;
+  --slip: linear-gradient(180deg, #fffaf0, #f1e6cd);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0c0d10;
-    --glow: rgba(244, 174, 69, 0.1);
-    --surface: #1b1c22;
-    --surface-2: #24262c;
-    --surface-3: #30323a;
-    --line: rgba(255, 255, 255, 0.095);
-    --line-2: rgba(255, 255, 255, 0.16);
-    --ink: #f3eee6;
-    --mute: #9c9da4;
-    --staff: #e6e1d8;
-    --accent: #f4ae45;
-    --hi: #f4ae45;
-    --accent-ink: #f4ae45;
-    --accent-soft: rgba(244, 174, 69, 0.15);
-    --danger: #ff8a70;
-    --sel: #f3eee6;
-    --onsel: #16171b;
-    --seg-on: #373942;
-    --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 6px rgba(0, 0, 0, 0.35),
-      0 18px 40px -18px rgba(0, 0, 0, 0.9);
-    --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
-    --glowsh: 0 8px 26px -8px rgba(244, 174, 69, 0.55);
-    --bar: rgba(24, 25, 30, 0.84);
-    --solid: #1c1d22;
-    --scrim: rgba(0, 0, 0, 0.58);
-    --key-w: #e4e0d8;
-    --key-w-line: #0c0d10;
-    --key-w-on: #f6d49e;
-    --key-b: #0b0b0d;
-    --key-b-on: #c98424;
-    --board: rgba(255, 255, 255, 0.04);
-    --toast-bg: #f3eee6;
-    --toast-ink: #16171b;
-    --toast-act: #96500a;
-    --hero: linear-gradient(160deg, rgba(244, 174, 69, 0.2), rgba(244, 174, 69, 0.04) 70%);
-    --hero-line: rgba(244, 174, 69, 0.26);
-    --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
-    --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
-    --surface-hi: #1f2026;
-    --surface-lo: #18191e;
-    --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
-    --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
-    --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-    --ring: rgba(244, 174, 69, 0.5);
-    --grain-op: 0.06;
-    --shade: rgba(0, 0, 0, 0.32);
-    --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23f4ae45' stroke-opacity='.085' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
+    --velvet-lit: #641c2d;
+    --velvet: #38101a;
+    --velvet-deep: #15060a;
+    --on-velvet: #f8edda;
+    --on-velvet-mute: #d6b7a9;
+    --on-velvet-gold: #eecb88;
+
+    --surface-hi: #281d19;
+    --surface-lo: #18110f;
+    --surface: #1e1613;
+    --surface-2: #110c0a;
+    --surface-3: #47372d;
+    --line: rgba(246, 226, 190, 0.12);
+    --line-2: rgba(246, 226, 190, 0.24);
+    --inlay: rgba(222, 172, 94, 0.55);
+    --inlay-2: rgba(222, 172, 94, 0.2);
+    --ink: #f6ecda;
+    --mute: #bfac96;
+    --staff: #efe4cf;
+    --accent: #e0aa56;
+    --onaccent: #21150a;
+    --hi: #e9bb6b;
+    --on-hi: #1e1206;
+    --accent-ink: #edc47e;
+    --accent-soft: rgba(224, 170, 86, 0.18);
+    --danger: #ff9b82;
+    --sel: #f3e8d3;
+    --onsel: #1d1410;
+    --bar: #201714;
+    --solid: #201714;
+    --scrim: rgba(9, 4, 3, 0.7);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 44px -22px rgba(0, 0, 0, 0.95);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.5), 0 32px 64px -18px rgba(0, 0, 0, 0.95);
+    --rim: inset 0 1px 0 rgba(255, 240, 214, 0.1);
+    --well: inset 0 1px 4px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 240, 214, 0.07);
+    --ring: rgba(224, 170, 86, 0.5);
+
+    --ivory: linear-gradient(180deg, #fbf6ea 0%, #f0e6d2 62%, #dccdb0 100%);
+    --ivory-lip: 0 3px 0 #8d7a5c, 0 7px 10px -3px rgba(0, 0, 0, 0.7);
+    --ebony: linear-gradient(180deg, #43352e 0%, #211915 50%, #120d0b 100%);
+    --ebony-lip: 0 3px 0 #000000, 0 7px 10px -3px rgba(0, 0, 0, 0.8);
+    --tile: linear-gradient(180deg, #3d2f27, #2b201b);
+    --tile-lip: inset 0 1px 0 rgba(255, 236, 206, 0.16), 0 2px 0 #060403, 0 5px 9px -3px rgba(0, 0, 0, 0.6);
+    --plush-lit: #7d2338;
+    --plush-mid: #541523;
+    --plush-deep: #2d0a14;
+
+    --key-w: #f7f0e2;
+    --key-w-line: #8d7d66;
+    --key-w-on: #f0cf8a;
+    --key-b: #17110f;
+    --key-b-on: #c78d34;
+    --board: rgba(246, 226, 190, 0.07);
+
+    --toast-bg: #f6ecda;
+    --toast-ink: #241915;
+    --toast-act: #85500f;
+
+    --paper: radial-gradient(130% 100% at 50% 0%, #faf3e3, #e8dcc3);
+    --sheet: radial-gradient(115% 160% at 50% -25%, #fdf7e8 0%, #f2e7cf 46%, #dccba6 100%);
+    --slip: linear-gradient(180deg, #f7eedb, #e3d4b6);
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0d10;
-  --glow: rgba(244, 174, 69, 0.1);
-  --surface: #1b1c22;
-  --surface-2: #24262c;
-  --surface-3: #30323a;
-  --line: rgba(255, 255, 255, 0.095);
-  --line-2: rgba(255, 255, 255, 0.16);
-  --ink: #f3eee6;
-  --mute: #9c9da4;
-  --staff: #e6e1d8;
-  --accent: #f4ae45;
-  --hi: #f4ae45;
-  --accent-ink: #f4ae45;
-  --accent-soft: rgba(244, 174, 69, 0.15);
-  --danger: #ff8a70;
-  --sel: #f3eee6;
-  --onsel: #16171b;
-  --seg-on: #373942;
-  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.9);
-  --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
-  --glowsh: 0 8px 26px -8px rgba(244, 174, 69, 0.55);
-  --bar: rgba(24, 25, 30, 0.84);
-  --solid: #1c1d22;
-  --scrim: rgba(0, 0, 0, 0.58);
-  --key-w: #e4e0d8;
-  --key-w-line: #0c0d10;
-  --key-w-on: #f6d49e;
-  --key-b: #0b0b0d;
-  --key-b-on: #c98424;
-  --board: rgba(255, 255, 255, 0.04);
-  --toast-bg: #f3eee6;
-  --toast-ink: #16171b;
-  --toast-act: #96500a;
-  --hero: linear-gradient(160deg, rgba(244, 174, 69, 0.2), rgba(244, 174, 69, 0.04) 70%);
-  --hero-line: rgba(244, 174, 69, 0.26);
-  --brass: linear-gradient(180deg, #ffdb98 0%, #f4ae45 50%, #d8872b 100%);
-  --brass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(90, 42, 0, 0.28);
-  --surface-hi: #1f2026;
-  --surface-lo: #18191e;
-  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.055);
-  --inset: inset 0 1px 3px rgba(0, 0, 0, 0.38);
-  --key-edge: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-  --ring: rgba(244, 174, 69, 0.5);
-  --grain-op: 0.06;
-  --shade: rgba(0, 0, 0, 0.32);
-  --staff-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='300' viewBox='0 0 1800 300'%3E%3Cg fill='none' stroke='%23f4ae45' stroke-opacity='.085' stroke-width='1.1'%3E%3Cpath d='M-20 92C380 40 760 150 1160 96S1640 50 1820 88'/%3E%3Cpath d='M-20 108C380 56 760 166 1160 112S1640 66 1820 104'/%3E%3Cpath d='M-20 124C380 72 760 182 1160 128S1640 82 1820 120'/%3E%3Cpath d='M-20 140C380 88 760 198 1160 144S1640 98 1820 136'/%3E%3Cpath d='M-20 156C380 104 760 214 1160 160S1640 114 1820 152'/%3E%3C/g%3E%3C/svg%3E");
+  --velvet-lit: #641c2d;
+  --velvet: #38101a;
+  --velvet-deep: #15060a;
+  --on-velvet: #f8edda;
+  --on-velvet-mute: #d6b7a9;
+  --on-velvet-gold: #eecb88;
+
+  --surface-hi: #281d19;
+  --surface-lo: #18110f;
+  --surface: #1e1613;
+  --surface-2: #110c0a;
+  --surface-3: #47372d;
+  --line: rgba(246, 226, 190, 0.12);
+  --line-2: rgba(246, 226, 190, 0.24);
+  --inlay: rgba(222, 172, 94, 0.55);
+  --inlay-2: rgba(222, 172, 94, 0.2);
+  --ink: #f6ecda;
+  --mute: #bfac96;
+  --staff: #efe4cf;
+  --accent: #e0aa56;
+  --onaccent: #21150a;
+  --hi: #e9bb6b;
+  --on-hi: #1e1206;
+  --accent-ink: #edc47e;
+  --accent-soft: rgba(224, 170, 86, 0.18);
+  --danger: #ff9b82;
+  --sel: #f3e8d3;
+  --onsel: #1d1410;
+  --bar: #201714;
+  --solid: #201714;
+  --scrim: rgba(9, 4, 3, 0.7);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 44px -22px rgba(0, 0, 0, 0.95);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.5), 0 32px 64px -18px rgba(0, 0, 0, 0.95);
+  --rim: inset 0 1px 0 rgba(255, 240, 214, 0.1);
+  --well: inset 0 1px 4px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 240, 214, 0.07);
+  --ring: rgba(224, 170, 86, 0.5);
+
+  --ivory: linear-gradient(180deg, #fbf6ea 0%, #f0e6d2 62%, #dccdb0 100%);
+  --ivory-lip: 0 3px 0 #8d7a5c, 0 7px 10px -3px rgba(0, 0, 0, 0.7);
+  --ebony: linear-gradient(180deg, #43352e 0%, #211915 50%, #120d0b 100%);
+  --ebony-lip: 0 3px 0 #000000, 0 7px 10px -3px rgba(0, 0, 0, 0.8);
+  --tile: linear-gradient(180deg, #3d2f27, #2b201b);
+  --tile-lip: inset 0 1px 0 rgba(255, 236, 206, 0.16), 0 2px 0 #060403, 0 5px 9px -3px rgba(0, 0, 0, 0.6);
+  --plush-lit: #7d2338;
+  --plush-mid: #541523;
+  --plush-deep: #2d0a14;
+
+  --key-w: #f7f0e2;
+  --key-w-line: #8d7d66;
+  --key-w-on: #f0cf8a;
+  --key-b: #17110f;
+  --key-b-on: #c78d34;
+  --board: rgba(246, 226, 190, 0.07);
+
+  --toast-bg: #f6ecda;
+  --toast-ink: #241915;
+  --toast-act: #85500f;
+
+  --paper: radial-gradient(130% 100% at 50% 0%, #faf3e3, #e8dcc3);
+  --sheet: radial-gradient(115% 160% at 50% -25%, #fdf7e8 0%, #f2e7cf 46%, #dccba6 100%);
+  --slip: linear-gradient(180deg, #f7eedb, #e3d4b6);
+}
+/* the lining comes in four colours (Settings, Velvet) */
+:root[data-velvet='blue'] {
+  --velvet-lit: #2a4b7e;
+  --velvet: #1b355f;
+  --velvet-deep: #0f1d37;
+  --plush-lit: #35609e;
+  --plush-mid: #204175;
+  --plush-deep: #112749;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-velvet='blue'] {
+    --velvet-lit: #1f3a68;
+    --velvet: #11223f;
+    --velvet-deep: #060c18;
+    --plush-lit: #264a80;
+    --plush-mid: #162e57;
+    --plush-deep: #0a1730;
+  }
+}
+:root[data-theme='dark'][data-velvet='blue'] {
+  --velvet-lit: #1f3a68;
+  --velvet: #11223f;
+  --velvet-deep: #060c18;
+  --plush-lit: #264a80;
+  --plush-mid: #162e57;
+  --plush-deep: #0a1730;
+}
+:root[data-velvet='green'] {
+  --velvet-lit: #265f49;
+  --velvet: #184333;
+  --velvet-deep: #0c261d;
+  --plush-lit: #2f7259;
+  --plush-mid: #1b4d3b;
+  --plush-deep: #0d2c21;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-velvet='green'] {
+    --velvet-lit: #1c4938;
+    --velvet: #102c22;
+    --velvet-deep: #050f0b;
+    --plush-lit: #22604a;
+    --plush-mid: #143f30;
+    --plush-deep: #092118;
+  }
+}
+:root[data-theme='dark'][data-velvet='green'] {
+  --velvet-lit: #1c4938;
+  --velvet: #102c22;
+  --velvet-deep: #050f0b;
+  --plush-lit: #22604a;
+  --plush-mid: #143f30;
+  --plush-deep: #092118;
+}
+:root[data-velvet='black'] {
+  --velvet-lit: #4f4640;
+  --velvet: #352e2a;
+  --velvet-deep: #1c1816;
+  --plush-lit: #5f534c;
+  --plush-mid: #3c332e;
+  --plush-deep: #221c19;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-velvet='black'] {
+    --velvet-lit: #39322e;
+    --velvet: #1f1a18;
+    --velvet-deep: #0a0807;
+    --plush-lit: #4a4039;
+    --plush-mid: #2e2622;
+    --plush-deep: #171210;
+  }
+}
+:root[data-theme='dark'][data-velvet='black'] {
+  --velvet-lit: #39322e;
+  --velvet: #1f1a18;
+  --velvet-deep: #0a0807;
+  --plush-lit: #4a4039;
+  --plush-mid: #2e2622;
+  --plush-deep: #171210;
 }
 
 /* ---------- base ---------- */
@@ -199,45 +390,52 @@
   -webkit-tap-highlight-color: transparent;
 }
 html {
-  background: var(--bg);
+  background: var(--velvet);
+  scrollbar-color: var(--surface-3) transparent;
 }
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  /* a brass spotlight from above and a stave drawn across the top of the page */
   background:
-    var(--staff-art) 50% -36px / 1800px 300px no-repeat,
-    radial-gradient(1100px 520px at 50% -160px, var(--glow), transparent 70%) no-repeat,
-    radial-gradient(700px 500px at 100% 100%, color-mix(in srgb, var(--glow) 50%, transparent), transparent 70%) fixed
-      no-repeat,
-    var(--bg);
-  font:
-    500 16px/1.5 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    'Noto Music',
-    system-ui,
-    sans-serif;
+    radial-gradient(1100px 520px at 50% -170px, var(--velvet-lit), transparent 74%) no-repeat,
+    linear-gradient(180deg, transparent 30%, var(--velvet-deep)) fixed,
+    var(--velvet);
+  font: 500 16px/1.5 var(--text);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-/* film grain over everything: paper by day, a velvet stage by night */
+/* the folds of the velvet: two rhythms that never quite meet, so they do not look ruled */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: var(--grain-op);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: repeating-linear-gradient(
+      91deg,
+      rgba(0, 0, 0, 0.26) 0,
+      rgba(0, 0, 0, 0) 34px,
+      rgba(255, 220, 210, 0.055) 58px,
+      rgba(0, 0, 0, 0) 80px,
+      rgba(0, 0, 0, 0.26) 121px
+    ),
+    repeating-linear-gradient(89.4deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0) 61px, rgba(0, 0, 0, 0.16) 187px);
+}
+/* its nap, over the folds and over the moving velvet */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);
-}
-html {
-  scrollbar-color: var(--surface-3) transparent;
 }
 .wrap {
   position: relative;
@@ -257,13 +455,14 @@ button {
   cursor: pointer;
   transition:
     background-color 0.18s,
+    border-color 0.18s,
     color 0.18s,
     box-shadow 0.18s,
     filter 0.18s,
     transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 button:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -271,29 +470,30 @@ button:active {
 }
 h2 {
   margin: 0;
-  font-size: clamp(25px, 3vw, 31px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
+  font: 700 clamp(27px, 3.1vw, 36px) / 1.1 var(--display);
+  letter-spacing: -0.014em;
   text-wrap: balance;
 }
 .muted {
   color: var(--mute);
   text-wrap: pretty;
 }
+/* a plate of lacquer; the larger ones have a second, finer inlay inside the edge, as on a violin */
 .glass {
   background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
-  border: 1px solid var(--line);
-  border-radius: 26px;
+  border: 1px solid var(--inlay);
+  border-radius: 18px;
   box-shadow: var(--rim), var(--shadow);
 }
 .panel {
-  padding: clamp(16px, 2.6vw, 28px);
   margin-bottom: 16px;
+  padding: clamp(18px, 2.6vw, 30px);
+  outline: 1px solid var(--inlay-2);
+  outline-offset: -7px;
 }
 .panel > h2 + .muted,
 .panel h2 + p {
-  margin-top: 6px;
+  margin-top: 7px;
 }
 
 /* ---------- app bar and tabs ---------- */
@@ -302,6 +502,7 @@ h2 {
   align-items: center;
   gap: 12px;
   padding: 14px 0 16px;
+  color: var(--on-velvet);
 }
 .brand {
   display: flex;
@@ -311,98 +512,92 @@ h2 {
 .logo {
   flex: none;
   display: block;
-  border-radius: 10px;
-  box-shadow:
-    0 6px 16px -6px rgba(0, 0, 0, 0.55),
-    0 0 0 1px var(--line),
-    0 8px 24px -10px var(--ring);
+  width: 36px;
+  height: 38px;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.55));
 }
 .ttl {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  font: 700 25px/1.05 var(--display);
+  letter-spacing: -0.02em;
   white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .ttl small {
   display: none;
   margin-top: 2px;
-  font-size: 12px;
-  font-weight: 600;
+  font: italic 500 14px/1.2 var(--display);
   letter-spacing: 0;
-  color: var(--mute);
+  color: var(--on-velvet-mute);
 }
 .inst {
   margin-left: auto;
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 0 14px 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
-  box-shadow: var(--rim), var(--shadow);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  border: 1px solid color-mix(in srgb, var(--on-velvet-gold) 55%, transparent);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--on-velvet);
+  font: 600 15px/1 var(--display);
   white-space: nowrap;
 }
-.inst .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--brass);
-  box-shadow:
-    0 0 0 3px var(--accent-soft),
-    0 0 10px var(--ring);
-}
 .inst svg {
-  color: var(--mute);
+  color: var(--on-velvet-gold);
 }
 .inst .arr {
-  margin: 0 5px;
+  margin: 0 7px;
   vertical-align: -2px;
-  color: var(--accent-ink);
 }
+/* the six sections are the six keys under the fingers of a sax: a pearl in each brass cup, the open one lit */
 .tabs {
   display: flex;
   gap: 2px;
-  padding: 4px;
+  padding: 5px;
+  border: 1px solid var(--inlay);
   border-radius: 99px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  box-shadow: var(--inset);
+  background: var(--bar);
+  box-shadow: var(--rim), var(--shadow);
 }
 .tabs button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 16px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 15px 0 5px;
   border: 0;
   border-radius: 99px;
   background: none;
   color: var(--mute);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 .tabs svg {
   flex: none;
-  width: 18px;
-  height: 18px;
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  padding: 6px;
+  border: 1.5px solid var(--inlay);
+  border-radius: 50%;
+  background: var(--surface-lo);
 }
 .tabs button[aria-current='page'] {
-  background: var(--seg-on);
   color: var(--ink);
-  box-shadow: var(--rim), var(--seg-shadow);
+  font-weight: 700;
 }
 .tabs button[aria-current='page'] svg {
-  color: var(--accent-ink);
-  filter: drop-shadow(0 0 6px var(--ring));
+  border: 2.5px solid transparent;
+  padding: 5px;
+  background:
+    var(--pearl) padding-box,
+    var(--brass-ring) border-box;
+  box-shadow: 0 2px 5px -1px rgba(0, 0, 0, 0.5);
+  color: var(--on-pearl);
 }
 @media (min-width: 761px) {
   .appbar {
@@ -427,7 +622,7 @@ h2 {
 @media (min-width: 761px) and (max-width: 1099px) {
   .tabs button {
     flex: 1 1 auto;
-    padding: 0 8px;
+    padding: 0 8px 0 4px;
   }
 }
 @media (min-width: 1100px) {
@@ -441,7 +636,8 @@ h2 {
 }
 @media (min-width: 1100px) and (max-width: 1279px) {
   .tabs button {
-    padding: 0 11px;
+    gap: 7px;
+    padding: 0 10px 0 4px;
   }
 }
 @media (min-width: 1000px) {
@@ -456,96 +652,101 @@ h2 {
     }
   }
 }
+
 @media (max-width: 760px) {
   .appbar {
     padding: 12px 0 14px;
   }
   .ttl {
-    font-size: 19px;
+    font-size: 23px;
   }
   .inst {
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 13px;
+    min-height: 44px;
+    padding: 0 11px 0 13px;
+    font-size: 14px;
   }
   .tabs {
     position: fixed;
     z-index: 30;
-    left: 12px;
-    right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    padding: 6px;
-    border-radius: 24px;
-    background: var(--bar);
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
-    backdrop-filter: blur(24px) saturate(1.6);
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 5px 4px 4px;
+    border-radius: 22px;
+    background: var(--solid);
     box-shadow: var(--rim), var(--shadow-lg);
-  }
-  .tabs button {
-    flex: 1;
-    flex-direction: column;
-    gap: 3px;
-    min-height: 54px;
-    padding: 0 4px;
-    border-radius: 18px;
-    font-size: 11px;
-  }
-  .tabs svg {
-    width: 22px;
-    height: 22px;
-    padding: 3px 14px;
-    box-sizing: content-box;
-    border-radius: 99px;
-  }
-  .tabs button[aria-current='page'] {
-    background: none;
-    box-shadow: none;
-  }
-  .tabs button[aria-current='page'] svg {
-    background: var(--accent-soft);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
-    filter: none;
-  }
-  /* scrolling down hides the tab bar; the transport drops into its place */
-  .tabs {
     transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  /* the rod that joins the keys runs behind the cups */
+  .tabs::before {
+    content: '';
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 21px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--brass);
+    opacity: 0.62;
+  }
+  .tabs button {
+    position: relative;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 0;
+    border-radius: 16px;
+    font-size: 10.5px;
+    letter-spacing: -0.005em;
+  }
+  .tabs svg {
+    width: 18px;
+    height: 18px;
+    padding: 7px;
+  }
+  .tabs button[aria-current='page'] svg {
+    padding: 6px;
+  }
+  /* scrolling down hides the tab bar; the transport drops into its place */
   .bars-off .tabs {
     transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom)));
   }
   body {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+}
+/* 360–400 px: a touch smaller so the longest label ("Accordatore") keeps a margin inside its button */
+@media (max-width: 400px) {
+  .tabs {
+    left: 8px;
+    right: 8px;
+    gap: 1px;
+  }
+  .tabs button {
+    font-size: 10px;
+    letter-spacing: -0.015em;
   }
 }
 
 /* ---------- shared controls ---------- */
-.lab {
+/* the small headings: the slanted hand of "dolce", "a tempo", "espressivo" */
+.lab,
+.sh,
+.grp h3 {
   display: block;
-  margin: 0 0 8px 2px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-/* a short brass rule before every section label, like a cue mark on a part */
-.lab::before,
-.sh::before,
-.grp h3::before {
-  content: '';
-  display: inline-block;
-  width: 10px;
-  height: 2px;
-  margin: 0 7px 0 0;
-  border-radius: 2px;
-  background: var(--brass);
-  vertical-align: 0.3em;
+  margin: 0 0 9px 1px;
+  font: italic 500 17px/1.25 var(--display);
+  color: var(--accent-ink);
 }
 .lab .sub,
-.lab span {
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
+.lab span,
+.sh span {
+  display: inline-block;
+  margin-left: 5px;
+  font: 500 13px/1.3 var(--text);
+  color: var(--mute);
 }
 .row {
   display: flex;
@@ -555,27 +756,34 @@ h2 {
 }
 .seg {
   display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 14px;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
   background: var(--surface-2);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
 .seg button {
   flex: 1;
   min-height: 40px;
-  padding: 0 10px;
+  padding: 0 6px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: none;
   color: var(--mute);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+/* in the settings the longer words get more room */
+.sheet .seg button {
+  flex: 1 1 auto;
 }
 .seg button[aria-pressed='true'] {
-  background: var(--seg-on);
-  color: var(--ink);
-  box-shadow: var(--rim), var(--seg-shadow);
+  background: var(--sel);
+  color: var(--onsel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 5px -1px rgba(0, 0, 0, 0.45);
+  font-weight: 700;
 }
 select,
 input[type='text'],
@@ -585,9 +793,9 @@ input:not([type]) {
   min-height: 50px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface-2);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -604,10 +812,9 @@ input:focus {
   outline: 2px solid transparent;
   outline-offset: 1px;
   border-color: var(--accent);
-  background: var(--surface);
   box-shadow:
-    0 0 0 4px var(--accent-soft),
-    0 8px 24px -12px var(--ring);
+    var(--well),
+    0 0 0 4px var(--accent-soft);
 }
 select {
   appearance: none;
@@ -631,37 +838,41 @@ input::placeholder {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 38px;
+  gap: 7px;
+  min-height: 44px;
   padding: 0 15px;
-  border: 1px solid transparent;
-  border-radius: 99px;
-  background: var(--surface-2);
-  font-size: 14px;
-  font-weight: 650;
+  border: 0;
+  border-radius: 11px;
+  background: var(--tile);
+  box-shadow: var(--tile-lip);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
   white-space: nowrap;
 }
-.chip.on {
+.chip.on,
+.chip[aria-pressed='true'] {
   background: var(--sel);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
   color: var(--onsel);
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
 }
 .chip .v {
   font-weight: 500;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 .ibtn {
   flex: none;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--surface-2);
-  box-shadow: var(--rim), var(--key-edge);
+  background: var(--tile);
+  box-shadow: var(--tile-lip);
+  color: var(--ink);
 }
-/* polished brass: a lit top edge, a darker lip, a warm glow under it */
+/* a brass plate with engraved words */
 .prim {
   position: relative;
   display: inline-flex;
@@ -671,58 +882,68 @@ input::placeholder {
   min-height: 48px;
   padding: 0 22px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 11px;
   background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 2px 0 #7a5423,
+    0 8px 16px -8px rgba(0, 0, 0, 0.6);
   color: var(--onaccent);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
-  box-shadow: var(--brass-hi), var(--glowsh);
+  font: 700 16px/1.1 var(--display);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
 }
+/* play: a pearl set in a brass cup, like the keys of a sax */
 .pbtn {
   position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 0;
+  width: 50px;
+  height: 50px;
+  border: 4px solid transparent;
   border-radius: 50%;
-  background: var(--brass);
-  color: var(--onaccent);
-  box-shadow: var(--brass-hi), var(--glowsh);
+  background:
+    var(--pearl) padding-box,
+    var(--brass-ring) border-box;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 5px 12px -3px rgba(0, 0, 0, 0.6);
+  color: var(--on-pearl);
 }
-/* the big play keys look like a sax key cup: a pearl inside a brass ring */
+/* the pearl is slightly hollow: a shade under the rim, a light at the bottom */
 .pbtn::before {
   content: '';
   position: absolute;
-  inset: 4px;
+  inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 2px 4px rgba(70, 40, 20, 0.45),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.9);
   pointer-events: none;
 }
 .pbtn svg {
   position: relative;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.3));
 }
 .pbtn.xl {
-  width: 76px;
-  height: 76px;
+  width: 82px;
+  height: 82px;
+  border-width: 6px;
 }
 .pbtn.xl::before {
-  inset: 6px;
+  box-shadow:
+    inset 0 3px 7px rgba(70, 40, 20, 0.45),
+    inset 0 -3px 5px rgba(255, 255, 255, 0.9);
 }
 .pbtn.xl svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
 }
 .hscroll {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 2px 28px 2px 2px;
+  padding: 2px 28px 6px 2px;
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
@@ -732,7 +953,6 @@ input::placeholder {
 /* with a mouse, a thin scrollbar shows there is more to the side (the wheel scrolls it too) */
 @media (hover: hover) and (pointer: fine) {
   .hscroll {
-    padding-bottom: 6px;
     scrollbar-width: thin;
     scrollbar-color: var(--surface-3) transparent;
   }
@@ -762,14 +982,21 @@ input::placeholder {
 .sw {
   position: relative;
   flex: none;
-  width: 50px;
+  width: 52px;
   height: 30px;
   border: 0;
   border-radius: 99px;
   background: var(--surface-3);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
-.sw::after {
+.sw::before {
+  /* the finger may land a little outside */
+  content: '';
+  position: absolute;
+  inset: -7px -2px;
+}
+.sw::after,
+.sw:active::after {
   content: '';
   position: absolute;
   top: 3px;
@@ -777,20 +1004,18 @@ input::placeholder {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #ffffff, #ece8e1);
+  background: var(--pearl);
   box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+    0 0 0 1px rgba(90, 60, 20, 0.35),
+    0 2px 5px rgba(0, 0, 0, 0.45);
   transition: transform 0.26s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .sw[aria-checked='true'] {
   background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 4px 14px -6px var(--ring);
+  box-shadow: var(--brass-hi);
 }
 .sw[aria-checked='true']::after {
-  transform: translateX(20px);
+  transform: translateX(22px);
 }
 .sw:active {
   transform: none;
@@ -803,7 +1028,7 @@ input::placeholder {
   font-size: 15px;
   font-weight: 600;
 }
-/* sliders: a recessed groove filled with brass up to a polished knob (--p is set by the app) */
+/* sliders: a groove filled with brass up to a pearl knob (--p is set by the app) */
 input[type='range'] {
   --p: 50%;
   width: 100%;
@@ -818,99 +1043,183 @@ input[type='range']::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 99px;
   background:
-    linear-gradient(90deg, #f8c977, var(--accent)) 0 / var(--p) 100% no-repeat,
+    var(--brass) 0 / var(--p) 100% no-repeat,
     var(--surface-3);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
 input[type='range']::-moz-range-track {
   height: 8px;
   border-radius: 99px;
   background: var(--surface-3);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
 input[type='range']::-moz-range-progress {
   height: 8px;
   border-radius: 99px;
-  background: linear-gradient(90deg, #f8c977, var(--accent));
+  background: var(--brass);
 }
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 24px;
-  height: 24px;
-  margin-top: -8px;
-  border: 0;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 3.5px solid transparent;
   border-radius: 50%;
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 0 0 5px var(--accent-soft),
-    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  background:
+    var(--pearl) padding-box,
+    var(--brass-ring) border-box;
+  box-shadow: 0 3px 8px -1px rgba(0, 0, 0, 0.6);
   transition: box-shadow 0.18s;
 }
 input[type='range']::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border: 0;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 3.5px solid transparent;
   border-radius: 50%;
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 0 0 5px var(--accent-soft),
-    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  background:
+    var(--pearl) padding-box,
+    var(--brass-ring) border-box;
+  box-shadow: 0 3px 8px -1px rgba(0, 0, 0, 0.6);
 }
 input[type='range']:active::-webkit-slider-thumb {
   box-shadow:
-    var(--brass-hi),
-    0 0 0 9px var(--accent-soft),
-    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+    0 0 0 8px var(--accent-soft),
+    0 3px 8px -1px rgba(0, 0, 0, 0.6);
 }
 input[type='range']:focus {
   outline: 2px solid transparent;
+  box-shadow: none;
 }
 input[type='range']:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+/* read by screen readers, not shown */
+.srtxt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the keys: ivory for the seven notes, ebony for sharps and flats, lacquer for the rest ---------- */
+.kb button,
+.rootsel button,
+.sigs button,
+.dia button {
+  border: 0;
+  border-radius: 9px;
+  background: var(--tile);
+  box-shadow: var(--tile-lip);
+  color: var(--ink);
+}
+.kb .roots button,
+.dia button,
+.rootsel button[data-r$=',0'] {
+  border-radius: 4px 4px 9px 9px;
+  background: var(--ivory);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    var(--ivory-lip);
+  color: var(--on-ivory);
+}
+.kb button.acc,
+.rootsel button:not([data-r$=',0']) {
+  border-radius: 4px 4px 9px 9px;
+  background: var(--ebony);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -5px 6px -4px rgba(255, 255, 255, 0.12),
+    var(--ebony-lip);
+  color: var(--on-ebony);
+}
+.kb button:active,
+.rootsel button:active,
+.sigs button:active,
+.dia button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+/* a chosen key stays down, and turns to brass */
+.rootsel button[aria-pressed='true'],
+.kb button.acc[aria-pressed='true'],
+.dia button.now {
+  transform: translateY(2px);
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 6px 16px -8px var(--ring);
+  color: var(--onaccent);
+}
+.sigs button[aria-pressed='true'] {
+  transform: translateY(2px);
+  background: var(--sel);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  color: var(--onsel);
+}
 
 /* ---------- chords: editor ---------- */
 .edhead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.edhead {
-  flex-wrap: wrap;
-  row-gap: 4px;
+  gap: 4px 8px;
+  margin-bottom: 9px;
 }
 .edhead .lab {
-  margin: 0 0 0 2px;
+  margin: 0 0 0 1px;
   white-space: nowrap;
 }
-.edhead .tools {
-  margin-left: auto;
-}
+/* the editor tools: 44 px each, side by side; the row reaches into the panel's padding so it stays on the
+   label's line on a phone */
 .tools {
   display: flex;
   align-items: center;
-  gap: 2px;
+  margin: 0 -12px 0 auto;
 }
 .tbtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 10px;
   background: none;
   color: var(--mute);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
   list-style: none;
   cursor: pointer;
+}
+.tools .tbtn {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+}
+.tools .tbtn span {
+  display: none;
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .tools .tbtn span {
+    display: inline;
+  }
+  .tools .tbtn {
+    width: auto;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 340px) {
+  .edhead .lab {
+    font-size: 15px;
+  }
 }
 .tbtn.add {
   color: var(--accent-ink);
@@ -925,16 +1234,17 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   background: var(--surface-2);
   color: var(--ink);
 }
+/* the ⋯ menu: every item on one line, as wide as the longest one */
 .pop {
   position: absolute;
   z-index: 40;
   top: calc(100% + 6px);
   right: 0;
   display: grid;
-  min-width: 210px;
+  min-width: 236px;
   padding: 6px;
-  border: 1px solid var(--line-2);
-  border-radius: 18px;
+  border: 1px solid var(--inlay);
+  border-radius: 14px;
   background: var(--solid);
   box-shadow: var(--rim), var(--shadow-lg);
 }
@@ -945,84 +1255,107 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   background: none;
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 14.5px;
+  font-weight: 600;
   text-align: left;
 }
-.pop svg {
-  color: var(--mute);
+.pop > button {
+  white-space: nowrap;
 }
+.pop svg {
+  color: var(--accent-ink);
+}
+.pop .prow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 0 4px 0 12px;
+}
+.pop .plab {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.pop .prow button {
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 10px;
+  background: var(--tile);
+  box-shadow: var(--tile-lip);
+  font: 700 16px/1 var(--display);
+}
+.pop .psep {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--line);
+}
+/* the chords are written by hand here, and come back transposed on the sheet */
 .inp {
   position: relative;
 }
-.inp textarea {
-  display: block;
+.inp textarea,
+#key {
   width: 100%;
-  min-height: 64px;
-  max-height: 168px;
-  padding: 16px 58px 16px 20px;
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: 13px;
   background: var(--surface-2);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
   color: var(--ink);
   caret-color: var(--accent);
-  font: inherit;
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 30px;
-  letter-spacing: -0.02em;
+  font: 400 26px/34px var(--hand);
+}
+.inp textarea {
+  display: block;
+  min-height: 66px;
+  max-height: 172px;
+  padding: 15px 58px 15px 18px;
   resize: none;
   field-sizing: content;
   transition:
     border-color 0.15s,
-    box-shadow 0.15s,
-    background-color 0.15s;
+    box-shadow 0.15s;
 }
-.inp textarea::placeholder {
+.inp textarea:focus,
+#key:focus {
+  border-color: var(--accent);
+}
+.inp textarea::placeholder,
+#key::placeholder {
   color: var(--mute);
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 22px;
 }
 .inp .ibtn {
   position: absolute;
-  top: 10px;
+  top: 11px;
   right: 10px;
-  width: 44px;
-  height: 44px;
-  background: var(--surface-3);
+  background: none;
+  box-shadow: none;
   color: var(--mute);
 }
 .kb {
   display: grid;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 9px;
+  margin-top: 14px;
 }
 .kb .roots {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
 }
-/* keycaps: a lit top, a darker lip, and they sink a pixel when pressed */
 .kb button {
   min-height: 46px;
   padding: 0 4px;
-  border: 0;
-  border-radius: 13px;
-  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
-  box-shadow: var(--rim), var(--key-edge);
   font-size: 16px;
-  font-weight: 800;
-}
-.kb button:active {
-  transform: translateY(1px) scale(0.97);
-  box-shadow: var(--inset);
+  font-weight: 600;
 }
 .kb .roots button {
-  font-size: 16.5px;
-  letter-spacing: -0.01em;
+  min-height: 56px;
+  padding-top: 14px;
+  font: 700 17px/1 var(--display);
 }
 /* chord qualities: two rows that scroll sideways, so the cut-off edge of both rows shows there are more */
 .kb .q {
@@ -1030,16 +1363,13 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   grid-auto-flow: column;
   grid-template-rows: repeat(2, 46px);
   grid-auto-columns: max-content;
+  gap: 8px 6px;
   padding-left: 0;
 }
 .kb .q button {
   min-width: 56px;
-  padding: 0 12px;
-  font-size: 15px;
-  font-weight: 700;
-}
-.kb .q button.sym {
-  color: var(--mute);
+  padding: 0 13px;
+  font: 600 15.5px/1 var(--display);
 }
 .kb .act {
   display: flex;
@@ -1050,27 +1380,22 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 14.5px;
+}
+/* the space bar is the long one */
+.kb .act button[data-a='sp'] {
+  flex-grow: 1.5;
 }
 .kb .act button.acc {
   flex: 0 0 52px;
-  font-size: 22px;
-}
-.kb button.acc[aria-pressed='true'] {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  font: 500 26px/1 var(--display);
 }
 .lib-row {
   display: grid;
-  gap: 8px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  gap: 9px;
 }
 .lib-row > .lab {
-  margin: 8px 0 0 2px;
+  margin: 10px 0 0 1px;
 }
 .lrh {
   display: flex;
@@ -1079,7 +1404,7 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   gap: 8px;
 }
 .lrh .lab {
-  margin: 0 0 0 2px;
+  margin: 0 0 0 1px;
 }
 .lrh .tbtn {
   margin-right: -6px;
@@ -1089,36 +1414,79 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
     display: none;
   }
 }
-/* a long song name ends in "…" and the × to delete it always stays in view */
+/* the songs are slips of paper with the title written on them. A long name ends in "…" and the × to delete it
+   always stays in view */
 .chip.song {
-  gap: 2px;
-  max-width: min(260px, 82vw);
-  padding: 0 5px 0 0;
+  gap: 0;
+  max-width: min(270px, 82vw);
+  padding: 0 4px 0 0;
+  border-radius: 4px 9px 9px 4px;
+  background: var(--slip);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 7px 12px -8px rgba(0, 0, 0, 0.6);
+  color: var(--sheet-ink);
 }
 .chip.song .sname {
   overflow: hidden;
+  min-height: 44px;
+  padding: 0 4px 0 15px;
+  border: 0;
+  background: none;
+  font: 400 19px/1.2 var(--hand);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .chip.song .x {
   flex: none;
-}
-.chip.song .sname {
-  min-height: 36px;
-  padding: 0 6px 0 15px;
-  border: 0;
-  background: none;
-  font-weight: 700;
-}
-.chip.song .x {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: none;
+  color: #75634c;
+}
+/* the song on screen */
+.chip.song.cur {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 7px 14px -8px rgba(0, 0, 0, 0.6);
+}
+/* chosen for a set list */
+.chip.song.on {
+  background: var(--sel);
+  color: var(--onsel);
+}
+.chip.song.on .x {
+  color: inherit;
+  opacity: 0.7;
+}
+#pre .chip {
+  font: 400 18.5px/1.2 var(--hand);
+}
+.chip.ghost {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
   color: var(--mute);
+}
+/* "+ Add a song" to the open list: a chip that opens the system list (16 px, or iOS zooms in) */
+select.chip.addsel {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+  padding: 0 36px 0 15px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background-color: transparent;
+  background-position:
+    calc(100% - 20px) 19px,
+    calc(100% - 14px) 19px;
+  color: var(--mute);
+  font-size: 16px;
+  font-weight: 600;
 }
 .none {
   margin-left: 2px;
@@ -1131,7 +1499,6 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 }
 .savebox input {
   min-height: 46px;
-  font-size: 15px;
 }
 .savebox .prim {
   min-height: 46px;
@@ -1144,41 +1511,39 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   top: 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 16px;
-  padding: 7px;
-  border-radius: 22px;
+  padding: 7px 9px;
   background: var(--bar);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
-  box-shadow: var(--rim), var(--shadow-lg);
+  box-shadow:
+    var(--rim),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 24px -12px rgba(0, 0, 0, 0.8);
 }
 .transport .hscroll {
   flex: 1;
   align-items: center;
   gap: 2px;
+  padding-bottom: 2px;
 }
 .transport .hscroll button {
   min-height: 40px;
   padding: 0 11px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 9px;
   background: none;
-  font-size: 16px;
-  font-weight: 800;
+  font: 700 17px/1 var(--display);
   letter-spacing: -0.01em;
 }
 /* chord suffixes in the mini-player: at least 11 px */
 .transport .hscroll button sup {
-  font-size: 11px;
+  font-size: 11.5px;
   vertical-align: 0.6em;
 }
 .transport .hscroll button.now {
   background: var(--brass);
+  box-shadow: var(--brass-hi);
   color: var(--onaccent);
-  box-shadow:
-    var(--brass-hi),
-    0 6px 16px -8px var(--ring);
 }
 .transport .hscroll .bar {
   flex: none;
@@ -1186,118 +1551,178 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   height: 24px;
   margin: 0 5px;
   border-radius: 2px;
-  background: var(--line-2);
+  background: var(--inlay);
 }
 .transport .hscroll .bar.rs {
-  box-shadow: 4px 0 0 0 var(--mute);
+  box-shadow: 4px 0 0 0 var(--accent);
 }
 .transport .hscroll .bar.re {
-  box-shadow: -4px 0 0 0 var(--mute);
+  box-shadow: -4px 0 0 0 var(--accent);
 }
 .transport .hscroll .mark {
   padding: 0 5px;
-  font-size: 14px;
-  font-weight: 800;
+  font: 700 15px/1 var(--display);
   color: var(--mute);
+}
+.transport .hscroll button.sect {
+  padding: 0 9px;
+  color: var(--accent-ink);
+  font: italic 500 16px/1 var(--display);
+}
+/* practising a part: the chosen chords lit, a × to go back to the whole chart */
+.transport .hscroll .partx {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  padding: 0 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 600 13px/1 var(--text);
+}
+.transport.haspart .hscroll .partx {
+  display: inline-flex;
+}
+.transport.pick .hscroll button[data-t] {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: -4px;
+}
+.transport .hscroll button.inpart:not(.now) {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 .tempo {
   flex: none;
   display: flex;
   align-items: center;
-  padding: 3px;
-  border-radius: 14px;
+  padding: 0 3px;
+  border-radius: 12px;
   background: var(--surface-2);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
+/* the small − / + keep their look; an invisible margin makes them 44 × 44 to the finger */
 .tempo button {
+  position: relative;
   width: 32px;
-  height: 36px;
+  height: 44px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   background: none;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 500;
   color: var(--mute);
 }
+.tempo button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  margin-left: -22px;
+}
 .tempo b {
-  min-width: 44px;
+  min-width: 46px;
   text-align: center;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+  font: 700 18px/1 var(--display);
 }
 .tempo b small {
   display: block;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  margin-top: 1px;
+  font: 600 10.5px/1.1 var(--text);
+  letter-spacing: 0.06em;
   color: var(--mute);
 }
 .loop {
   margin-left: auto;
-  width: 40px;
-  height: 40px;
   color: var(--mute);
 }
 .loop[aria-pressed='true'] {
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--inlay);
   color: var(--accent-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 @media (max-width: 760px) {
   #v-accordi {
-    padding-bottom: 70px;
+    padding-bottom: 66px;
   }
   .transport {
     position: fixed;
     top: auto;
-    left: 12px;
-    right: 12px;
-    bottom: calc(84px + env(safe-area-inset-bottom));
+    left: 10px;
+    right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    gap: 7px;
     margin: 0;
-    padding: 6px;
+    padding: 5px;
     border-radius: 22px;
-    border: 1px solid var(--line);
+    background: var(--solid);
     transition: bottom 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .bars-off .transport {
     bottom: calc(10px + env(safe-area-inset-bottom));
   }
   .transport .pbtn {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
   }
   .tempo {
     order: 3;
   }
-  .tempo button {
-    width: 26px;
+  .transport .tempo {
+    padding: 0 2px;
   }
-  .tempo b {
-    min-width: 38px;
-    font-size: 14px;
+  .transport .tempo button {
+    width: 24px;
+  }
+  .transport .tempo b {
+    min-width: 36px;
+    font-size: 16px;
   }
   .loop {
     order: 4;
     margin-left: 0;
-    width: 44px;
-    height: 44px;
   }
   .transport .hscroll button {
     padding: 0 9px;
-    font-size: 15px;
+    font-size: 16px;
+  }
+}
+/* under 360 px: icons only in the tab bar (each button keeps its name for screen readers),
+   and the transport keeps one row by leaving the tempo to the Metronome tab */
+@media (max-width: 359px) {
+  .tabs {
+    left: 6px;
+    right: 6px;
+  }
+  .tabs .tl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tabs button {
+    min-height: 46px;
+  }
+  .tabs::before {
+    top: 27px;
+  }
+  .transport {
+    left: 6px;
+    right: 6px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .transport .tempo {
+    display: none;
   }
 }
 
 /* ---------- chords: layout ---------- */
 /* songs and examples are their own panel: under the editor on a phone, and on a large screen in the
    sticky side column, so the space under the editor is never empty */
-.library .lib-row {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
 @media (min-width: 1000px) {
   .cols {
     display: grid;
@@ -1310,30 +1735,39 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
     top: 12px;
     display: grid;
     gap: 16px;
-    max-height: calc(100vh - 24px);
+    max-height: calc(100vh - 12px);
     overflow: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    /* a list longer than the window goes on under a soft edge, not a cut */
+    padding-bottom: 26px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+  }
+  .side::-webkit-scrollbar {
+    display: none;
   }
   .side > .panel {
     margin-bottom: 0;
   }
 }
-.tools .tbtn span {
+/* phone: the songs are one touch away from the keypad */
+.edfoot {
   display: none;
 }
-.tools .tbtn {
-  justify-content: center;
-  width: 38px;
-  padding: 0;
-}
-@media (min-width: 761px) and (max-width: 999px) {
-  .tools .tbtn span {
-    display: inline;
+@media (max-width: 999px) {
+  .edfoot {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
   }
-  .tools .tbtn {
-    width: auto;
-    padding: 0 10px;
+  .edfoot .chip {
+    flex: 1;
+    justify-content: center;
+  }
+  .library {
+    margin-top: 16px;
+    scroll-margin-top: 14px;
   }
 }
 
@@ -1345,157 +1779,199 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   gap: 16px;
   align-items: start;
 }
+/* the name of a part of the tune, on the velvet between the plates */
+.grid > .sect {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 4px -2px;
+  font: italic 500 21px/1.2 var(--display);
+  color: var(--on-velvet-gold);
+}
+.grid > .sect::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0.5;
+}
+.grid > .sect:first-child {
+  margin-top: 0;
+}
 .card {
   position: relative;
-  padding: 22px 22px 18px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 22px 20px;
+  outline: 1px solid var(--inlay-2);
+  outline-offset: -7px;
   scroll-margin-top: 92px;
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    transform 0.25s;
 }
-/* the card that is sounding: brass edge, warm glow, and a brass rule across its top */
+/* the light of the room on the lacquer */
+.card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto 0;
+  height: 210px;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--surface-hi) 60%, #fff 12%) 0,
+    transparent 38%,
+    transparent 52%,
+    color-mix(in srgb, var(--surface-hi) 80%, #fff 5%) 60%,
+    transparent 74%
+  );
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
+/* the chord that is sounding: its inlay turns to bright brass and its name to gold */
 .card.now {
   border-color: var(--accent);
+  outline-color: var(--inlay);
   box-shadow:
     var(--rim),
     0 0 0 1px var(--accent),
-    0 18px 44px -18px var(--ring);
-}
-.card.now::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 28px;
-  right: 28px;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--brass);
-  box-shadow: 0 2px 12px var(--ring);
-}
-.card.now .to {
-  color: var(--accent-ink);
+    0 20px 46px -16px var(--ring);
 }
 .hd {
   display: flex;
   align-items: flex-start;
   gap: 12px;
 }
+.card .hd > div {
+  flex: 1;
+  container-type: inline-size;
+}
 .orig {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 3px 11px;
-  border-radius: 99px;
-  background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 12px;
-  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--mute);
 }
 .to {
-  font-size: clamp(40px, 4.2vw, 50px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font: 700 46px/1.04 var(--display);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
   transition: color 0.25s;
 }
+@supports (font-size: 1cqw) {
+  /* a long name (Sol♯m7♭5) takes the width it finds; --l is how many letters it is wide, set by the app */
+  .card .hd .to {
+    font-size: clamp(30px, calc(150cqw / var(--l, 5)), 54px);
+  }
+}
+.card > .to {
+  white-space: normal;
+}
+.card.now .to {
+  color: var(--accent-ink);
+}
+.to.err {
+  color: var(--danger);
+}
 .cs sup {
-  margin-left: 0.03em;
-  font-size: 0.52em;
-  font-weight: 750;
+  margin-left: 0.04em;
+  font-size: 0.54em;
+  font-weight: 600;
   line-height: 0;
-  letter-spacing: -0.01em;
-  vertical-align: 0.82em;
+  letter-spacing: 0;
+  vertical-align: 0.72em;
 }
 .kind {
-  margin-top: 6px;
-  font-size: 14px;
+  margin-top: 5px;
+  font: italic 500 17px/1.3 var(--display);
   color: var(--mute);
 }
 .hd .ibtn {
-  margin-left: auto;
   width: 48px;
   height: 48px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 3.5px solid transparent;
+  background:
+    var(--pearl) padding-box,
+    var(--brass-ring) border-box;
+  box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.6);
+  color: var(--on-pearl);
 }
-/* the staff sits on a sheet of manuscript paper set into the card */
+/* the staff is a strip of manuscript paper */
 svg.staff {
+  --staff: #1f1914;
+  --hi: #a4500a;
   display: block;
   width: 100%;
   height: auto;
   max-height: 150px;
   margin: 16px 0 12px;
   padding: 8px 6px;
-  border-radius: 18px;
-  background: radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in srgb, var(--surface-3) 45%, transparent),
-      transparent 70%
-    ),
-    var(--surface-2);
-  box-shadow: var(--inset);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 60, 20, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 9px 16px -12px rgba(0, 0, 0, 0.7);
 }
 .rng {
-  margin: -6px 0 12px;
-  font-size: 12px;
-  font-weight: 600;
+  margin: -4px 0 12px;
+  font-size: 12.5px;
   text-align: center;
   color: var(--mute);
 }
+/* the notes, engraved on one strip with a thin rule between them; the root is a brass inlay */
 .tones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
-  gap: 6px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--surface-2);
+  box-shadow: var(--well);
 }
 .tone {
-  padding: 9px 4px 8px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  box-shadow: var(--rim);
+  padding: 10px 4px 9px;
+  box-shadow:
+    1px 0 0 var(--line),
+    0 1px 0 var(--line);
   text-align: center;
 }
 .tone b {
   display: block;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
+  font: 700 20px/1.15 var(--display);
+  letter-spacing: -0.01em;
 }
 .tone span {
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--mute);
 }
-.tone.r {
-  background: linear-gradient(180deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 40%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+.tone.r,
+.tone.now {
+  background: var(--brass);
+  box-shadow: var(--brass-hi);
+  color: var(--onaccent);
 }
-.tone.r b,
-.tone.r span {
-  color: var(--accent-ink);
+.tone.r span,
+.tone.now span {
+  color: #4a3010;
 }
 .scales {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  margin-top: 20px;
 }
 .sh {
-  margin: 0 0 4px 2px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-bottom: 7px;
 }
-.sh span {
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-}
+/* a sample of what the lines below do: chord notes in gold, underlined */
 .sh i {
-  font-style: normal;
-  font-weight: 800;
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid;
+  font: 700 14px/1.2 var(--display);
   color: var(--accent-ink);
 }
 /* said once, on the first chord */
@@ -1503,44 +1979,38 @@ svg.staff {
   display: none;
 }
 .sc {
-  padding: 9px 2px 10px;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 1px 11px;
+  border-top: 1px solid var(--line);
 }
-.sc:last-child,
-.sc:has(+ details) {
-  border-bottom: 0;
+.sh + .sc,
+h3 + .sc {
+  border-top-color: var(--inlay-2);
 }
 .sc b {
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--mute);
 }
 .sc div {
-  margin-top: 2px;
-  font-size: 15.5px;
-  font-weight: 650;
+  margin-top: 3px;
+  font: 500 16.5px/1.45 var(--display);
   word-spacing: 1px;
 }
 .sc div i {
   font-style: normal;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent-ink);
-  text-decoration: underline 2px;
+  text-decoration: underline 1.5px;
   text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-color: var(--inlay);
 }
 .tag {
-  margin-left: 7px;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  margin-left: 8px;
+  font: italic 500 14px/1 var(--display);
   color: var(--accent-ink);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  vertical-align: 1px;
+}
+.tag::before {
+  content: '— ';
 }
 .card details > summary,
 .neck > summary {
@@ -1549,18 +2019,21 @@ svg.staff {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 42px;
-  margin-top: 8px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  box-shadow: var(--rim);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--mute);
+  min-height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--tile);
+  box-shadow: var(--tile-lip);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
 }
 .card details > summary::-webkit-details-marker {
   display: none;
+}
+.card details[open] > summary {
+  margin-bottom: 6px;
 }
 details[open] > summary .ar {
   transform: rotate(180deg);
@@ -1572,45 +2045,39 @@ details[open] > summary .ar {
   color: var(--danger);
 }
 .empty {
+  grid-column: 1 / -1;
   display: grid;
   justify-items: center;
   gap: 6px;
   padding: 44px 24px;
   text-align: center;
 }
-.empty svg {
-  color: var(--mute);
-  opacity: 0.7;
-}
 .et {
   margin-top: 6px;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font: 700 25px/1.2 var(--display);
+  letter-spacing: -0.01em;
 }
 .empty .kind {
-  max-width: 320px;
+  max-width: 330px;
   margin: 0;
+  font: 500 15.5px/1.5 var(--text);
 }
 .note {
-  margin: 14px 0 0;
-  padding: 13px 16px 13px 18px;
-  border-radius: 16px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 14px / 3px calc(100% - 28px) no-repeat,
-    var(--surface-2);
-  font-size: 13px;
-  line-height: 1.55;
+  margin: 18px 0 0;
+  padding: 1px 0 1px 15px;
+  border-left: 2px solid var(--inlay);
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--mute);
 }
 
 /* ---------- chord diagrams ---------- */
 .cd {
   margin: 0 0 12px;
-  padding: 12px 10px 8px;
-  border-radius: 18px;
+  padding: 12px 10px 9px;
+  border-radius: 11px;
   background: var(--surface-2);
-  box-shadow: var(--inset);
+  box-shadow: var(--well);
 }
 .cd svg {
   display: block;
@@ -1619,10 +2086,11 @@ details[open] > summary .ar {
   max-height: 180px;
 }
 .cd figcaption {
-  margin-top: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 500;
   text-align: center;
+  text-wrap: balance;
   color: var(--mute);
 }
 /* three shapes, each at least 126 px wide so dots and labels read well (over 10 px); a narrow card shows two
@@ -1631,19 +2099,15 @@ details[open] > summary .ar {
   display: grid;
   grid-template-columns: repeat(3, minmax(126px, 1fr));
   gap: 8px;
+  padding-right: 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
 }
 .cd.shapes .boxes::-webkit-scrollbar {
   display: none;
-}
-@media (max-width: 560px) {
-  .cd.shapes .boxes {
-    padding-right: 24px;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-  }
 }
 .cd.shapes .boxes > div {
   scroll-snap-align: start;
@@ -1652,20 +2116,15 @@ details[open] > summary .ar {
 .cd.shapes svg {
   max-height: none;
 }
-/* the position of each shape as a clear tag: open position, fret 5, fret 10 */
+/* the position of each shape under it: open position, fret 5, fret 10 */
 .cd.shapes small {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 3px 10px;
-  border-radius: 99px;
-  background: var(--surface-3);
+  display: block;
+  margin-top: 4px;
+  font: italic 500 14.5px/1.3 var(--display);
   color: var(--ink);
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1.3;
 }
 .neck > summary {
-  margin: -4px 0 12px;
+  margin: -2px 0 12px;
 }
 .neck .cd {
   margin-top: 0;
@@ -1692,23 +2151,33 @@ details[open] > summary .ar {
 .cd .dt {
   fill: var(--staff);
 }
+/* on a keyboard the dots sit on ivory and ebony, whatever the theme */
+.cd .kbd .rt {
+  fill: #a0560c;
+}
+.cd .kbd .dt {
+  fill: #2a1d16;
+}
+.cd .kbd :is(.k, .rk) {
+  fill: #fff7e8;
+}
 .cd .open {
   stroke: var(--surface-2);
   stroke-width: 1.5;
 }
+.cd :is(.k, .rk, .sn, .fn) {
+  font-family: var(--text);
+  font-weight: 700;
+}
 .cd .k {
   fill: var(--surface);
-  font:
-    800 7.5px 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    sans-serif;
 }
 .cd .rk {
-  fill: var(--onaccent);
-  font:
-    800 7.5px 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    sans-serif;
+  fill: var(--on-hi);
+}
+.cd .sn,
+.cd .fn {
+  fill: var(--mute);
 }
 .cd .board {
   fill: var(--board);
@@ -1735,20 +2204,6 @@ details[open] > summary .ar {
 .cd .inl {
   fill: var(--mute);
   opacity: 0.3;
-}
-.cd .sn {
-  fill: var(--mute);
-  font:
-    700 9px 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    sans-serif;
-}
-.cd .fn {
-  fill: var(--mute);
-  font:
-    700 8px 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    sans-serif;
 }
 /* label sizes per diagram, in drawing units, chosen so that on screen they never fall under 10 px */
 .cd .kbd .k,
@@ -1791,128 +2246,136 @@ details[open] > summary .ar {
 .keyrow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 24px;
+  gap: 28px;
   align-items: start;
   margin-top: 16px;
 }
 .keyrow > div > .muted {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
-/* the answer card: brass-tinted, with a large treble clef engraved in its corner */
+#key {
+  min-height: 62px;
+  padding: 0 18px;
+}
+/* the answer: gold leaf on plush, with a treble clef pressed into it. The corners are cut like those of an old label */
 .keyres {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 24px 24px 22px;
-  border: 1px solid var(--hero-line);
-  border-radius: 22px;
-  background: var(--hero);
+  padding: 26px 26px 24px;
+  border: 1.5px solid #c8974a;
+  border-radius: 16px;
+  background: var(--plush);
   box-shadow:
-    var(--rim),
-    0 22px 48px -26px var(--ring);
+    inset 0 0 0 4px rgba(20, 2, 8, 0.28),
+    inset 0 0 0 5px rgba(232, 190, 116, 0.45),
+    inset 0 2px 18px rgba(0, 0, 0, 0.35),
+    0 18px 34px -22px rgba(0, 0, 0, 0.8);
+  color: #fbeed6;
+  corner-shape: scoop;
 }
 .keyres::after {
   content: '\1D11E';
   position: absolute;
   z-index: -1;
-  right: -6px;
-  bottom: -58px;
+  right: 2px;
+  bottom: -52px;
   font:
     400 190px/1 'Noto Music',
     serif;
-  color: var(--accent);
-  opacity: 0.11;
+  color: #f0cd8b;
+  opacity: 0.13;
   pointer-events: none;
 }
 .kfrom {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mute);
+  font-size: 14px;
+  color: #ecc9bb;
 }
 .big {
   margin-top: 6px;
-  font-size: clamp(36px, 4.8vw, 50px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  font: 700 clamp(36px, 4.7vw, 52px) / 1.08 var(--display);
+  letter-spacing: -0.025em;
+  color: #f3d391;
 }
 .big small {
-  font-size: 15px;
-  font-weight: 650;
+  font: italic 500 18px/1.3 var(--display);
   letter-spacing: 0;
-  color: var(--mute);
+  color: #ecc9bb;
+}
+.keyres .kind {
+  margin-top: 0;
+  color: #ecc9bb;
 }
 .ksig {
   margin: 12px 0 0;
-  font-size: 14px;
-  color: var(--mute);
+  font-size: 15px;
+  color: #ecc9bb;
 }
-.ksig b,
-.kscale b {
-  color: var(--ink);
-  font-weight: 750;
+.ksig b {
+  font-weight: 700;
+  color: #fff3dd;
 }
 .h3 {
-  margin: 30px 0 4px;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin: 30px 0 5px;
+  font: 700 23px/1.2 var(--display);
+  letter-spacing: -0.01em;
 }
 .kscale {
   margin: 0;
+  font-size: 15px;
+  color: var(--mute);
+}
+.kscale b {
+  font: 600 16.5px/1.4 var(--display);
+  color: var(--ink);
+}
+.khint {
+  margin: 3px 0 0;
   font-size: 14px;
   color: var(--mute);
 }
-.khint {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--mute);
-}
+/* the seven chords of a key are seven ivory keys */
 .dia {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
+  /* seven in a row where each gets 62 px, otherwise four and three */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(clamp((100% - 36px) / 7 - 0.1px, (470px - 100%) * 999, (100% - 18px) / 4 - 0.1px), 1fr)
+  );
+  gap: 9px 6px;
   margin-top: 14px;
 }
 .dia button {
-  padding: 12px 4px 10px;
-  border: 0;
-  border-radius: 18px;
-  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
-  box-shadow: var(--rim), var(--key-edge);
+  padding: 15px 4px 13px;
   text-align: center;
 }
 .dia em {
   display: block;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 800;
-  color: var(--accent-ink);
+  font: italic 500 15px/1.2 var(--display);
+  color: #8a4c0c;
 }
 .dia b {
   display: block;
   margin-top: 2px;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.2;
+  font: 700 18px/1.25 var(--display);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .dia small {
   display: block;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
   white-space: nowrap;
-  color: var(--mute);
+  color: #6a5848;
+}
+.dia button.now :is(em, small) {
+  color: #4a3010;
 }
 @media (max-width: 760px) {
   .keyrow {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .dia {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
@@ -1921,7 +2384,7 @@ details[open] > summary .ar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .circ {
   display: grid;
@@ -2023,45 +2486,39 @@ svg.staff.sg {
   height: auto;
 }
 .cblk {
-  margin-top: 22px;
+  margin-top: 24px;
 }
-.cblk .dia {
+.cblk .lrh .lab {
+  margin-bottom: 0;
+}
+.cblk .dia,
+.cblk .tones {
   margin-top: 8px;
 }
 .cblk .tones {
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  margin-top: 8px;
-}
-.dia button.now,
-.tone.now {
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 10px 24px -10px var(--ring);
-}
-.dia button.now :is(em, b, small),
-.tone.now :is(b, span) {
-  color: #1c1206;
 }
 .csk {
-  margin: 4px 0 0 2px;
+  margin: 4px 0 0 1px;
+}
+.csk b {
+  font: 700 17px/1.4 var(--display);
 }
 #csong .muted {
-  margin: 4px 0 0 2px;
+  margin: 4px 0 0 1px;
 }
 .cacts {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .ci > .cacts {
-  margin-top: 20px;
-  padding-top: 18px;
+  margin-top: 22px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 .cacts .chip svg {
-  margin-right: 6px;
   vertical-align: -2px;
 }
 @media (max-width: 760px) {
@@ -2069,7 +2526,7 @@ svg.staff.sg {
     margin: 0 -12px;
   }
   .ckey {
-    padding: 18px 16px 16px;
+    padding: 20px 20px 18px;
   }
   .ckey > :not(.big, .staff) {
     grid-column: 1 / 3;
@@ -2079,9 +2536,6 @@ svg.staff.sg {
   }
   .ckey .staff {
     grid-row: 2;
-  }
-  .cblk .tone {
-    border-radius: 12px;
   }
   .cblk .tone b {
     font-size: clamp(13px, 4.1vw, 17px);
@@ -2117,10 +2571,7 @@ svg.staff.sg {
 /* the flat disc */
 .wflat {
   display: block;
-  font:
-    800 13px 'Plus Jakarta Sans',
-    'Tonica Accidentals',
-    sans-serif;
+  font: 700 13px var(--display);
   text-anchor: middle;
   filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.32));
   user-select: none;
@@ -2133,43 +2584,42 @@ svg.staff.sg {
   stroke-dashoffset: 0.05;
   opacity: 0.75;
 }
-.wk {
+.wflat .wk {
   fill: url(#wfk);
   stroke: url(#wfk);
   stroke-width: 3;
   stroke-linejoin: round;
   transition: opacity 0.15s;
 }
-.wk.on {
+.wflat .wk.on {
   fill: url(#wfl);
   stroke: url(#wfl);
 }
-.wk.on:not(.tonic) {
-  opacity: 0.84;
+.wflat .wk.on:not(.tonic) {
+  opacity: 0.86;
 }
-.wk.now {
-  fill: #ffe2a3;
-  stroke: #ffe2a3;
+.wflat .wk.now {
+  fill: #ffe9b8;
+  stroke: #ffe9b8;
   opacity: 1;
 }
-.wk.dn {
+.wflat .wk.dn {
   opacity: 0.6;
 }
 .wt text {
-  fill: #ece7dc;
+  fill: #f3e8d2;
   dominant-baseline: central;
 }
 .wt.two text:first-child {
   transform: translateY(-4px);
 }
 .wt .wo {
-  font-size: 6.6px;
-  font-weight: 700;
-  fill: #a7a297;
+  font: 600 6.8px var(--text);
+  fill: #bfae97;
   transform: translateY(6px);
 }
 .wt.in text {
-  font-size: 8.8px;
+  font-size: 8.6px;
 }
 .wt.on text {
   fill: #24160a;
@@ -2177,10 +2627,11 @@ svg.staff.sg {
 .wt.on .wo {
   fill: #4b3111;
 }
+/* the chords of the song: small pearl dots, like those on a fingerboard */
 .wled {
   fill: none;
-  stroke: #ffb13d;
-  stroke-width: 1.5;
+  stroke: #fbf3e6;
+  stroke-width: 2.6;
   stroke-linecap: round;
   transform: translateY(11.6px);
   opacity: 0;
@@ -2192,10 +2643,10 @@ svg.staff.sg {
   opacity: 1;
 }
 .wt.on .wled {
-  stroke: #7a3d06;
+  stroke: #6b3207;
 }
 .wbar {
-  stroke: #f2c56d;
+  stroke: #f2d08a;
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -2209,60 +2660,44 @@ svg.staff.sg {
   font-size: 9px;
 }
 .whub text {
-  fill: var(--disp-ink);
+  fill: #261810;
   dominant-baseline: central;
 }
 .whub .hk {
-  font-size: 5.2px;
-  text-transform: uppercase;
+  font: italic 500 6.4px var(--display);
 }
 .whub .hs {
-  font-size: 20px;
+  font-size: 19px;
 }
 
 /* ---------- scales ---------- */
+/* the twelve notes as on a keyboard: ivory and ebony */
 .rootsel {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 6px;
-  margin: 18px 0 12px;
+  gap: 5px;
+  margin: 18px 0 18px;
 }
 .rootsel button {
-  min-height: 46px;
-  padding: 0 2px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
-  box-shadow: var(--rim), var(--key-edge);
-  font-size: 15px;
-  font-weight: 750;
+  min-height: 62px;
+  padding: 18px 2px 0;
+  font: 700 17px/1 var(--display);
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.rootsel button[aria-pressed='true'] {
-  background: var(--sel);
-  color: var(--onsel);
-  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
-}
 .lib {
-  columns: 4 300px;
-  column-gap: 14px;
-  margin-top: 14px;
+  columns: 4 290px;
+  column-gap: 34px;
+  column-rule: 1px solid var(--inlay-2);
+  margin-top: 22px;
 }
 .grp {
   break-inside: avoid;
-  margin-bottom: 14px;
-  padding: 16px 18px 8px;
-  border-radius: 20px;
-  background: var(--surface-2);
-  box-shadow: var(--rim);
+  padding-bottom: 22px;
 }
 .grp h3 {
-  margin: 0 2px 2px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mute);
+  margin: 0 0 7px;
+  font-size: 21px;
 }
 .grp .sc b {
   color: var(--ink);
@@ -2270,6 +2705,11 @@ svg.staff.sg {
 @media (max-width: 760px) {
   .rootsel {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px 5px;
+  }
+  .rootsel button {
+    min-height: 54px;
+    padding-top: 14px;
   }
 }
 
@@ -2295,7 +2735,11 @@ svg.staff.sg {
   grid-area: ctl;
   min-width: 0;
 }
+/* the dials of the metronome and of the tuner: white enamel in a brass ring, black figures */
 .dial {
+  --ink: #241915;
+  --mute: #6a5848;
+  color: var(--ink);
   position: relative;
   display: grid;
   place-items: center;
@@ -2303,47 +2747,21 @@ svg.staff.sg {
   max-width: 340px;
   aspect-ratio: 1;
   margin: 0 auto;
+  border: 9px solid transparent;
   border-radius: 50%;
   text-align: center;
-  background: radial-gradient(circle at 50% 28%, var(--surface-hi), var(--surface-2) 72%), var(--surface-2);
-  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 22%, #fffdf6 0%, #f6ecd8 58%, #e2d2b2 100%) padding-box,
+    var(--brass-ring) border-box;
   box-shadow:
-    inset 0 0 0 12px var(--surface-2),
-    inset 0 0 0 13px var(--line),
-    inset 0 18px 40px -20px rgba(255, 255, 255, 0.08),
-    0 30px 60px -30px rgba(0, 0, 0, 0.55),
-    var(--shadow);
-}
-/* a brushed brass bezel catching the light */
-.dial::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  padding: 3px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 200deg,
-    #b8742a,
-    #ffe2a6 12%,
-    #e7a443 25%,
-    #8c5a1f 42%,
-    #f4ae45 60%,
-    #ffe9bd 72%,
-    #c98530 86%,
-    #b8742a
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.8;
-  pointer-events: none;
+    inset 0 5px 14px rgba(70, 40, 10, 0.4),
+    inset 0 0 0 1px rgba(70, 40, 10, 0.45),
+    0 22px 44px -20px rgba(0, 0, 0, 0.85);
 }
 .dial > div {
   position: relative;
 }
-/* the 3D metronome in the place of the round dial. Its display is part of the picture: the same texts stay in the
+/* the 3D metronome in the place of the round dial. Its front is part of the picture: the same texts stay in the
    page for screen readers */
 .mview,
 .mhint {
@@ -2360,7 +2778,6 @@ svg.staff.sg {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.dial.solid::before,
 .dial.solid > .bezel,
 .dial.solid > .pend {
   display: none;
@@ -2399,7 +2816,7 @@ svg.staff.sg {
   display: block;
   margin: 6px auto 0;
   max-width: 300px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   text-align: center;
 }
@@ -2429,25 +2846,17 @@ svg.staff.sg {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--mute);
-  opacity: 0.55;
+  color: #3a2a1e;
+  opacity: 0.7;
   pointer-events: none;
 }
 .dial .n {
-  font-size: clamp(80px, 11vw, 110px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, var(--ink) 55%, color-mix(in srgb, var(--ink) 62%, var(--mute)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font: 700 clamp(78px, 10.5vw, 104px) / 1 var(--display);
+  letter-spacing: -0.045em;
 }
 .dial .nm {
-  margin-top: 4px;
-  font-size: 14px;
-  font-weight: 700;
+  margin-top: 5px;
+  font: italic 500 17px/1.2 var(--display);
   color: var(--mute);
 }
 .dial.pulse {
@@ -2456,11 +2865,10 @@ svg.staff.sg {
 @keyframes pulse {
   from {
     box-shadow:
-      inset 0 0 0 12px var(--surface-2),
-      inset 0 0 0 13px var(--accent),
-      inset 0 0 40px -10px var(--ring),
-      0 0 0 8px var(--accent-soft),
-      0 0 50px -6px var(--ring);
+      inset 0 0 34px rgba(224, 150, 50, 0.75),
+      inset 0 0 0 1px rgba(70, 40, 10, 0.45),
+      0 0 0 7px var(--accent-soft),
+      0 22px 44px -20px rgba(0, 0, 0, 0.85);
   }
 }
 .dots {
@@ -2474,80 +2882,133 @@ svg.staff.sg {
   margin: 14px auto 0;
 }
 .dots i {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: var(--surface-3);
-  box-shadow: var(--inset);
+  background: #cdb993;
+  box-shadow: inset 0 1px 2px rgba(70, 40, 10, 0.5);
   transition:
     background-color 0.08s,
     box-shadow 0.08s,
     transform 0.08s;
 }
 .dots i.gs {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 .dots i.down {
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1.5px var(--accent);
+  background: #a98a56;
 }
 .dots i.on {
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 0 12px var(--ring);
+  background: #a3331f;
+  box-shadow: 0 1px 2px rgba(70, 10, 0, 0.5);
   transform: scale(1.3);
 }
 .dots .gap {
   width: 4px;
 }
+/* the rod swinging behind the figures of the round dial */
+.pend {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pend i {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 3px;
+  height: 74%;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(to top, #8b6a35, #c79a4e);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.pend i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  width: 14px;
+  height: 20px;
+  margin-left: -7px;
+  border-radius: 4px;
+  background: var(--brass);
+  box-shadow:
+    var(--brass-hi),
+    0 2px 4px rgba(70, 40, 10, 0.5);
+}
+.dial.run .pend i {
+  opacity: 0.6;
+}
 .mrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 9px;
+  margin-top: 14px;
 }
 .mrow .ibtn {
   width: 50px;
   height: 50px;
-  font-size: 15px;
-  font-weight: 800;
+  font: 700 17px/1 var(--display);
 }
+.mrow .pbtn {
+  margin: 0 5px;
+}
+@media (max-width: 385px) {
+  .mrow {
+    gap: 5px;
+  }
+  .mrow .ibtn {
+    width: 46px;
+    height: 46px;
+  }
+  .mrow .pbtn {
+    width: 76px;
+    height: 76px;
+    margin: 0 1px;
+  }
+}
+/* time signatures as they are printed at the beginning of a staff */
 .sigs {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px 6px;
 }
 .sigs button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  min-height: 50px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 88%, var(--bg)));
-  box-shadow: var(--rim), var(--key-edge);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1;
+  min-height: 72px;
+  padding: 5px 2px 6px;
+}
+.sigs .ts {
+  display: grid;
+  justify-items: center;
+  font: 800 23px/0.86 var(--display);
+  letter-spacing: -0.03em;
+}
+.sigs .ts i {
+  position: absolute;
+  opacity: 0;
 }
 .sigs button small {
-  font-size: 10.5px;
-  font-weight: 700;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
   color: var(--mute);
-}
-.sigs button[aria-pressed='true'] {
-  background: var(--sel);
-  color: var(--onsel);
-  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
 }
 .sigs button[aria-pressed='true'] small {
   color: inherit;
-  opacity: 0.75;
 }
 .crow {
   display: grid;
@@ -2565,12 +3026,12 @@ svg.staff.sg {
 .crow select {
   min-height: 48px;
   padding: 0 12px;
-  font-weight: 750;
+  font: 700 18px/1 var(--display);
   text-align: center;
 }
 .crow #sg {
   text-align: start;
-  font-weight: 600;
+  font: 600 16px/1 var(--text);
 }
 .crow select {
   padding-right: 28px;
@@ -2579,23 +3040,21 @@ svg.staff.sg {
     calc(100% - 11px) 21px;
 }
 .sl {
-  font-size: 22px;
-  font-weight: 800;
+  font: 500 26px/1 var(--display);
   color: var(--mute);
 }
 .hint {
   min-height: 1em;
-  margin: 8px 0 0 2px;
-  font-size: 13px;
+  margin: 9px 0 0 1px;
+  font-size: 14px;
   color: var(--mute);
 }
 .hint.bad {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--danger);
 }
 .seg#msub button {
   padding: 0 6px;
-  font-size: 13.5px;
 }
 @media (max-width: 560px) {
   /* four long words do not fit in one row on a phone: two by two */
@@ -2606,7 +3065,7 @@ svg.staff.sg {
   /* segmented buttons with long words (Spanish "Automáticos", "Semicorcheas") shrink instead of spilling */
   .seg button {
     padding: 0 6px;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.15;
   }
 }
@@ -2614,7 +3073,7 @@ svg.staff.sg {
   justify-content: center;
   width: 100%;
   min-height: 52px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 @media (max-width: 760px) {
   .metro {
@@ -2666,49 +3125,83 @@ svg.staff.sg {
   justify-content: center;
   padding: 12px;
   background: var(--scrim);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 .sheet {
+  position: relative;
   display: grid;
   gap: 18px;
   width: min(540px, 100%);
   max-height: calc(100dvh - 24px);
-  padding: 22px;
+  padding: 24px;
   overflow: auto;
   overscroll-behavior: contain;
-  border-radius: 26px;
-}
-:root .scrim .sheet.glass {
-  position: relative;
-  background:
-    var(--staff-art) 50% -70px / 1100px 183px no-repeat,
-    var(--solid);
-  border-color: var(--line-2);
+  scrollbar-width: thin;
   box-shadow: var(--rim), var(--shadow-lg);
 }
 @media (max-width: 760px) {
   /* a grab handle, as on any bottom sheet */
-  :root .scrim .sheet.glass {
-    padding-top: 30px;
+  .sheet {
+    padding-top: 32px;
   }
   .sheet::before {
     content: '';
     position: absolute;
-    top: 10px;
+    top: 11px;
     left: 50%;
-    width: 40px;
+    width: 44px;
     height: 5px;
-    margin-left: -20px;
+    margin-left: -22px;
     border-radius: 99px;
-    background: var(--line-2);
+    background: var(--brass);
+    opacity: 0.75;
   }
 }
 .sheet h2 {
-  font-size: 24px;
+  font-size: 27px !important;
 }
 .sheet .lab {
-  margin-bottom: 8px;
+  margin-bottom: 7px;
+}
+#sett {
+  font-size: 27px;
+}
+/* swatches of cloth to choose the lining from */
+.velvets button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 9px 4px 7px;
+  font-size: 13px;
+}
+.velvets i {
+  --lit: #8f3043;
+  --dim: #3b0f19;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #c99747;
+  border-radius: 50%;
+  background: linear-gradient(
+      100deg,
+      transparent 18%,
+      rgba(0, 0, 0, 0.32) 32%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.3) 72%,
+      transparent 88%
+    ),
+    radial-gradient(circle at 40% 10%, var(--lit), var(--dim));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.velvets [data-v='blue'] i {
+  --lit: #35609e;
+  --dim: #0d1c36;
+}
+.velvets [data-v='green'] i {
+  --lit: #2f7259;
+  --dim: #0a241b;
+}
+.velvets [data-v='black'] i {
+  --lit: #5f534c;
+  --dim: #171210;
 }
 @media (min-width: 761px) {
   .scrim {
@@ -2718,28 +3211,35 @@ svg.staff.sg {
 .appbox {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: var(--hero);
-  box-shadow: inset 0 0 0 1px var(--hero-line);
+  gap: 14px;
+  padding: 17px 18px;
+  border: 1.5px solid #c8974a;
+  border-radius: 12px;
+  background: var(--plush);
+  box-shadow:
+    inset 0 0 0 3px rgba(20, 2, 8, 0.28),
+    inset 0 0 0 4px rgba(232, 190, 116, 0.4);
+  color: #fbeed6;
 }
 .appbox b {
   display: block;
-  font-weight: 800;
+  font: 700 18px/1.25 var(--display);
+  color: #f3d391;
 }
 .appbox span {
   display: block;
-  font-size: 13px;
-  color: var(--mute);
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f0d6c8;
 }
 .appbox .prim {
   flex: none;
-  min-height: 42px;
+  min-height: 44px;
 }
 .foot {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
   color: var(--mute);
 }
@@ -2756,16 +3256,14 @@ svg.staff.sg {
   gap: 14px;
   width: max-content;
   max-width: calc(100vw - 32px);
-  padding: 12px 18px;
+  padding: 13px 19px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 11px;
   background: var(--toast-bg);
   color: var(--toast-ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    var(--shadow-lg);
-  font-size: 14px;
-  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  font-size: 15px;
+  font-weight: 600;
   opacity: 0;
   transform: translate(-50%, 8px);
   pointer-events: none;
@@ -2786,8 +3284,8 @@ svg.staff.sg {
   border: 0;
   background: none;
   color: var(--toast-act);
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
 }
 @media (max-width: 760px) {
   .toast {
@@ -2819,7 +3317,7 @@ svg.staff.sg {
   }
 }
 
-/* ---------- pointer hover, motion, light effects ---------- */
+/* ---------- pointer hover ---------- */
 @media (hover: hover) {
   .chip:hover,
   .ibtn:hover,
@@ -2827,158 +3325,28 @@ svg.staff.sg {
   .rootsel button:hover,
   .sigs button:hover,
   .dia button:hover,
-  .tbtn:hover,
-  .pop button:hover,
-  .transport .hscroll button:hover,
-  .tempo button:hover,
+  .prim:hover,
+  .pbtn:hover,
   .card details > summary:hover,
-  .neck > summary:hover,
-  .inst:hover {
-    background-color: var(--surface-3);
+  .neck > summary:hover {
+    filter: brightness(1.07);
+  }
+  .tbtn:hover,
+  .pop > button:hover,
+  .transport .hscroll button:not(.now):hover,
+  .tempo button:hover {
+    background-color: var(--accent-soft);
   }
   .tbtn:hover,
   .tabs button:hover,
-  .tempo button:hover,
-  .chip.song .x:hover {
+  .tempo button:hover {
     color: var(--ink);
   }
-  .chip.on:hover,
-  .rootsel button[aria-pressed='true']:hover,
-  .sigs button[aria-pressed='true']:hover {
-    background-color: var(--sel);
-  }
-  .transport .hscroll button.now:hover {
-    background-color: var(--accent);
-  }
-  .hd .ibtn:hover,
-  .prim:hover,
-  .pbtn:hover {
-    filter: brightness(1.07) saturate(1.05);
-  }
-  .prim:hover,
-  .pbtn:hover {
-    box-shadow:
-      var(--brass-hi),
-      0 10px 30px -8px var(--ring);
+  .inst:hover {
+    background-color: rgba(0, 0, 0, 0.34);
   }
   .card:not(.now):hover {
-    border-color: var(--line-2);
-  }
-  .kb button:hover,
-  .rootsel button:not([aria-pressed='true']):hover,
-  .sigs button:not([aria-pressed='true']):hover,
-  .dia button:hover {
-    transform: translateY(-1px);
-  }
-  .loop[aria-pressed='true']:hover,
-  .kb button.acc[aria-pressed='true']:hover {
-    background-color: var(--accent-soft);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sheet {
-    animation: up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @keyframes up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-  }
-  .card.fresh {
-    animation: in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  /* a new chart arrives card by card */
-  .card.fresh:nth-child(2) {
-    animation-delay: 0.04s;
-  }
-  .card.fresh:nth-child(3) {
-    animation-delay: 0.08s;
-  }
-  .card.fresh:nth-child(4) {
-    animation-delay: 0.12s;
-  }
-  .card.fresh:nth-child(n + 5) {
-    animation-delay: 0.16s;
-  }
-  @keyframes in {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.985);
-    }
-  }
-  /* switching tab: the section rises into place */
-  .view:not([hidden]) > .glass {
-    animation: view 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  /* the chords view holds the fixed transport: fade only, a transform would unfix it */
-  .view:not([hidden]) > .cols {
-    animation: fade 0.36s ease-out backwards;
-  }
-  @keyframes view {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
-  .tdial.ok {
-    animation: tok 0.5s ease-out;
-  }
-  @keyframes tok {
-    from {
-      box-shadow:
-        0 0 0 1px var(--accent),
-        0 0 0 10px var(--accent-soft),
-        0 24px 60px -24px var(--ring);
-    }
-  }
-  .menu[open] .pop {
-    animation: pop 0.16s ease-out;
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: translateY(-4px) scale(0.98);
-    }
-  }
-}
-:root.lite .tabs,
-:root.lite .transport {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: var(--solid);
-}
-:root.lite .card.fresh,
-:root.lite .sheet,
-:root.lite .view > .glass,
-:root.lite .view > .cols,
-:root.lite .tdial.ok {
-  animation: none;
-}
-:root.lite body::before {
-  display: none;
-}
-:root.lite .scrim {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (prefers-reduced-transparency: reduce) {
-  .tabs,
-  .transport {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--solid);
-  }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tabs,
-  .transport {
-    background: var(--solid);
+    outline-color: var(--inlay);
   }
 }
 
@@ -2986,171 +3354,146 @@ svg.staff.sg {
 .tuner {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 40px;
+  gap: 44px;
   align-items: center;
 }
 .tdial {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   margin: 0 auto;
-  padding: 18px 18px 24px;
-  border-radius: 30px;
-  background: radial-gradient(70% 55% at 50% 62%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 70%),
-    radial-gradient(circle at 50% 100%, var(--surface-hi), var(--surface-2) 75%);
-  border: 1px solid var(--line);
+  overflow: hidden;
+  border: 9px solid transparent;
+  border-radius: 34px;
+  background:
+    radial-gradient(110% 80% at 50% 0%, #fffdf6 0%, #f7eeda 60%, #e4d5b6 100%) padding-box,
+    linear-gradient(140deg, #fff0c4, #c08c3e 22%, #7d5422 45%, #e6bc70 62%, #fff1c9 74%, #9a6a2a) border-box;
+  box-shadow: 0 24px 46px -22px rgba(0, 0, 0, 0.85);
+}
+/* the shade of the ring on the face, above everything that is printed on it */
+.tdial::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 25px;
   box-shadow:
-    var(--rim),
-    inset 0 -30px 60px -40px var(--shade),
-    var(--shadow);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
+    inset 0 6px 14px rgba(70, 40, 10, 0.42),
+    inset 0 0 0 1px rgba(70, 40, 10, 0.5);
+  pointer-events: none;
 }
 .tscale {
   display: block;
   width: 100%;
   height: auto;
+  padding: 12px 20px 0;
   overflow: visible;
 }
-.tscale line {
-  stroke: var(--mute);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  opacity: 0.5;
+.tscale path {
+  fill: none;
+  stroke: #33241a;
+  stroke-width: 1.1;
 }
-.tscale line.b {
-  stroke-width: 2;
-  opacity: 0.8;
+.tscale path.b {
+  stroke-width: 2.2;
 }
-.tscale line.z {
-  stroke: var(--accent);
-  stroke-width: 3.5;
-  opacity: 1;
+.tscale path.z {
+  stroke-width: 3.2;
+}
+.tscale path.arc {
+  stroke-width: 1.6;
 }
 .tscale text {
-  fill: var(--mute);
-  font:
-    700 11px 'Plus Jakarta Sans',
-    sans-serif;
+  fill: #33241a;
+  font: 600 12.5px var(--display);
   text-anchor: middle;
 }
-/* the arc under the ticks: muted at the ends, brass in the middle; the in-tune window glows */
-.tscale .arc {
-  fill: none;
-  stroke: url(#tarc);
-  stroke-width: 3;
-  stroke-linecap: round;
+.tscale text.fs {
+  font-size: 25px;
+  fill: #7a5a34;
 }
-.tscale .zone,
-.tscale .glow {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 7;
-  stroke-linecap: round;
-  opacity: 0.35;
+.tscale .pin {
+  fill: #7d5422;
+}
+/* the in-tune window: a sector of brass on the scale */
+.tscale path.zone,
+.tscale path.glow {
+  stroke: #cf9a42;
+  stroke-width: 12;
+  opacity: 0.55;
   transition: opacity 0.25s;
 }
-.tscale .glow {
-  stroke-width: 12;
+.tscale path.glow {
+  stroke-width: 24;
   opacity: 0;
 }
-.tdial.ok .tscale .zone {
+.tdial.ok .tscale path.zone {
   opacity: 1;
 }
-.tdial.ok .tscale .glow {
-  opacity: 0.8;
+.tdial.ok .tscale path.glow {
+  opacity: 0.4;
 }
-.tscale .s0 {
-  stop-color: var(--mute);
-  stop-opacity: 0.15;
-}
-.tscale .s1 {
-  stop-color: var(--accent);
-  stop-opacity: 0.9;
-}
+/* with no sound the needle lies on its pin at the left, as in any meter: it never looks "in tune" by itself */
 .needle {
   transform-box: view-box;
   transform-origin: 150px 158px;
   transition: transform 0.2s cubic-bezier(0.3, 0.8, 0.4, 1);
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(3px 5px 2px rgba(70, 40, 10, 0.32));
 }
-.needle line {
-  stroke: var(--mute);
-  stroke-width: 4;
-  stroke-linecap: round;
-  opacity: 0.4;
+.tscale .needle path {
+  fill: #a3231f;
+  stroke: #a3231f;
+  stroke-width: 0.8;
 }
-.needle circle {
-  fill: var(--mute);
+.tdial:not(.live) .needle {
+  transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1);
 }
-.tdial.live .needle line {
-  stroke: var(--ink);
-  opacity: 1;
-}
-.tdial.live .needle circle {
-  fill: var(--ink);
-}
-.tdial.ok {
-  border-color: var(--accent);
-  box-shadow:
-    var(--rim),
-    0 0 0 1px var(--accent),
-    0 24px 60px -24px var(--ring);
-}
-.tdial.ok .needle line {
-  stroke: var(--accent);
-}
-.tdial.ok .needle circle {
-  fill: var(--accent);
-}
+/* the cover of the works, in lacquer: the note is read here */
 .tread {
-  margin-top: 8px;
+  --ink: #f6ecda;
+  --mute: #c9b59c;
+  --accent-ink: #f0c983;
+  position: relative;
+  z-index: 1;
+  margin-top: -9px;
+  padding: 15px 18px 21px;
+  border-top: 2px solid #c08c3e;
+  background: linear-gradient(180deg, #32251f, #15100e);
+  box-shadow:
+    0 -5px 10px -4px rgba(50, 25, 5, 0.5),
+    inset 0 1px 0 rgba(255, 240, 214, 0.18);
+  color: var(--ink);
   text-align: center;
 }
 .tnote {
-  font-size: clamp(68px, 9vw, 96px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  transition:
-    color 0.25s,
-    text-shadow 0.25s;
+  font: 700 clamp(68px, 9vw, 96px) / 1 var(--display);
+  letter-spacing: -0.035em;
+  transition: color 0.25s;
 }
 .tnote sub {
   margin-left: 2px;
-  font-size: 0.32em;
-  font-weight: 700;
+  font-size: 0.34em;
+  font-weight: 600;
   letter-spacing: 0;
   vertical-align: baseline;
   color: var(--mute);
 }
 .tdial.ok .tnote {
   color: var(--accent-ink);
-  text-shadow: 0 0 28px var(--ring);
 }
-/* at rest: no needle (on the centre mark it would look "in tune") and an invitation in place of the note;
-   the line keeps the note's height so nothing jumps when a sound arrives */
-.needle {
-  transition:
-    transform 0.2s cubic-bezier(0.3, 0.8, 0.4, 1),
-    opacity 0.2s;
-}
-.tdial:not(.live) .needle {
-  opacity: 0;
-}
+/* the words keep the note's height so nothing jumps when a sound arrives */
 .tdial:not(.live) .tnote {
-  font-size: 26px;
-  line-height: clamp(68px, 9vw, 96px);
-  letter-spacing: -0.02em;
-  color: var(--mute);
+  display: grid;
+  place-content: center;
+  min-height: clamp(68px, 9vw, 96px);
+  font: italic 500 29px/1.15 var(--display);
+  letter-spacing: 0;
 }
 .tcents {
-  margin-top: 8px;
-  font-size: 14px;
-  font-weight: 650;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--mute);
-  font-variant-numeric: tabular-nums;
 }
 @media (min-width: 761px) and (min-height: 700px) {
   /* a short view: the instrument sits in the middle of the page, not under a strip of emptiness */
@@ -3172,177 +3515,17 @@ svg.staff.sg {
 }
 #v-accordatore .tempo {
   order: 0;
-  padding: 4px;
+}
+#v-accordatore .tempo button {
+  width: 40px;
 }
 #v-accordatore .tempo b {
-  min-width: 56px;
+  min-width: 72px;
 }
 @media (max-width: 760px) {
   .tuner {
     grid-template-columns: 1fr;
-    gap: 22px;
-  }
-}
-/* ---------- touch targets: at least 44 px, as Apple and Google ask ---------- */
-.chip,
-.tbtn,
-.chip.song .sname {
-  min-height: 44px;
-}
-/* the editor tools: 44 px each, side by side; the row reaches into the panel's padding so it stays on the
-   label's line on a phone */
-.tools {
-  gap: 0;
-}
-.tools .tbtn {
-  width: 44px;
-}
-.edhead .tools {
-  margin-right: -12px;
-}
-@media (max-width: 380px) {
-  .edhead .lab {
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
-  .edhead .lab::before {
-    display: none;
-  }
-}
-.chip.song .x {
-  width: 36px;
-  height: 36px;
-}
-/* the small − / + keep their look; an invisible margin makes them 44 × 44 to the finger */
-.tempo button {
-  position: relative;
-  height: 44px;
-}
-.tempo button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 44px;
-  margin-left: -22px;
-}
-.sw::before {
-  content: '';
-  position: absolute;
-  inset: -7px -2px;
-}
-/* read by screen readers, not shown */
-.srtxt {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---------- phone bottom bars: opaque (no text showing through) and as low as they can be ---------- */
-@media (max-width: 760px) {
-  .tabs {
-    left: 10px;
-    right: 10px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
-    padding: 4px;
-    background: var(--solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .tabs button {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 50px;
-    gap: 2px;
-    padding: 0;
-    font-size: 10.5px;
-    letter-spacing: -0.01em;
-  }
-  .tabs svg {
-    width: 20px;
-    height: 20px;
-    padding: 3px 8px;
-  }
-  .transport {
-    left: 10px;
-    right: 10px;
-    bottom: calc(74px + env(safe-area-inset-bottom));
-    padding: 4px;
-    background: var(--solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .transport .pbtn,
-  .transport .loop {
-    width: 44px;
-    height: 44px;
-  }
-  .transport .tempo {
-    padding: 0 3px;
-  }
-  .transport .tempo button {
-    width: 24px;
-  }
-  .transport .tempo b {
-    min-width: 36px;
-    font-size: 13.5px;
-  }
-  #v-accordi {
-    padding-bottom: 64px;
-  }
-  body {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
-  }
-  .toast {
-    bottom: calc(140px + env(safe-area-inset-bottom));
-  }
-}
-/* 360–400 px: a touch smaller so the longest label ("Accordatore") keeps a margin inside its button */
-@media (max-width: 400px) {
-  .tabs {
-    left: 8px;
-    right: 8px;
-    gap: 1px;
-  }
-  .tabs button {
-    font-size: 10px;
-    letter-spacing: -0.015em;
-  }
-}
-/* under 360 px: icons only in the tab bar (each button keeps its name for screen readers),
-   and the transport keeps one row by leaving the tempo to the Metronome tab */
-@media (max-width: 359px) {
-  .tabs {
-    left: 6px;
-    right: 6px;
-  }
-  .tabs .tl {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .tabs button {
-    min-height: 46px;
-  }
-  .tabs svg {
-    width: 22px;
-    height: 22px;
-    padding: 4px 10px;
-  }
-  .transport {
-    left: 6px;
-    right: 6px;
-    bottom: calc(70px + env(safe-area-inset-bottom));
-  }
-  .transport .tempo {
-    display: none;
+    gap: 24px;
   }
 }
 
@@ -3369,26 +3552,25 @@ svg.staff.sg {
 /* landscape phones are short: the bottom bars lie flat so they cover less of the screen */
 @media (orientation: landscape) and (max-height: 560px) and (max-width: 760px) {
   .tabs {
-    padding: 4px;
+    padding: 3px;
+  }
+  .tabs::before {
+    display: none;
   }
   .tabs button {
     flex-direction: row;
-    gap: 6px;
+    gap: 5px;
     min-height: 40px;
-    font-size: 12px;
+    font-size: 11.5px;
   }
-  .tabs svg {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-  }
-  .transport {
-    bottom: calc(64px + env(safe-area-inset-bottom));
+  .tabs svg,
+  .tabs button[aria-current='page'] svg {
+    width: 15px;
+    height: 15px;
     padding: 4px;
   }
-  .transport .pbtn {
-    width: 44px;
-    height: 44px;
+  .transport {
+    bottom: calc(62px + env(safe-area-inset-bottom));
   }
   body {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
@@ -3396,452 +3578,10 @@ svg.staff.sg {
 }
 
 /* =====================================================================================================
-   CONCERT HARDWARE — a stage at night lit from above (brass-lit edges, a cone of light on every card)
-   with the displays of a studio instrument: chords, tempo, tuner and key read out in glowing amber,
-   the staff on real manuscript paper, keys that travel, section labels with a status LED.
-   ===================================================================================================== */
-:root {
-  --spot: rgba(244, 174, 69, 0.22);
-  --vignette: rgba(110, 70, 15, 0.1);
-  --edge: linear-gradient(
-    165deg,
-    rgba(214, 140, 40, 0.55),
-    rgba(23, 20, 15, 0.08) 28%,
-    rgba(23, 20, 15, 0.05) 70%,
-    rgba(214, 140, 40, 0.22)
-  );
-  --cone: rgba(255, 190, 100, 0.26);
-  --cone-line: rgba(214, 140, 40, 0.55);
-  /* the amber display is dark in both themes: it is a piece of hardware */
-  --disp: radial-gradient(120% 140% at 50% 0%, #1d1507, #070604 70%);
-  --disp-ink: #ffc266;
-  --disp-mute: #b39a76;
-  --disp-glow: rgba(255, 170, 60, 0.55);
-  --disp-edge: inset 0 2px 8px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(244, 174, 69, 0.2);
-  --paper: radial-gradient(130% 100% at 50% 0%, #fffdf6, #efe5cf);
-  --key-top: linear-gradient(180deg, #ffffff, #f0ebe2);
-  --key-lip: 0 3px 0 #d6cdbd, 0 5px 10px rgba(60, 40, 10, 0.12);
-  --well: inset 0 2px 4px rgba(60, 40, 10, 0.12);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --spot: rgba(244, 174, 69, 0.24);
-    --vignette: rgba(0, 0, 0, 0.55);
-    --edge: linear-gradient(
-      165deg,
-      rgba(244, 174, 69, 0.45),
-      rgba(255, 255, 255, 0.08) 26%,
-      rgba(255, 255, 255, 0.03) 70%,
-      rgba(244, 174, 69, 0.14)
-    );
-    --cone: rgba(255, 196, 110, 0.22);
-    --cone-line: rgba(255, 210, 140, 0.75);
-    --paper: radial-gradient(130% 100% at 50% 0%, #faf5ea, #e7dcc5);
-    --key-top: linear-gradient(180deg, #31323a, #24252b);
-    --key-lip: 0 3px 0 #08080a, 0 5px 10px rgba(0, 0, 0, 0.5);
-    --well: inset 0 2px 5px rgba(0, 0, 0, 0.75);
-  }
-}
-:root[data-theme='dark'] {
-  --spot: rgba(244, 174, 69, 0.24);
-  --vignette: rgba(0, 0, 0, 0.55);
-  --edge: linear-gradient(
-    165deg,
-    rgba(244, 174, 69, 0.45),
-    rgba(255, 255, 255, 0.08) 26%,
-    rgba(255, 255, 255, 0.03) 70%,
-    rgba(244, 174, 69, 0.14)
-  );
-  --cone: rgba(255, 196, 110, 0.22);
-  --cone-line: rgba(255, 210, 140, 0.75);
-  --paper: radial-gradient(130% 100% at 50% 0%, #faf5ea, #e7dcc5);
-  --key-top: linear-gradient(180deg, #31323a, #24252b);
-  --key-lip: 0 3px 0 #08080a, 0 5px 10px rgba(0, 0, 0, 0.5);
-  --well: inset 0 2px 5px rgba(0, 0, 0, 0.75);
-}
-
-/* ---- the stage: a spotlight from above, a vignette at the edges ---- */
-body {
-  background:
-    radial-gradient(900px 560px at 50% -220px, var(--spot), transparent 70%) no-repeat,
-    var(--staff-art) 50% -36px / 1800px 300px no-repeat,
-    radial-gradient(1400px 900px at 50% 130%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%) fixed
-      no-repeat,
-    var(--bg);
-}
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 35%, transparent 50%, var(--vignette));
-}
-
-/* ---- panels and cards: edges lit in brass from the top-left ---- */
-.panel.glass,
-.card.glass {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, var(--surface-hi), var(--surface-lo)) padding-box,
-    var(--edge) border-box;
-  box-shadow:
-    var(--rim),
-    0 40px 80px -42px rgba(0, 0, 0, 0.75),
-    var(--shadow);
-}
-.logo {
-  box-shadow:
-    0 0 0 1px rgba(244, 174, 69, 0.3),
-    0 10px 30px -6px rgba(244, 174, 69, 0.45);
-}
-/* each chord card stands in its own cone of light */
-.card {
-  isolation: isolate;
-  overflow: hidden;
-}
-.card::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto 0;
-  height: 320px;
-  background:
-    radial-gradient(60% 75% at 24% -12%, var(--cone), transparent 72%),
-    linear-gradient(90deg, transparent 10%, var(--cone-line) 30%, transparent 56%) 0 0 / 100% 1px no-repeat;
-  pointer-events: none;
-}
-
-/* ---- section labels: a status LED instead of the dash ---- */
-.lab::before,
-.sh::before,
-.grp h3::before {
-  width: 6px;
-  height: 6px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow:
-    0 0 6px var(--accent),
-    0 0 1px #fff;
-  vertical-align: 0.12em;
-}
-
-/* ---- the amber display: chord names, the chord input, tempo, tuner, the key ---- */
-.card .hd > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.card .to,
-.card.now .to {
-  display: inline-block;
-  min-width: 132px;
-  margin: 2px 0 2px;
-  padding: 12px 18px 10px;
-  border-radius: 12px;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px), var(--disp);
-  box-shadow:
-    var(--disp-edge),
-    0 1px 0 rgba(255, 255, 255, 0.07);
-  color: var(--disp-ink);
-  text-shadow:
-    0 0 18px var(--disp-glow),
-    0 0 2px rgba(255, 200, 110, 0.9);
-}
-.card .to.err {
-  color: #ff9a80;
-  text-shadow: 0 0 14px rgba(255, 110, 80, 0.45);
-}
-.card .kind {
-  margin-top: 8px;
-}
-.inp textarea {
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px), var(--disp);
-  color: #ffd08a;
-  caret-color: var(--disp-ink);
-  text-shadow: 0 0 12px rgba(255, 170, 60, 0.35);
-  box-shadow: var(--disp-edge);
-}
-#key {
-  min-height: 56px;
-  border-radius: 14px;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px), var(--disp);
-  color: #ffd08a;
-  caret-color: var(--disp-ink);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-shadow: 0 0 12px rgba(255, 170, 60, 0.35);
-  box-shadow: var(--disp-edge);
-}
-#key::placeholder,
-.inp textarea::placeholder {
-  color: var(--disp-mute);
-  font-weight: 600;
-  text-shadow: none;
-}
-#key:focus {
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px), var(--disp);
-  box-shadow:
-    var(--disp-edge),
-    0 0 0 4px var(--accent-soft),
-    0 10px 30px -12px var(--ring);
-}
-.inp textarea:focus {
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px), var(--disp);
-  box-shadow:
-    var(--disp-edge),
-    0 0 0 4px var(--accent-soft),
-    0 10px 30px -12px var(--ring);
-}
-.inp .ibtn {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--disp-mute);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-/* the metronome dial: a round amber display inside its brass bezel */
-.dial {
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
-    radial-gradient(circle at 50% 30%, #1d1608, #070604 72%);
-  border-color: rgba(0, 0, 0, 0.6);
-  box-shadow:
-    inset 0 0 0 12px #0d0b08,
-    inset 0 0 0 13px rgba(244, 174, 69, 0.18),
-    inset 0 10px 40px rgba(0, 0, 0, 0.8),
-    0 30px 60px -30px rgba(0, 0, 0, 0.7);
-}
-.dial .bezel {
-  color: #c9a878;
-}
-.dial .n {
-  background: none;
-  color: var(--disp-ink);
-  -webkit-text-fill-color: currentColor;
-  text-shadow:
-    0 0 26px var(--disp-glow),
-    0 0 2px rgba(255, 200, 110, 0.9);
-}
-.dial .nm {
-  color: var(--disp-mute);
-}
-.dots i {
-  background: #2a2219;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
-}
-.dots i.down {
-  background: rgba(244, 174, 69, 0.18);
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-@keyframes pulse {
-  from {
-    box-shadow:
-      inset 0 0 0 12px #0d0b08,
-      inset 0 0 0 13px var(--accent),
-      inset 0 0 60px -10px rgba(255, 170, 60, 0.5),
-      0 0 0 8px var(--accent-soft),
-      0 0 60px -6px var(--ring);
-  }
-}
-/* the tuner face: the same display, its scale engraved in warm grey */
-.tdial {
-  --mute: #a8977b;
-  --ink: #ffd9a0;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
-    radial-gradient(70% 55% at 50% 62%, rgba(255, 170, 60, 0.1), transparent 70%),
-    radial-gradient(circle at 50% 100%, #1a1309, #070604 78%);
-  border-color: rgba(0, 0, 0, 0.6);
-  box-shadow:
-    var(--disp-edge),
-    0 30px 60px -30px rgba(0, 0, 0, 0.7);
-  color: var(--ink);
-}
-.tdial .tnote {
-  color: var(--ink);
-}
-.tdial.live .tnote {
-  text-shadow: 0 0 26px rgba(255, 170, 60, 0.35);
-}
-.tdial.ok .tnote {
-  color: var(--disp-ink);
-  text-shadow:
-    0 0 30px var(--disp-glow),
-    0 0 2px rgba(255, 200, 110, 0.9);
-}
-.tdial:not(.live) .tnote {
-  color: var(--mute);
-}
-/* the key result: what to play, in the display */
-.keyres {
-  border-color: rgba(244, 174, 69, 0.28);
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 120% at 0% 0%, #22190a, #080705 70%);
-  box-shadow:
-    var(--disp-edge),
-    0 24px 50px -26px var(--ring);
-  color: #f3eadb;
-}
-.keyres .big {
-  color: var(--disp-ink);
-  text-shadow:
-    0 0 26px var(--disp-glow),
-    0 0 2px rgba(255, 200, 110, 0.9);
-}
-.keyres .big small,
-.keyres .kfrom,
-.keyres .ksig {
-  color: var(--disp-mute);
-  text-shadow: none;
-}
-.keyres .ksig b {
-  color: #f3eadb;
-}
-.keyres .kind {
-  color: var(--disp-mute);
-}
-
-/* ---- the staff on a sheet of manuscript paper set into the card ---- */
-svg.staff {
-  --staff: #1f1b14;
-  --hi: #b4600a;
-  border-radius: 12px;
-  background: var(--paper);
-  box-shadow:
-    inset 0 1px 3px rgba(60, 40, 10, 0.25),
-    0 0 0 1px rgba(60, 40, 10, 0.14),
-    0 8px 20px -12px rgba(0, 0, 0, 0.55);
-}
-
-/* ---- chord tones: wells, the root a solid brass pill ---- */
-.tone {
-  background: var(--surface-2);
-  box-shadow: var(--well);
-}
-.tone.r {
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 10px 24px -10px var(--ring);
-}
-.tone.r b,
-.tone.r span {
-  color: #1c1206;
-}
-
-/* ---- keys that travel: keypad, roots, time signatures, chords of the key ---- */
-.kb button,
-.rootsel button,
-.sigs button,
-.dia button {
-  background: var(--key-top);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    var(--key-lip);
-}
-.kb button:active,
-.rootsel button:active,
-.sigs button:active,
-.dia button:active {
-  transform: translateY(2px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-/* a chosen key stays latched down */
-.rootsel button[aria-pressed='true'],
-.sigs button[aria-pressed='true'] {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(0, 0, 0, 0.2);
-}
-.kb button.acc[aria-pressed='true'] {
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
-}
-@media (hover: hover) {
-  .kb button:hover,
-  .rootsel button:not([aria-pressed='true']):hover,
-  .sigs button:not([aria-pressed='true']):hover,
-  .dia button:hover {
-    background: var(--key-top);
-    filter: brightness(1.06);
-  }
-}
-
-/* ---- the transport and the play keys glow like stage lights ---- */
-.transport {
-  box-shadow:
-    var(--rim),
-    0 24px 60px -24px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(244, 174, 69, 0.22),
-    0 0 50px -16px rgba(244, 174, 69, 0.3);
-}
-.pbtn {
-  box-shadow:
-    var(--brass-hi),
-    0 0 0 4px rgba(244, 174, 69, 0.14),
-    0 10px 30px -6px rgba(244, 174, 69, 0.65);
-}
-
-/* ---- opening: the brand rises in the spotlight, a brass light sweeps across, then the stage appears ---- */
-#intro {
-  display: none;
-}
-:root.opening #intro {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(700px 480px at 50% 38%, var(--spot), transparent 70%), var(--bg);
-  pointer-events: none;
-  animation: intro-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 1.05s both;
-}
-.intro-in {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  overflow: hidden;
-  padding: 10px 24px;
-  animation: intro-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.intro-in > svg {
-  border-radius: 20px;
-  box-shadow:
-    0 0 0 1px rgba(244, 174, 69, 0.35),
-    0 20px 60px -10px rgba(244, 174, 69, 0.55);
-}
-.intro-in b {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-}
-@keyframes intro-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.94);
-  }
-}
-@keyframes intro-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    transform: scale(1.04);
-  }
-}
-
-/* =====================================================================================================
    MOTION AND DEPTH — one easing family, one rhythm: things arrive from depth, lean to the pointer,
    breathe with the music. Only transform and opacity are animated.
    ===================================================================================================== */
-:root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-/* ---- the stage light (WebGL): behind everything, in front of the page background ---- */
+/* ---- the velvet under the lamp (WebGL): behind everything, in front of the page background ---- */
 canvas.stage {
   position: fixed;
   inset: 0;
@@ -3850,7 +3590,7 @@ canvas.stage {
   height: 100%;
   pointer-events: none;
   opacity: 0;
-  animation: stage-in 2.4s var(--ease-out) 0.2s forwards;
+  animation: stage-in 1.6s var(--ease-out) 0.1s forwards;
 }
 @keyframes stage-in {
   to {
@@ -3858,7 +3598,7 @@ canvas.stage {
   }
 }
 
-/* ---- cards and displays lean towards the pointer; a soft highlight follows it ---- */
+/* ---- cards and dials lean towards the pointer; a soft highlight follows it ---- */
 .card,
 .dial,
 .tdial,
@@ -3866,8 +3606,8 @@ canvas.stage {
   transition:
     transform 0.6s var(--ease-out),
     border-color 0.25s,
+    outline-color 0.25s,
     box-shadow 0.35s;
-  will-change: auto;
 }
 .card.tilt,
 .dial.tilt,
@@ -3876,14 +3616,9 @@ canvas.stage {
   transition:
     transform 0.12s linear,
     border-color 0.25s,
+    outline-color 0.25s,
     box-shadow 0.35s;
   will-change: transform;
-}
-.card.tilt {
-  box-shadow:
-    var(--rim),
-    0 50px 90px -40px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(244, 174, 69, 0.18);
 }
 .glare {
   position: absolute;
@@ -3893,14 +3628,10 @@ canvas.stage {
   width: 140%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 226, 170, 0.13), rgba(255, 226, 170, 0.04) 35%, transparent 62%);
+  background: radial-gradient(circle, rgba(255, 236, 200, 0.14), rgba(255, 236, 200, 0.04) 35%, transparent 62%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s;
-  mix-blend-mode: screen;
-}
-:root:not([data-theme='dark']) .glare {
-  mix-blend-mode: normal;
 }
 .card.tilt > .glare {
   opacity: 1;
@@ -3930,9 +3661,6 @@ canvas.stage {
   height: 100%;
   overflow: visible;
 }
-.n3d svg:last-child {
-  filter: drop-shadow(0 0 14px rgba(244, 174, 69, 0.45));
-}
 .n3d-sh {
   position: absolute;
   left: 12%;
@@ -3961,53 +3689,88 @@ canvas.stage {
   margin: 6px 0 10px;
 }
 
-/* ---- the metronome pendulum: a lit brass arm swinging behind the figures ---- */
-.pend {
-  position: absolute;
+/* ---- opening: the brand rises under the lamp, then the page appears ---- */
+#intro {
+  display: none;
+}
+:root.opening #intro {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 50%;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(760px 520px at 50% 40%, var(--velvet-lit), var(--velvet) 55%, var(--velvet-deep));
   pointer-events: none;
+  animation: intro-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 1.05s both;
 }
-.pend i {
-  position: absolute;
-  left: 50%;
-  bottom: 9%;
-  width: 3px;
-  height: 74%;
-  margin-left: -1.5px;
-  border-radius: 3px;
-  background: linear-gradient(to top, rgba(244, 174, 69, 0.22), rgba(255, 205, 130, 0.8));
-  box-shadow: 0 0 14px rgba(244, 174, 69, 0.45);
-  transform-origin: 50% 100%;
-  opacity: 0;
-  transition: opacity 0.4s;
+.intro-in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  color: var(--on-velvet-gold);
+  animation: intro-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.pend i::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 26%;
-  width: 14px;
-  height: 20px;
-  margin-left: -7px;
-  border-radius: 4px;
-  background: var(--brass);
-  box-shadow:
-    var(--brass-hi),
-    0 0 18px rgba(244, 174, 69, 0.6);
+.intro-in > svg {
+  border-radius: 50%;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.75);
 }
-.dial.run .pend i {
-  opacity: 0.75;
+.intro-in b {
+  font: 700 44px/1 var(--display);
+  letter-spacing: -0.025em;
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+  }
+}
+.intro-in .n3d .n3d-r {
+  animation: intro-turn 1.6s var(--ease-out) both;
+}
+@keyframes intro-turn {
+  from {
+    transform: rotateY(-110deg) rotateX(18deg);
+  }
+  to {
+    transform: rotateY(14deg) rotateX(4deg);
+  }
 }
 
 /* ---- arrivals: chord cards rise out of depth one after another; sections come forward ---- */
 @media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
   .card.fresh {
     transform-origin: 50% 0;
     animation: card-in 0.75s var(--ease-out) both;
+  }
+  .card.fresh:nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .card.fresh:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .card.fresh:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .card.fresh:nth-child(n + 5) {
+    animation-delay: 0.16s;
   }
   @keyframes card-in {
     from {
@@ -4025,6 +3788,15 @@ canvas.stage {
       transform: perspective(1400px) rotateX(5deg) translateY(18px) scale(0.985);
     }
   }
+  /* the chords view holds the fixed transport: fade only, a transform would unfix it */
+  .view:not([hidden]) > .cols {
+    animation: fade 0.36s ease-out backwards;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
   /* the playing card is gently lifted towards you */
   .card.now {
     animation: lift 0.5s var(--ease-spring);
@@ -4034,7 +3806,25 @@ canvas.stage {
       transform: perspective(1000px) translateZ(-24px);
     }
   }
-  /* the opening: the brass note turns into the light */
+  .tdial.ok {
+    animation: tok 0.5s ease-out;
+  }
+  @keyframes tok {
+    from {
+      box-shadow:
+        0 0 0 9px var(--accent-soft),
+        0 24px 46px -22px rgba(0, 0, 0, 0.85);
+    }
+  }
+  .menu[open] .pop {
+    animation: pop 0.16s ease-out;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
   .intro-in {
     animation: intro-in3d 1s var(--ease-out) both;
   }
@@ -4044,32 +3834,26 @@ canvas.stage {
       transform: perspective(700px) rotateX(16deg) translateY(24px) scale(0.86);
     }
   }
-  /* toolbar and keypad respond with a small spring */
+  /* the pearl gives under the finger */
   .pbtn:active,
   .prim:active {
     transform: scale(0.94);
     transition-timing-function: var(--ease-spring);
   }
 }
-.intro-in .n3d .n3d-r {
-  animation: intro-turn 1.6s var(--ease-out) both;
-}
-@keyframes intro-turn {
-  from {
-    transform: rotateY(-110deg) rotateX(18deg);
-  }
-  to {
-    transform: rotateY(14deg) rotateX(4deg);
-  }
-}
 
-/* ---- reduced effects keep the look but drop the extras ---- */
-:root.lite body::after,
+/* ---- light effects keep the look but drop the extras ---- */
 :root.lite .card::after,
 :root.lite canvas.stage,
 :root.lite .glare {
   display: none;
 }
+:root.lite .card.fresh,
+:root.lite .card.now,
+:root.lite .sheet,
+:root.lite .view > .glass,
+:root.lite .view > .cols,
+:root.lite .tdial.ok,
 :root.lite .n3d-r,
 :root.lite .n3d-sh {
   animation: none;
@@ -4086,153 +3870,23 @@ canvas.stage {
   }
 }
 
-/* ---------- the ⋯ menu: transpose by a semitone, practise a part, print ---------- */
-/* every menu item on one line: the menu grows to the longest one */
-.pop {
-  min-width: 236px;
-}
-.pop > button {
-  white-space: nowrap;
-}
-.pop .prow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 50px;
-  padding: 0 4px 0 12px;
-}
-.pop .plab {
-  flex: 1;
-  font-size: 14px;
-  font-weight: 650;
-}
-.pop .prow button {
-  justify-content: center;
-  min-width: 52px;
-  padding: 0 10px;
-  background: var(--surface-2);
-  font-size: 15px;
-  font-weight: 800;
-}
-.pop .psep {
-  height: 1px;
-  margin: 4px 8px;
-  border: 0;
-  background: var(--line);
-}
-
-/* ---------- section labels: [Strofa] in the chart ---------- */
-.grid > .sect {
-  grid-column: 1 / -1;
-  margin: 12px 0 -4px 6px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-.grid > .sect:first-child {
-  margin-top: 0;
-}
-.transport .hscroll button.sect {
-  padding: 0 8px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-
-/* ---------- practising a part: the chosen chords lit, a × to go back to the whole chart ---------- */
-.transport .hscroll .partx {
-  display: none;
-  flex: none;
-  align-items: center;
-  gap: 5px;
-  margin-right: 4px;
-  padding: 0 9px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 12px;
-  letter-spacing: 0;
-}
-.transport.haspart .hscroll .partx {
-  display: inline-flex;
-}
-.transport.pick .hscroll button[data-t] {
-  outline: 1.5px dashed var(--accent);
-  outline-offset: -4px;
-}
-.transport .hscroll button.inpart:not(.now) {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-/* ---------- set lists ---------- */
-.chip.ghost {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--mute);
-}
-.chip[aria-pressed='true'] {
-  background: var(--sel);
-  color: var(--onsel);
-}
-.chip.song.on .x {
-  color: inherit;
-  opacity: 0.7;
-}
-/* the song on screen */
-.chip.song.cur {
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-/* "+ Add a song" to the open list: a chip that opens the system list (16 px, or iOS zooms in) */
-select.chip.addsel {
-  flex: none;
-  width: auto;
-  min-height: 44px;
-  padding: 0 36px 0 15px;
-  border-radius: 99px;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  background-color: transparent;
-  background-position:
-    calc(100% - 20px) 19px,
-    calc(100% - 14px) 19px;
-  color: var(--mute);
-  font-size: 16px;
-  font-weight: 650;
-}
-
-/* ---------- print, or save as PDF: the chart transposed on top, then the cards, in ink on white ---------- */
+/* ---------- the whole tune on a sheet of paper, written by hand ---------- */
 .printhead {
   display: none;
 }
-/* ---------- the whole tune on a sheet of paper under the lamp ---------- */
-:root {
-  --sheet: radial-gradient(120% 150% at 50% -20%, #fffdf6 0%, #f8f0de 46%, #eadfc4 100%);
-  --sheet-ink: #1f1b14;
-  --sheet-mark: #ffc45a;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --sheet: radial-gradient(115% 160% at 50% -25%, #fffaee 0%, #f3e8d0 46%, #d9c8a2 100%);
-  }
-}
-:root[data-theme='dark'] {
-  --sheet: radial-gradient(115% 160% at 50% -25%, #fffaee 0%, #f3e8d0 46%, #d9c8a2 100%);
-}
 .lead {
   position: relative;
-  margin: 0 0 18px;
-  padding: 14px 20px 18px;
+  margin: 0 0 20px;
+  padding: 16px 22px 20px;
   scroll-margin-top: 92px;
-  border-radius: 14px;
+  border-radius: 4px;
   background: var(--sheet);
   color: var(--sheet-ink);
   box-shadow:
     inset 0 1px 0 #fffef9,
     inset 0 0 0 1px rgba(80, 55, 15, 0.16),
-    0 1px 2px rgba(0, 0, 0, 0.25),
-    0 26px 50px -28px rgba(0, 0, 0, 0.75);
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 26px 44px -24px rgba(0, 0, 0, 0.85);
 }
 /* the pages under it */
 .lead::before,
@@ -4241,7 +3895,7 @@ select.chip.addsel {
   position: absolute;
   inset: 3px 1px -3px;
   z-index: -1;
-  border-radius: 14px;
+  border-radius: 4px;
   background: #cbb88f;
   box-shadow: inset 0 0 0 1px rgba(80, 55, 15, 0.3);
   transform: rotate(0.35deg);
@@ -4254,13 +3908,14 @@ select.chip.addsel {
 .ltop {
   display: flex;
   align-items: center;
-  gap: 4px 12px;
+  gap: 4px 14px;
   margin-bottom: 8px;
 }
 .ltop h2 {
   min-width: 0;
   overflow: hidden;
-  font-size: 19px;
+  font: 400 30px/1.25 var(--hand);
+  letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -4268,9 +3923,9 @@ select.chip.addsel {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #6b5d44;
+  padding-top: 5px;
+  font: 400 18px/1.3 var(--hand);
+  color: #685839;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -4284,11 +3939,11 @@ select.chip.addsel {
   margin: -4px -8px -4px 0;
   padding: 0 14px;
   border: 0;
-  border-radius: 12px;
-  background: rgba(80, 55, 15, 0.09);
-  color: #59430f;
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: 10px;
+  background: rgba(80, 55, 15, 0.1);
+  color: #4d390c;
+  font-size: 14.5px;
+  font-weight: 600;
 }
 #lclose {
   display: none;
@@ -4299,21 +3954,27 @@ select.chip.addsel {
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   font-size: 20px;
 }
+/* the space after the bar line belongs to the bar, not to the writing: a bar written smaller to fit starts at the
+   same distance as the others */
 .lb {
   position: relative;
   display: flex;
   align-items: center;
   height: var(--row, 42px);
   min-width: 0;
+  padding-left: 0.44em;
 }
 .li {
   display: flex;
   flex: none;
   align-items: center;
   gap: 0.12em;
-  min-width: calc(100% - 0.62em);
+  min-width: calc(100% - 0.2em);
   width: max-content;
-  padding-left: 0.42em;
+}
+.li > .lc:first-child,
+.li.two > .lc:nth-child(odd) {
+  margin-left: -0.16em;
 }
 /* four chords in a narrow bar: two above, two below */
 .li.two {
@@ -4321,8 +3982,19 @@ select.chip.addsel {
   grid-template-columns: auto auto;
   gap: 0 0.3em;
 }
-.li.two .lc {
-  padding-block: 0.08em 0.1em;
+.li.two .lc,
+.li.duo .lc {
+  padding-block: 0.04em 0.06em;
+}
+.li.duo {
+  display: grid;
+  gap: 0;
+}
+.li.duo > :first-child {
+  justify-self: start;
+}
+.li.duo > :last-child {
+  justify-self: end;
 }
 /* one bar with three chords: each has its share of it */
 .li > * {
@@ -4331,40 +4003,38 @@ select.chip.addsel {
 .lc {
   position: relative;
   margin: 0;
-  padding: 0.22em 0.16em 0.26em;
+  padding: 0.12em 0.16em 0.14em;
   border: 0;
-  border-radius: 0.3em;
+  border-radius: 0.22em;
   background: none;
   color: inherit;
-  font: inherit;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font: 400 1.16em/1.1 var(--hand);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
 }
 .lc .cs sup {
-  letter-spacing: -0.02em;
+  margin-left: 0.02em;
+  font-size: 0.62em;
+  font-weight: 400;
+  vertical-align: 0.5em;
 }
 s.lc {
   color: #a5321c;
 }
 .lc.nc {
-  font-size: 0.72em;
-  letter-spacing: 0;
+  font-size: 0.82em;
 }
 .lc.sim svg {
   display: block;
-  width: 1.15em;
-  height: 0.9em;
+  width: 1.05em;
+  height: 0.82em;
 }
 .lh {
   flex: 0 0 auto;
   margin: 0 0.15em;
-  font-style: normal;
-  font-weight: 700;
-  color: #8d7d5f;
+  font: 400 1.1em/1 var(--hand);
+  color: #857453;
 }
 /* bar lines: thin between bars, double at the end of a section, thick at the end of the tune, with dots for a repeat */
 .lb::before,
@@ -4418,7 +4088,7 @@ s.lc {
     var(--d) 0 34% / 5px 5px no-repeat,
     var(--d) 0 66% / 5px 5px no-repeat;
 }
-.lb.rs .li {
+.lb.rs {
   padding-left: calc(0.3em + 13px);
 }
 .lb.re .li {
@@ -4430,27 +4100,22 @@ s.lc {
   z-index: 2;
   top: 0;
   right: -4px;
-  padding: 0.12em 0.4em 0.16em;
-  border-radius: 0.5em;
-  background: var(--sheet-ink);
-  color: #fbf3e0;
-  font-size: clamp(10px, 0.44em, 22px);
-  font-weight: 800;
-  line-height: 1.1;
+  padding: 0 0.3em;
+  background: #f8f0de;
+  font: 400 clamp(13px, 0.62em, 26px) / 1.1 var(--hand);
   transform: translateY(-45%);
 }
+/* rehearsal marks: a letter, or a word, in a box drawn with the pen */
 .lsec {
   grid-column: 1 / -1;
   justify-self: start;
-  margin: 0.42em 0 0.12em;
-  padding: 0.24em 0.55em 0.28em;
-  border: 0;
-  border-radius: 0.3em;
-  background: var(--sheet-ink);
-  color: #fbf3e0;
-  font-size: clamp(12px, 0.62em, 26px);
-  font-weight: 800;
-  line-height: 1.1;
+  margin: 0.42em 0 0.16em;
+  padding: 0.1em 0.5em 0.14em;
+  border: 1.6px solid var(--sheet-ink);
+  border-radius: 3px;
+  background: none;
+  color: var(--sheet-ink);
+  font: 400 clamp(14px, 0.78em, 32px) / 1.2 var(--hand);
 }
 .lsec:first-child {
   margin-top: 0;
@@ -4463,24 +4128,30 @@ s.lc {
   position: relative;
   left: -44px;
   z-index: 1;
+  display: grid;
+  place-items: center;
   min-width: 30px;
   height: 30px;
   margin: 0 0 -30px;
   padding: 0 6px;
-  font-size: 17px;
+  font-size: 21px;
+  line-height: 1;
   transform: translateY(calc((var(--row) - 30px) / 2));
 }
 /* the part being practised, and the bar that sounds */
 .lb:has(.inpart) {
-  background: rgba(255, 183, 62, 0.24);
+  background: rgba(233, 180, 74, 0.26);
 }
+/* a stroke of highlighter: the whole bar when it holds one chord, otherwise the chord on a paler bar */
 .lb.now {
-  background: rgba(255, 183, 62, 0.34);
-  border-radius: 0 8px 8px 0;
+  background: rgba(233, 180, 74, 0.38);
 }
-.lc.now {
+.lb.now:has(.lc:only-child) {
   background: var(--sheet-mark);
-  box-shadow: 0 0 0 0.1em var(--sheet-mark);
+}
+.lc.now:not(:only-child) {
+  background: var(--sheet-mark);
+  box-shadow: 0 0 0 0.08em var(--sheet-mark);
 }
 .transport.pick ~ .lead .lbars {
   cursor: pointer;
@@ -4493,7 +4164,7 @@ s.lc {
   z-index: 45;
   display: flex;
   flex-direction: column;
-  background: #0b0a09;
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.5)), var(--velvet);
 }
 .stand[hidden] {
   display: none;
@@ -4505,7 +4176,7 @@ s.lc {
   padding: max(10px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right)) 8px
     max(26px, env(safe-area-inset-left));
   overflow: auto;
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 4px 4px;
 }
 .stand .lead::before,
 .stand .lead::after,
@@ -4529,43 +4200,20 @@ s.lc {
 body.standing {
   overflow: hidden;
 }
-
-/* ---------- phone: the songs are one touch away from the keypad ---------- */
-.edfoot {
-  display: none;
-}
-@media (max-width: 999px) {
-  .edfoot {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .edfoot .chip {
-    display: inline-flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-  }
-  .library {
-    margin-top: 16px;
-    scroll-margin-top: 14px;
-  }
-}
 @media (max-width: 760px) {
   .lead {
-    padding: 10px 12px 12px;
+    padding: 11px 13px 14px;
     scroll-margin-top: 12px;
   }
   .ltop h2 {
-    font-size: 17px;
+    font-size: 25px;
   }
   .stand .lead {
     padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
   }
 }
 
+/* ---------- print, or save as PDF: the chart transposed on top, then the cards, in ink on white ---------- */
 @media print {
   @page {
     margin: 12mm;
@@ -4587,6 +4235,7 @@ body.standing {
   .appbar,
   .tabs,
   .side,
+  .library,
   .transport,
   .toast,
   .flash,
@@ -4616,12 +4265,12 @@ body.standing {
     --n: 4 !important;
     --row: 12mm !important;
     font-size: 17pt !important;
-  }
-  .lsec {
-    background: #000 !important;
-    color: #fff !important;
-    print-color-adjust: exact;
+    /* the bar lines are drawn as backgrounds, which browsers leave out unless told otherwise */
     -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .lx {
+    background: #fff;
   }
   .wrap,
   .cols,
@@ -4637,9 +4286,7 @@ body.standing {
   }
   .printhead h1 {
     margin: 0;
-    font-size: 22pt;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font: 400 30pt/1.15 var(--hand);
   }
   .pmeta {
     margin: 1mm 0 4mm;
@@ -4650,12 +4297,11 @@ body.standing {
     margin: 0;
     padding: 3mm 4mm;
     border: 0.3mm solid #bbb;
-    border-radius: 3mm;
-    font-size: 15pt;
-    line-height: 1.9;
+    border-radius: 1mm;
+    font: 400 18pt/1.7 var(--hand);
   }
   .pchart b {
-    font-weight: 800;
+    font-weight: 400;
   }
   .pchart span {
     color: #666;
@@ -4667,13 +4313,8 @@ body.standing {
   .pchart em {
     display: block;
     margin-top: 1mm;
-    font-size: 9pt;
-    font-style: normal;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    line-height: 1.6;
-    color: #8a4b08;
+    font: italic 500 11pt/1.6 var(--display);
+    color: #7a420a;
   }
   .pchart em:first-child {
     margin-top: 0;
@@ -4682,6 +4323,9 @@ body.standing {
   .grid {
     display: block !important;
     margin: 0 -2mm !important;
+    /* one row of cards may end or begin a page */
+    orphans: 1;
+    widows: 1;
   }
   .grid > .card {
     display: inline-block !important;
@@ -4690,49 +4334,59 @@ body.standing {
     vertical-align: top;
   }
   .grid > .sect {
+    display: block;
     margin: 2mm 2mm 3mm;
-    color: #8a4b08;
+    color: #7a420a;
     break-after: avoid;
+  }
+  .grid > .sect::after {
+    display: none;
   }
   .card,
   .card.now,
   .card.fresh {
+    --ink: #000;
+    --mute: #555;
+    --accent-ink: #7a420a;
+    --line: #ddd;
     break-inside: avoid;
     padding: 4mm !important;
     border: 0.3mm solid #bbb !important;
-    border-radius: 3mm !important;
+    border-radius: 1.5mm !important;
+    outline: 0 !important;
     background: #fff !important;
     box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
     opacity: 1 !important;
     transform: none !important;
+    color: #000;
   }
   .card::before,
   .card::after {
     display: none !important;
   }
-  .card .to,
-  .card.now .to {
-    min-width: 0 !important;
-    padding: 0 !important;
-    background: none !important;
-    box-shadow: none !important;
+  .card .hd .to {
+    font-size: 23pt !important;
     color: #000 !important;
-    text-shadow: none !important;
-    font-size: 24pt !important;
+  }
+  .card .kind {
+    font-size: 11pt;
+  }
+  svg.staff {
+    background: none;
+    box-shadow: none;
   }
   /* the chord tones on one line; of the scales, the two that fit the chord best */
   .tones {
     grid-template-columns: repeat(auto-fit, minmax(9mm, 1fr)) !important;
-    gap: 1.2mm !important;
+    border: 0.25mm solid #ccc;
+    border-radius: 1.5mm !important;
+    background: none !important;
+    box-shadow: none !important;
   }
   .tone {
     padding: 1.2mm 0.5mm !important;
-    border: 0.25mm solid #ccc;
-    border-radius: 2mm !important;
     background: none !important;
-    box-shadow: none !important;
+    color: #000;
   }
   .tone b {
     font-size: 12pt !important;
@@ -4745,5 +4399,76 @@ body.standing {
   }
   .sh span {
     display: none;
+  }
+}
+/* the smallest phones, 320 px across */
+@media (max-width: 345px) {
+  .appbar,
+  .brand {
+    gap: 8px;
+  }
+  .logo {
+    width: 29px;
+    height: 31px;
+  }
+  .ttl {
+    font-size: 21px;
+  }
+  .inst {
+    gap: 6px;
+    padding: 0 9px 0 10px;
+    font-size: 13.5px;
+  }
+  .inst .arr {
+    margin: 0 5px;
+  }
+  .kb .roots button {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .kb .act {
+    gap: 5px;
+  }
+  .kb .act button {
+    padding: 0 2px;
+    font-size: 13.5px;
+  }
+  .kb .act button.acc {
+    flex-basis: 45px;
+  }
+  .edfoot .chip {
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .sheet .seg button {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .dia button {
+    padding-inline: 1px;
+  }
+  .dia b {
+    font-size: 15.5px;
+    letter-spacing: -0.035em;
+  }
+  .dia small {
+    font-size: 10.5px;
+  }
+  .sigs small {
+    font-size: 10px;
+    letter-spacing: -0.04em;
+  }
+  .mrow {
+    gap: 4px;
+  }
+  .mrow .ibtn {
+    width: 44px;
+    height: 44px;
+  }
+  .mrow .pbtn {
+    width: 62px;
+    height: 62px;
+    margin: 0;
   }
 }

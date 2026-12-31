@@ -1,6 +1,10 @@
-Fonts bundled with Tonica under the SIL Open Font License 1.1 (text below). The sharp and flat signs come from DejaVu Sans: see DejaVu-LICENSE.txt.
-- Plus Jakarta Sans: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
-- Noto Music: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/music)
+Fonts bundled with Tonica under the SIL Open Font License 1.1 (text below). All of them are reduced to the
+characters the app needs.
+- Besley (besley.woff2, besley-italic.woff2): Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)
+- Libre Franklin (franklin.woff2, franklin-ext.woff2): Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+- Tonica Hand (hand.woff2), a reduced version of MuseJazz Text: Copyright (c) 2016, Torsten Hämmerle, Abraham Lee (https://www.musictypefoundry.com), with Reserved Font Name "MuseJazz"
+- Tonica Accidentals (accidentals.woff2), the sharp, flat and natural signs of Bravura: Copyright (c) 2019, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura"
+- Noto Music (noto-music.woff2): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/music)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

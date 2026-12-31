@@ -356,15 +356,19 @@ void main(){
  c=film(c*mix(l,vec3(1.),mix(uA.a,uB.a,uMix)));
  c+=vec3(1.,.86,.6)*max(edge,0.)*uCut*.55;
  oC=vec4(c,1.)*a*uOp;}`;
-  /* a lit display under glass */
+  /* a printed plate under varnish: the enamel front of the metronome or, with uMix 1, the mother-of-pearl in the
+     middle of the disc, whose colours move with the eye. Its own colours, only dimmed where the lamp does not reach */
   const SCREEN =
     HEAD +
     `uniform sampler2D uT;uniform float uOp,uMix;
-void main(){vec3 n=normalize(vN),v=normalize(uEye-vP);vec4 t=texture(uT,vU.xy);
- float f=.045+.955*pow(1.-max(dot(n,v),.02),5.);
- vec3 c=vec3(.006,.005,.004)+pow(t.rgb,vec3(2.2))*(1.35+uStage.z*.5)/uGain;
- c+=stage(reflect(-v,n),.12)*f*mix(.42,.2,uStage.w)*mix(.5,1.,shade(n));
- oC=vec4(film(c),1.)*uOp;}`;
+void main(){vec3 n=normalize(vN),v=normalize(uEye-vP);vec3 base=pow(texture(uT,vU.xy).rgb,vec3(2.2));
+ float f=.045+.955*pow(1.-max(dot(n,v),.02),5.),sh=shade(n);
+ if(uMix>.5){vec2 q=vU.xy*9.;
+  float w=dot(v.xz,vec2(1.6,1.2))+sin(q.x*.7+1.9*sin(q.y*.5))*.22+sin(q.y*.9-q.x*.4)*.18;
+  base*=1.+.055*cos(6.283*(w+vec3(0.,.33,.67)));}
+ float l=.60+.46*max(dot(n,uKey),0.)*sh*uStage.y+.04*uStage.z;
+ vec3 c=base*min(l,1.02)+stage(reflect(-v,n),.09)*f*mix(.25,.7,sh);
+ oC=vec4(pow(SAT(c),vec3(1./2.2))+(hash(gl_FragCoord.xy+.5)-.5)/255.,1.)*uOp;}`;
   /* light spilling around a lamp (added), and the soft shadow an object leaves on the page */
   const GLOW =
     HEAD +
@@ -644,9 +648,9 @@ precision mediump float;void main(){}`;
   }
 
   /* ---------- materials ---------- */
-  const BRASS = [0.94, 0.52, 0.17, 1],
-    GRAPHITE = [0.062, 0.063, 0.074, 0.75],
-    LACQUER = [0.012, 0.012, 0.014, 0],
+  const BRASS = [0.93, 0.56, 0.21, 1],
+    EBONY = [0.034, 0.024, 0.0195, 0.25],
+    LACQUER = [0.014, 0.0105, 0.0095, 0],
     AMBER = [1.0, 0.52, 0.12];
   const metal = (c, rough, brush, groove, kind = 1, angle = 0) => ({
     uA: c,
@@ -762,8 +766,8 @@ precision mediump float;void main(){}`;
           5,
         ),
       ),
-      led: R.mesh(extrude(pill(0.034, 0.0075), 0, 0.005, 0.003, 3)),
-      socket: R.mesh(extrude(pill(0.039, 0.0125), 0, 0.0022, 0.001, 2)),
+      led: R.mesh(extrude(pill(0, 0.0155), 0, 0.005, 0.003, 3)),
+      socket: R.mesh(extrude(pill(0, 0.0195), 0, 0.0022, 0.001, 2)),
       big: R.mesh(card(...RING[0].label)),
       small: R.mesh(card(...RING[1].label)),
       num: R.mesh(card(0.21, 0.105)),
@@ -798,9 +802,9 @@ precision mediump float;void main(){}`;
       cam.p = perspective(cam.fov, cam.aspect, 0.5, 20);
     };
     const brassKey = (k, ring) => ({
-      uA: GRAPHITE,
+      uA: EBONY,
       uB: [BRASS[0], BRASS[1], BRASS[2], 1],
-      uQ: [0.42, 0.3, 0.5, 0.1],
+      uQ: [0.42, 0.3, 0.9, 0.1],
       uW: [2, 0.16, 0.1, PI / 2],
       uK: [0, 0, 0, 0],
       uX: [ring ? 0.42 : 0.3, 0, -RING[ring].at, 0],
@@ -821,26 +825,24 @@ precision mediump float;void main(){}`;
           const cw = w * CW,
             ch = cw / 2;
           c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          const put = (k, main, small, size, weight) => {
-            const x = (k % COLS) * cw + cw / 2,
-              y = Math.floor(k / COLS) * ch + ch / 2,
-              fit = (txt, px, wt) => {
-                c.font = `${wt} ${px}px ${font}`;
-                const m = c.measureText(txt).width;
-                if (m > cw * 0.94) c.font = `${wt} ${(px * cw * 0.94) / m}px ${font}`;
-              };
-            c.fillStyle = '#f00';
-            fit(main, size, weight);
-            c.fillText(main, x, y + (small ? -ch * 0.2 : ch * 0.03));
-            if (small) {
-              c.fillStyle = '#0f0';
-              fit(small, size * 0.44, 700);
-              c.fillText(small, x, y + ch * 0.26);
-            }
+          /* one word in a cell, its capitals centred at y whatever the font, never wider than its key */
+          const word = (k, txt, dy, px, wt, ink) => {
+            c.font = `${wt} ${px}px ${font}`;
+            const m = c.measureText(txt).width;
+            if (m > cw * 0.88) c.font = `${wt} ${(px * cw * 0.88) / m}px ${font}`;
+            c.fillStyle = ink;
+            c.fillText(
+              txt,
+              (k % COLS) * cw + cw / 2,
+              Math.floor(k / COLS) * ch + ch * (0.5 + dy) + c.measureText('H').actualBoundingBoxAscent / 2,
+            );
           };
-          list.forEach(([a, b], k) => put(k, a, b, k < 12 ? ch * 0.66 : ch * 0.62, 800));
-          nums.forEach((n, k) => put(24 + k, n, '', ch * 0.78, 800));
+          const put = (k, main, small, size, wt) => {
+            word(k, main, small ? -0.13 : 0, size, wt, '#f00');
+            if (small) word(k, small, 0.3, size * 0.47, 600, '#0f0');
+          };
+          list.forEach(([a, b], k) => put(k, a, b, k < 12 ? ch * 0.66 : ch * 0.58, 700));
+          nums.forEach((n, k) => put(24 + k, n, '', ch * 0.74, 700));
         });
       },
       /* the round display in the middle: draw(context, size) */
@@ -886,7 +888,7 @@ precision mediump float;void main(){}`;
           M.glow,
           chain(move(0, 0.003, -0.66), scale(1.75, 1, 1.35)),
           { uGlow: [1, 0.46, 0.1], uMix: 0, uX: [0, 0, 0, 0] },
-          { op: 1.5 + (s.beat || 0) * 0.8 },
+          { op: 0.5 + (s.beat || 0) * 0.9 },
         );
         const letters = [],
           lamps = [];
@@ -906,7 +908,7 @@ precision mediump float;void main(){}`;
               m = mul(turnY(-(k * STEP + s.phi)), move(0, y, 0)),
               u = brassKey(k, g);
             u.uMix = min(1, on * (0.72 + 0.28 * tonic + 0.2 * now));
-            u.uGlow = AMBER.map((c) => c * (on * 0.5 + tonic * 0.7 + now * 1.1));
+            u.uGlow = AMBER.map((c) => c * (on * 0.16 + tonic * 0.24 + now * 1.1));
             u.uX[3] = now;
             add('surface', M.key[g], m, u, { cast: true });
             const px = sin(k * STEP + s.phi),
@@ -916,9 +918,9 @@ precision mediump float;void main(){}`;
               move(px * G.at, G.top + y + 0.0022, pz * G.at),
               {
                 uCell: cell(id),
-                uA: [0.96, 0.93, 0.87, 0.6],
+                uA: [0.97, 0.92, 0.82, 0.6],
                 uB: [0.045, 0.026, 0.01, 0],
-                uC2: [0.62, 0.6, 0.57],
+                uC2: [0.66, 0.59, 0.5],
                 uMix: smooth(0.35, 0.65, on),
                 uCut: on,
               },
@@ -927,21 +929,19 @@ precision mediump float;void main(){}`;
             if (s.leds[id] > 0.01) {
               const lx = px * G.at,
                 lz = pz * G.at + (g || s.pair ? G.led : 0.092),
-                ly = G.top + y + 0.0008,
-                hot = 0.55 + 0.45 * now;
+                ly = G.top + y + 0.0008;
               add('surface', M.socket, move(lx, ly, lz), FIX.socket);
               add('surface', M.led, move(lx, ly, lz), {
-                ...metal([0.4, 0.16, 0.03, 0], 0.3, 0, 0, 0),
-                uGlow: [0, 0, 0],
-                uA: [1, 0.62 + 0.3 * now, 0.22 + 0.4 * now, 0],
+                ...metal([0.95, 0.9, 0.84, 0], 0.3, 0, 0, 0),
+                uQ: [0.3, 0.3, 1, 1],
               });
-              lamps.push([lx, ly + 0.016, lz, 0.13 + 0.12 * now, s.leds[id] * hot]);
+              if (now > 0.02) lamps.push([lx, ly + 0.016, lz, 0.25, s.leds[id] * now]);
             }
           }
         add('surface', M.bezel, move(0, 0, 0), FIX.bezel, { cast: true });
         add('surface', M.collar, move(0, 0, 0), FIX.collar, { cast: true });
         for (const a of [-1.5, 1.5]) add('surface', M.bar, turnY(-a * STEP), FIX.bar, { cast: true });
-        add('screen', M.glass, move(0, 0.1, 0), { uMix: 0 }, { tex: screen });
+        add('screen', M.glass, move(0, 0.1, 0), { uMix: 1 }, { tex: screen });
         /* numerals engraved on the bezel (outer ring) and on the collar (inner ring) */
         const num = (k, a, r, y, op) =>
           op > 0.01 &&
@@ -1005,6 +1005,8 @@ precision mediump float;void main(){}`;
       ROD = 1.15,
       TRAVEL = [0.2, 1.08],
       GW = 1.1,
+      /* the brass round the pictures */
+      EDGE = 0.078,
       out = (ol) => ol.map(([x, z, nx, nz]) => [x, z, -nx, -nz]),
       trap = (m, a, b, ra, rb) =>
         out(
@@ -1052,8 +1054,8 @@ precision mediump float;void main(){}`;
         ),
       ),
       frame: R.mesh(extrude(trap(0.052, V0 - 0.026, V1 + 0.026, 0.05, 0.04), 0, 0.03, 0.012)),
-      upper: R.mesh(plate(trap(0.078, VJ, V1, 0, 0.024), GW, V1 - VJ, VJ)),
-      lower: R.mesh(plate(trap(0.078, V0, VJ, 0.03, 0), GW, VJ - V0, V0)),
+      upper: R.mesh(plate(trap(EDGE, VJ, V1, 0, 0.024), GW, V1 - VJ, VJ)),
+      lower: R.mesh(plate(trap(EDGE, V0, VJ, 0.03, 0), GW, VJ - V0, V0)),
       rod: R.mesh(
         extrude(
           out(
@@ -1150,11 +1152,19 @@ precision mediump float;void main(){}`;
       };
     const view = {
       kind: '3d',
-      /* the two pictures on the front. scale: draw(context, width, height, at, pivot), at(pos) is the height, in
-         pixels, of the mark the weight points to; readout: draw(context, width, height) */
+      /* the two pictures on the front. scale: draw(context, width, height, at, pivot, wide), at(pos) is the height, in
+         pixels, of the mark the weight points to, wide(y) how far the plate goes from its middle at that height;
+         readout: draw(context, width, height) */
       scale(draw) {
         scaleTex.paint((c, w, h) =>
-          draw(c, w, h, (pos) => h - (PIV - VJ + TRAVEL[0] + pos * (TRAVEL[1] - TRAVEL[0])) * px, h - (PIV - VJ) * px),
+          draw(
+            c,
+            w,
+            h,
+            (pos) => h - (PIV - VJ + TRAVEL[0] + pos * (TRAVEL[1] - TRAVEL[0])) * px,
+            h - (PIV - VJ) * px,
+            (y) => (half(VJ + (h - y) / px) - EDGE) * px,
+          ),
         );
       },
       readout(draw) {

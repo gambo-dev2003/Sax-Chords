@@ -196,26 +196,28 @@ const CLAIM = {
   es: ['Acordes, escalas<br>y tonalidades para<br><em>tu instrumento</em>', 'Transportados, para leer y escuchar'],
 };
 
-const face = (
-  base,
-) => `@font-face{font-family:J;font-weight:400 800;src:url(${base}fonts/jakarta-latin.woff2) format('woff2')}
-@font-face{font-family:J;font-weight:400 800;src:url(${base}fonts/jakarta-latin-ext.woff2) format('woff2');unicode-range:U+0100-02FF}`;
-/* a dark stage with the light from above, a headline, and the app in its frame */
-const frame = (base, [h1, sub = ''], o) => `<!doctype html><html><head><meta charset="utf-8"><style>
+/* the letters and the colours of the app */
+const face = (base) => `@font-face{font-family:B;font-weight:500 900;src:url(${base}fonts/besley.woff2) format('woff2')}
+@font-face{font-family:B;font-style:italic;font-weight:400 900;src:url(${base}fonts/besley-italic.woff2) format('woff2')}
+@font-face{font-family:F;font-weight:400 800;src:url(${base}fonts/franklin.woff2) format('woff2')}
+h1{font-family:B,serif;font-weight:700;letter-spacing:-.02em;color:#fff4e2;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+h1 em{font-weight:600;letter-spacing:-.015em;color:#f3c777}
+p{font-family:F,sans-serif;font-weight:500;color:#f0cfc0;text-shadow:0 1px 2px rgba(0,0,0,.4)}`;
+/* the velvet of the app, a headline, and the app in its frame */
+const frame = (base, [h1, sub = ''], o, cloth) => `<!doctype html><html><head><meta charset="utf-8"><style>
 ${face(base)}
-html,body{margin:0;width:${o.w}px;height:${o.h}px;overflow:hidden;background:#0c0d10}
-body{font-family:J,sans-serif;background:radial-gradient(${o.glow} at 50% -4%,rgba(244,174,69,.3),rgba(244,174,69,.08) 45%,rgba(244,174,69,0) 72%),#0c0d10;color:#f3eee6}
-h1{margin:${o.top}px 20px 0;text-align:center;font-size:${o.size}px;line-height:1.08;font-weight:800;letter-spacing:-.045em}
-h1 em{font-style:normal;color:#f4ae45}
-p{margin:15px 20px 0;text-align:center;font-size:17px;font-weight:500;letter-spacing:-.01em;color:#a9a9af}
+html,body{margin:0;width:${o.w}px;height:${o.h}px;overflow:hidden;background:#2a0b13}
+body{background:radial-gradient(${o.glow} at 50% 0,rgba(0,0,0,0) 40%,rgba(12,2,5,.62)),url(${cloth}) 0 0/100% 100%}
+h1{margin:${o.top}px 0 0;text-align:center;font-size:${o.size}px;line-height:1.12;white-space:nowrap}
+p{margin:14px 20px 0;text-align:center;font-size:17px}
 .dev{position:absolute;left:${(o.w - o.fw) / 2 - 9}px;top:${o.y}px;width:${o.fw}px;height:${o.fh}px;padding:9px;border-radius:${o.r + 9}px;
-  background:linear-gradient(180deg,#3a3b41,#17181c 14%,#101114);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(0,0,0,.6),0 0 110px 20px rgba(244,174,69,.1),0 40px 90px rgba(0,0,0,.7)}
-iframe{border:0;width:${o.fw}px;height:${o.fh}px;display:block;border-radius:${o.r}px;background:#0c0d10}
+  background:linear-gradient(180deg,#4a3a31,#1c1310 12%,#0f0907);box-shadow:inset 0 1px 0 rgba(255,236,206,.3),0 0 0 1.5px #a97a35,0 0 0 2.5px rgba(20,4,8,.8),0 18px 30px rgba(8,1,3,.5),0 44px 90px rgba(8,1,3,.75)}
+iframe{border:0;width:${o.fw}px;height:${o.fh}px;display:block;border-radius:${o.r}px;background:#38101a}
 </style></head><body><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}<div class="dev"><iframe></iframe></div></body></html>`;
 
 const KINDS = [
-  ['telefono', PHONE, { w: 540, h: 960, top: 52, size: 42, glow: '110% 50%', y: 262, fw: 400, fh: 860, r: 42 }, 2],
-  ['tablet', TABLET, { w: 1536, h: 960, top: 34, size: 50, glow: '80% 60%', y: 126, fw: 1250, fh: 830, r: 26 }, 1.25],
+  ['telefono', PHONE, { w: 540, h: 960, top: 50, size: 38, glow: '120% 80%', y: 254, fw: 400, fh: 860, r: 42 }, 2],
+  ['tablet', TABLET, { w: 1536, h: 960, top: 32, size: 50, glow: '90% 90%', y: 122, fw: 1250, fh: 834, r: 26 }, 1.25],
 ];
 
 (async () => {
@@ -263,6 +265,28 @@ const KINDS = [
         s.named && [{ n: NAME[lang], q: s.st.q, from: 'C' }],
       ],
     );
+  /* the moving ground of the app alone, under a stronger lamp, as a picture w×h */
+  const velvet = async (w, h, k) => {
+    const ctx = await context('it', w, h, k);
+    const page = await ctx.newPage();
+    await page.addInitScript(() =>
+      addEventListener('DOMContentLoaded', () => {
+        const s = document.documentElement.style;
+        s.setProperty('--velvet-lit', '#8c2a3f');
+        s.setProperty('--velvet', '#4a1220');
+        s.setProperty('--velvet-deep', '#1c060d');
+      }),
+    );
+    await page.goto(BASE);
+    await remember(page, 'it', { st: {} });
+    await page.reload();
+    await page.waitForSelector('canvas.stage');
+    await page.addStyleTag({ content: '.wrap,.scrim,.toast{display:none!important}' });
+    await page.waitForTimeout(600);
+    const shot = await page.screenshot({ type: 'jpeg', quality: 92 });
+    await ctx.close();
+    return 'data:image/jpeg;base64,' + shot.toString('base64');
+  };
   const save = async (page, name) => {
     /* a focus inside the frame may have scrolled the page around it */
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -274,10 +298,11 @@ const KINDS = [
     for (const [kind, shots, o, k] of KINDS) {
       const list = shots.filter((s) => !ONLY || ONLY.test(`${kind}-${lang}-${s.file}`));
       if (!list.length) continue;
+      const cloth = await velvet(o.w, o.h, k);
       const ctx = await context(lang, o.w, o.h, k);
       const page = await ctx.newPage();
       for (const s of list) {
-        await load(page, frame(BASE, s[lang], o));
+        await load(page, frame(BASE, s[lang], o, cloth));
         await remember(page, lang, s);
         await page.$eval('iframe', (f, src) => (f.src = src), BASE + '#' + s.hash);
         const f = await (await page.waitForSelector('iframe')).contentFrame();
@@ -310,6 +335,7 @@ const KINDS = [
       content: `*{animation:none!important}html,body,.wrap,.view,.glass{background:none!important;box-shadow:none!important;border-color:transparent!important}
         body::before,body::after,.stage,.glass::before,.glass::after{display:none!important}`,
     });
+    const logo = await page.$eval('.logo', (e) => e.outerHTML);
     const disc = (await page.locator('#wheel .wview').screenshot({ omitBackground: true })).toString('base64');
     const g = await context(lang, 1024, 500, 1);
     const art = await g.newPage();
@@ -318,16 +344,17 @@ const KINDS = [
       art,
       `<!doctype html><html><head><meta charset="utf-8"><style>${face(BASE)}
 html,body{margin:0;width:1024px;height:500px;overflow:hidden}
-body{position:relative;font-family:J,sans-serif;color:#f3eee6;background:radial-gradient(60% 120% at 74% -12%,rgba(244,174,69,.42),rgba(244,174,69,.1) 48%,rgba(244,174,69,0) 75%),#0c0d10}
-.b{position:absolute;left:58px;top:52px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.04em}
-.b img{width:56px;height:56px;border-radius:14px}
-h1{position:absolute;left:58px;top:140px;margin:0;font-size:53px;line-height:57px;font-weight:800;letter-spacing:-.05em}
-h1 em{font-style:normal;color:#f4ae45}
-p{position:absolute;left:60px;top:334px;margin:0;font-size:20px;font-weight:500;color:#b4b3b6}
-.d{position:absolute;left:478px;top:-14px;width:590px}
-</style></head><body><img class="d" src="data:image/png;base64,${disc}"><div class="b"><img src="${BASE}icon-192.png">Tonica</div><h1>${h1}</h1><p>${sub}</p></body></html>`,
+body{position:relative;background:radial-gradient(90% 120% at 66% 30%,rgba(0,0,0,0) 40%,rgba(12,2,5,.66)),url(${await velvet(1024, 500, 1)})}
+.b{position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:15px;font:700 34px/1 B,serif;letter-spacing:-.02em;color:#fff4e2;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.b svg{width:44px;height:47px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}
+h1{position:absolute;left:56px;top:136px;margin:0;font-size:47px;line-height:55px;white-space:nowrap}
+p{position:absolute;left:58px;top:330px;margin:0;font-size:20px}
+.d{position:absolute;left:478px;top:-14px;width:590px;filter:drop-shadow(0 26px 26px rgba(8,1,3,.6))}
+</style></head><body><img class="d" src="data:image/png;base64,${disc}"><div class="b">${logo}Tonica</div><h1>${h1}</h1><p>${sub}</p></body></html>`,
     );
     await art.evaluate(() => document.fonts.ready);
+    /* a longer headline gets smaller letters, so that it stays clear of the disc */
+    await art.$eval('h1', (e) => (e.style.fontSize = Math.min(47, (47 * 410) / e.offsetWidth) + 'px'));
     await art.waitForTimeout(300);
     await save(art, 'grafica-' + lang);
     await g.close();

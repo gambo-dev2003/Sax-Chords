@@ -1,5 +1,5 @@
 {
-  const APP_VERSION = '2.0.0';
+  const APP_VERSION = '2.1.0';
   const LET = 'CDEFGAB',
     IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     PC = [0, 2, 4, 5, 7, 9, 11];
@@ -212,11 +212,19 @@
     ['Minore', 'Am7b5 D7b9 Gm6'],
     ['In italiano', 'Lam7 Re7 Solmaj7 Mi7'],
   ];
+  /* the browser bar takes the colour of the lining at the top of the page: by day, and in the dark */
+  const BAR = {
+    red: ['#7c2839', '#4d1623'],
+    blue: ['#28487b', '#182d51'],
+    green: ['#245a46', '#16392c'],
+    black: ['#4d443f', '#2c2724'],
+  };
   const st = {
     from: 'C',
     sax: 'alto',
     names: 'it',
     theme: 'auto',
+    velvet: 'red',
     q: 'Cm7 F7 Bbmaj7',
     key: 'Sib',
     lib: '0,0',
@@ -257,6 +265,7 @@
   st.vol = Math.min(1, Math.max(0, Number(st.vol)));
   if (isNaN(st.vol)) st.vol = 0.8;
   if (!['auto', 'full', 'lite'].includes(st.fx)) st.fx = 'auto';
+  if (!BAR[st.velvet]) st.velvet = 'red';
   if (!INS[st.from]) st.from = 'C';
   if (typeof st.set !== 'string') st.set = '';
   st.cir =
@@ -292,7 +301,7 @@
     'La più alto': 'Higher A',
     'Suona la nota di riferimento': 'Play the reference note',
     'Nota di riferimento': 'Reference note',
-    '· scritta per il tuo strumento': '· as written for your instrument',
+    'scritta per il tuo strumento': 'as written for your instrument',
     "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
       'The microphone is used only while the tuner is on: the sound is analysed on the device and is never recorded or sent.',
     'Suona una nota': 'Play a note',
@@ -307,7 +316,7 @@
     'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.':
       'Permission denied: allow the microphone in the site settings, then try again.',
     'Nessun microfono trovato.': 'No microphone found.',
-    'Accordi della partitura': 'Chords from the score',
+    'Partitura in': 'Score in',
     'Scrivi gli accordi…': 'Type the chords…',
     'Cancella tutto': 'Clear all',
     Bemolle: 'Flat',
@@ -351,7 +360,7 @@
     Andamento: 'Tempo marking',
     'Tempo (metrica)': 'Time signature',
     'Tempo personalizzato': 'Custom time signature',
-    '· battiti / unità · accenti': '· beats / unit · accents',
+    'battiti / unità · accenti': 'beats / unit · accents',
     'Battiti per battuta': 'Beats per bar',
     'Unità di tempo': 'Beat unit',
     'es. 2+2+3': 'e.g. 2+2+3',
@@ -366,7 +375,7 @@
     'Lampeggio dello schermo a ogni battito': 'Flash the screen on every beat',
     'Lampeggio dello schermo': 'Screen flash',
     'Battute per accordo': 'Bars per chord',
-    '· se non usi le stanghette |': "· when you don't use bar lines |",
+    'se non usi le stanghette |': "when you don't use bar lines |",
     Impostazioni: 'Settings',
     Chiudi: 'Close',
     'La partitura è scritta in': 'The score is written in',
@@ -399,6 +408,11 @@
     Automatico: 'Automatic',
     Chiaro: 'Light',
     Scuro: 'Dark',
+    Velluto: 'Velvet',
+    Bordeaux: 'Burgundy',
+    Blu: 'Blue',
+    Verde: 'Green',
+    Nero: 'Black',
     'Effetti grafici': 'Visual effects',
     Automatici: 'Automatic',
     Completi: 'Full',
@@ -426,7 +440,7 @@
     Ascolta: 'Play',
     'fondam.': 'root',
     'Scale per improvvisare': 'Scales to improvise',
-    "<i>evidenziate</i> le note dell'accordo": 'chord tones <i>highlighted</i>',
+    "<i>note</i> dell'accordo": 'chord <i>notes</i>',
     Altre: 'Other',
     scale: 'scales',
     ' di ': ' on ',
@@ -687,7 +701,7 @@
     'La più alto': 'La más agudo',
     'Suona la nota di riferimento': 'Tocar la nota de referencia',
     'Nota di riferimento': 'Nota de referencia',
-    '· scritta per il tuo strumento': '· escrita para tu instrumento',
+    'scritta per il tuo strumento': 'escrita para tu instrumento',
     "Il microfono serve solo mentre l'accordatore è acceso: il suono viene analizzato sul dispositivo e non viene registrato né inviato.":
       'El micrófono solo se usa mientras el afinador está encendido: el sonido se analiza en el dispositivo y nunca se graba ni se envía.',
     'Suona una nota': 'Toca una nota',
@@ -702,7 +716,7 @@
     'Permesso negato: consenti il microfono nelle impostazioni del sito, poi riprova.':
       'Permiso denegado: permite el micrófono en los ajustes del sitio y vuelve a intentarlo.',
     'Nessun microfono trovato.': 'No se encontró ningún micrófono.',
-    'Accordi della partitura': 'Acordes de la partitura',
+    'Partitura in': 'Partitura en',
     'Scrivi gli accordi…': 'Escribe los acordes…',
     'Cancella tutto': 'Borrar todo',
     Bemolle: 'Bemol',
@@ -746,7 +760,7 @@
     Andamento: 'Tempo',
     'Tempo (metrica)': 'Compás',
     'Tempo personalizzato': 'Compás personalizado',
-    '· battiti / unità · accenti': '· pulsos / figura · acentos',
+    'battiti / unità · accenti': 'pulsos / figura · acentos',
     'Battiti per battuta': 'Pulsos por compás',
     'Unità di tempo': 'Figura del pulso',
     'es. 2+2+3': 'p. ej. 2+2+3',
@@ -761,7 +775,7 @@
     'Lampeggio dello schermo a ogni battito': 'Destello de pantalla en cada pulso',
     'Lampeggio dello schermo': 'Destello de pantalla',
     'Battute per accordo': 'Compases por acorde',
-    '· se non usi le stanghette |': '· si no usas barras de compás |',
+    'se non usi le stanghette |': 'si no usas barras de compás |',
     Impostazioni: 'Ajustes',
     Chiudi: 'Cerrar',
     'La partitura è scritta in': 'La partitura está escrita en',
@@ -794,6 +808,11 @@
     Automatico: 'Automático',
     Chiaro: 'Claro',
     Scuro: 'Oscuro',
+    Velluto: 'Terciopelo',
+    Bordeaux: 'Burdeos',
+    Blu: 'Azul',
+    Verde: 'Verde',
+    Nero: 'Negro',
     'Effetti grafici': 'Efectos visuales',
     Automatici: 'Automáticos',
     Completi: 'Completos',
@@ -821,7 +840,7 @@
     Ascolta: 'Escuchar',
     'fondam.': 'fund.',
     'Scale per improvvisare': 'Escalas para improvisar',
-    "<i>evidenziate</i> le note dell'accordo": 'notas del acorde <i>resaltadas</i>',
+    "<i>note</i> dell'accordo": '<i>notas</i> del acorde',
     Altre: 'Otras',
     scale: 'escalas',
     ' di ': ' de ',
@@ -1541,7 +1560,8 @@
       g += `<line x1="${x0}" x2="${x0 + sp * (S - 1)}" y1="${y0 + k * fh}" y2="${y0 + k * fh}" class="${k === 0 && base === 1 ? 'nut' : 'fret'}"/>`;
     for (let i = 0; i < S; i++)
       g += `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y0 + N * fh}" class="str" stroke-width="${(0.6 + (S - 1 - i) * 0.22).toFixed(2)}"/>`;
-    if (base > 1) g += `<text x="${x0 - 6}" y="${Y(base) + 3}" text-anchor="end" class="fn">${base}</text>`;
+    /* the number of the fret, clear of a dot on the lowest string */
+    if (base > 1) g += `<text x="${x0 - 9.5}" y="${Y(base) + 3.3}" text-anchor="end" class="fn">${base}</text>`;
     const mn = fr.length ? Math.min(...fr) : 0,
       bar = v.f.map((f, i) => (f === mn ? i : -1)).filter((i) => i >= 0);
     if (mn > 0 && bar.length >= 2) {
@@ -1560,7 +1580,7 @@
       else
         g += `<circle cx="${X(i)}" cy="${Y(f)}" r="7.2" class="${rt ? 'rt' : 'dt'}"/><text x="${X(i)}" y="${Y(f) + 3.3}" text-anchor="middle" class="${rt ? 'rk' : 'k'}">${esc(t)}</text>`;
     });
-    return `<svg class="shape" viewBox="0 0 ${W} ${y0 + N * fh + 6}" role="img" aria-label="${T('Diteggiatura')}: ${v.f.map((f) => (f < 0 ? 'x' : f)).join(' ')}">${g}</svg>`;
+    return `<svg class="shape" viewBox="-2 0 ${W} ${y0 + N * fh + 6}" role="img" aria-label="${T('Diteggiatura')}: ${v.f.map((f) => (f < 0 ? 'x' : f)).join(' ')}">${g}</svg>`;
   }
   function shapesD(ns, B, I, V) {
     const guitar = I.tun.length >= 6;
@@ -2392,7 +2412,8 @@
       ns = spell(R, ivs),
       B = c.bass ? trans(c.bass, dl, ds) : null;
     const sym = nm(R) + qsym(c.q) + (B ? '/' + nm(B) : ''),
-      symH = csym(nm(R), c.q, B && nm(B));
+      symH = csym(nm(R), c.q, B && nm(B)),
+      wide = (0.68 * (nm(R).length + (B ? nm(B).length + 0.6 : 0)) + 0.36 * qsym(c.q).length).toFixed(2);
     const I = SAX[st.sax],
       V = I.dia === 'fret' && !I.nofret ? voicings(ns, B, I) : null,
       first = V && V.list[0],
@@ -2417,10 +2438,10 @@
     });
     return {
       card,
-      html: `<article class="card glass" id="${id}"><i class="glare" aria-hidden="true"></i><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
+      html: `<article class="card glass" id="${id}"><i class="glare" aria-hidden="true"></i><div class="hd"><div>${same ? '' : `<span class="orig">${esc(tok)} ${T('in partitura')}</span>`}<div class="to" style="--l:${wide}" aria-label="${esc(sym)}">${symH}</div><div class="kind">${esc(T(label))}${B ? ' · ' + T('basso') + ' ' + esc(nm(B)) : ''}</div></div>
   <button class="ibtn" data-p="${ci}" aria-label="${T('Ascolta')} ${esc(sym)}">${PLAY}</button></div>${staff(notes, B ? 1 : 0)}${dia(ns, B, V)}
   <div class="tones">${ns.map((x) => `<div class="tone${x.k === '1' ? ' r' : ''}"><b>${esc(nm(x.t))}</b><span>${x.k === '1' ? T('fondam.') : esc(x.k.replace('bb', '𝄫').replace('b', '♭').replace('#', '♯'))}</span>${odd(x.t) ? `<span> = ${esc(nm(simple(pcOf(x.t), Math.sign(x.t.A))))}</span>` : ''}</div>`).join('')}</div>
-  <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>· ${T("<i>evidenziate</i> le note dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
+  <div class="scales"><div class="sh">${T('Scale per improvvisare')} <span>${T("<i>note</i> dell'accordo")}</span></div>${rows.slice(0, 3).join('')}
   ${rows.length > 3 ? `<details><summary>${T('Altre')} ${rows.length - 3} ${T('scale')} ${ARR}</summary>${rows.slice(3).join('')}</details>` : ''}</div></article>`,
     };
   }
@@ -2510,7 +2531,7 @@
       const h = $('lead').clientHeight - g.offsetTop - 12;
       f = 0;
       for (const c of [4, 8]) {
-        let x = Math.min(76, (w / c) * 0.235);
+        let x = Math.min(76, (w / c) * 0.275);
         while (x > 15 && lines(c) * x * 1.45 + names(x) > h) x -= 0.5;
         if (x > f) [cols, f] = [c, x];
       }
@@ -2520,16 +2541,21 @@
     g.style.setProperty('--row', row + 'px');
     g.style.fontSize = f + 'px';
     const li = [...g.querySelectorAll('.li')],
-      room = (e) => e.parentNode.clientWidth / (e.offsetWidth + f * 0.62);
+      room = (e) => {
+        const b = e.parentNode;
+        return (b.clientWidth - parseFloat(getComputedStyle(b).paddingLeft)) / (e.offsetWidth + f * 0.2);
+      };
     li.forEach((e) => {
       e.style.fontSize = '';
-      e.classList.remove('two');
+      e.classList.remove('two', 'duo');
     });
     let k = li.map(room);
-    /* too many chords to read them on one line: two lines */
-    const two = li.map((e, i) => k[i] * f < 11.5 && e.children.length > 2);
-    li.forEach((e, i) => two[i] && e.classList.add('two'));
-    k = k.map((x, i) => (two[i] ? Math.min(room(li[i]), row / (f * 2.5)) : x));
+    /* chords that would come out too small on one line take two: a pair as in a jazz grid, the first at the top
+       left, the second at the bottom right */
+    const least = up ? f * 0.56 : 11.5,
+      two = li.map((e, i) => k[i] * f < least && e.children.length > 1);
+    li.forEach((e, i) => two[i] && e.classList.add(e.children.length > 2 ? 'two' : 'duo'));
+    k = k.map((x, i) => (two[i] ? Math.min(room(li[i]), row / (f * 2.8)) : x));
     li.forEach((e, i) => {
       if (k[i] < 1) e.style.fontSize = ([0.88, 0.78, 0.7, 0.62, 0.55, 0.48].find((x) => x <= k[i]) || 0.42) + 'em';
     });
@@ -3428,8 +3454,9 @@
     document.fonts?.load &&
     Promise.race([
       Promise.all([
-        document.fonts.load("800 40px 'Plus Jakarta Sans'"),
-        document.fonts.load("800 40px 'Tonica Accidentals'", '♯♭'),
+        document.fonts.load('700 40px Besley'),
+        document.fonts.load('italic 500 40px Besley'),
+        document.fonts.load("700 40px 'Tonica Accidentals'", '♯♭'),
       ]).catch(() => {}),
       new Promise((r) => setTimeout(r, 1500)),
     ]);
@@ -3456,7 +3483,7 @@
 
   /* ---------- circle of keys: the disc ---------- */
   const CSTEP = Math.PI / 6,
-    WFONT = "'Plus Jakarta Sans','Tonica Accidentals','Noto Music',sans-serif",
+    WFONT = "Besley,'Tonica Accidentals','Noto Music',Georgia,serif",
     /* the degree of each key in the window: outer ring left, middle, right, then the inner ring; the last one
        is the major dominant of a minor key, four places clockwise */
     WNUM = ['IV', 'I', 'V', 'ii', 'vi', 'iii', 'VI', 'III', 'VII', 'iv', 'i', 'v', 'V'],
@@ -3523,12 +3550,12 @@
       });
     nums += num(12, 4 * CSTEP, 107.6);
     host.innerHTML = `<svg class="wflat" viewBox="-122 -122 244 244" aria-hidden="true"><defs>
-<linearGradient id="wfb" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f7d58a"/><stop offset=".5" stop-color="#d9973a"/><stop offset="1" stop-color="#9a5c17"/></linearGradient>
-<linearGradient id="wfk" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#34353d"/><stop offset="1" stop-color="#22232a"/></linearGradient>
-<linearGradient id="wfl" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#f3c871"/><stop offset="1" stop-color="#d69133"/></linearGradient>
-<radialGradient id="wfh"><stop offset="0" stop-color="#2a1e0c"/><stop offset="1" stop-color="#0a0805"/></radialGradient></defs>
-<circle r="117.5" fill="url(#wfb)"/><circle r="113" class="wtk" pathLength="72"/><circle r="100.6" fill="#07070a"/>
-<g class="wring">${g}</g><g class="wlab">${Array.from({ length: 24 }, (_, i) => `<g class="wt${i > 11 ? ' in' : ''}"><text></text><text class="wo"></text><path class="wled" d="M-3.6 0H3.6"/></g>`).join('')}</g>
+<linearGradient id="wfb" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fbe9b8"/><stop offset=".5" stop-color="#cf9b48"/><stop offset="1" stop-color="#87591f"/></linearGradient>
+<linearGradient id="wfk" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#3b2c25"/><stop offset="1" stop-color="#1d1512"/></linearGradient>
+<linearGradient id="wfl" gradientUnits="userSpaceOnUse" x1="0" y1="-99" x2="0" y2="-40"><stop offset="0" stop-color="#f5dc9f"/><stop offset="1" stop-color="#cf9a44"/></linearGradient>
+<radialGradient id="wfh" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6ecdf"/><stop offset=".75" stop-color="#ecdfe3"/><stop offset="1" stop-color="#d8dfe2"/></radialGradient></defs>
+<circle r="117.5" fill="url(#wfb)"/><circle r="113" class="wtk" pathLength="72"/><circle r="100.6" fill="#0c0706"/>
+<g class="wring">${g}</g><g class="wlab">${Array.from({ length: 24 }, (_, i) => `<g class="wt${i > 11 ? ' in' : ''}"><text></text><text class="wo"></text><path class="wled" d="M0 0h.01"/></g>`).join('')}</g>
 <path class="wbar" d="M${at(38, -1.5 * CSTEP)}L${at(100.6, -1.5 * CSTEP)}M${at(38, 1.5 * CSTEP)}L${at(100.6, 1.5 * CSTEP)}"/>
 <circle r="38.6" fill="url(#wfb)"/><circle r="26.2" fill="url(#wfh)"/>${nums}
 <g class="whub"><text class="hk" y="-10"></text><text class="hs" y="8"></text></g></svg>`;
@@ -3578,6 +3605,32 @@
     };
   }
 
+  /* a round of mother-of-pearl: pale veins that turn around the centre, pink, green and blue */
+  function nacre(c, s) {
+    c.fillStyle = '#f4ece0';
+    c.fillRect(0, 0, s, s);
+    const TINT = ['#f6d9dc', '#dbe9f0', '#f8f0d4', '#d9eedf', '#efdaec', '#dfe8f6'];
+    for (let i = 0; i < 46; i++) {
+      const a = i * 2.4,
+        r = s * (0.06 + 0.46 * ((i * 0.618) % 1)),
+        x = s / 2 + Math.cos(a) * r * 0.8,
+        y = s / 2 + Math.sin(a) * r * 0.8,
+        w = s * (0.12 + 0.1 * ((i * 0.37) % 1)),
+        g = c.createRadialGradient(0, 0, 0, 0, 0, w);
+      g.addColorStop(0, TINT[i % 6]);
+      g.addColorStop(1, 'rgba(244,236,224,0)');
+      c.save();
+      c.translate(x, y);
+      c.rotate(a * 0.7 + 0.6);
+      c.scale(1.7, 0.55);
+      c.globalAlpha = 0.75;
+      c.fillStyle = g;
+      c.fillRect(-w, -w, 2 * w, 2 * w);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+  }
+
   /* the real one: scene3d.js draws it, here is only what is printed on it */
   function solidWheel(host) {
     host.replaceChildren();
@@ -3590,24 +3643,21 @@
     const paint = v.hub;
     v.hub = (name, sign) =>
       paint((c, s) => {
-        const g = c.createRadialGradient(s / 2, s * 0.35, 10, s / 2, s / 2, s * 0.6);
-        g.addColorStop(0, '#241a0a');
-        g.addColorStop(1, '#060504');
-        c.fillStyle = g;
-        c.fillRect(0, 0, s, s);
+        nacre(c, s);
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        const text = (txt, y, px, wt, col, blur) => {
-          c.font = `${wt} ${px}px ${WFONT}`;
+        const text = (txt, y, px, style, col) => {
+          c.font = `${style} ${px}px ${WFONT}`;
           const m = c.measureText(txt).width;
-          if (m > s * 0.72) c.font = `${wt} ${(px * s * 0.72) / m}px ${WFONT}`;
-          c.shadowColor = 'rgba(255,170,60,.7)';
-          c.shadowBlur = blur;
+          if (m > s * 0.7) c.font = `${style} ${(px * s * 0.7) / m}px ${WFONT}`;
+          /* cut into the shell: a light edge below each letter */
+          c.fillStyle = 'rgba(255,255,255,.75)';
+          c.fillText(txt, s / 2, y + s * 0.006);
           c.fillStyle = col;
           c.fillText(txt, s / 2, y);
         };
-        text(sign, s * 0.56, s * 0.34, 800, '#ffc266', 26);
-        text(name.toUpperCase(), s * 0.28, s * 0.09, 800, '#dfae69', 8);
+        text(sign, s * 0.57, s * 0.32, '700', '#1f130d');
+        text(name, s * 0.29, s * 0.115, 'italic 500', '#3d2a1e');
       });
     return v;
   }
@@ -4231,6 +4281,8 @@
     [9, 8],
     [12, 8],
   ];
+  /* a time signature as it is printed: one figure over the other */
+  const stacked = (n, d) => `<span class="ts" aria-hidden="true">${n}<br>${d}</span>`;
   function defG(n, d) {
     if (d >= 8 && n % 3 === 0 && n > 3) return Array(n / 3).fill(3);
     if (n === 5) return [3, 2];
@@ -4283,9 +4335,11 @@
     $('msig').innerHTML =
       SIGS.map(([n, d]) => {
         const dg = defG(n, d);
-        return `<button data-v="${n}/${d}" aria-pressed="${n === st.sn && st.sd === d}">${n}/${d}${dg.length > 1 ? `<small>${dg.join('+')}</small>` : ''}</button>`;
+        return `<button data-v="${n}/${d}" aria-label="${n}/${d}${dg.length > 1 ? ', ' + dg.join('+') : ''}" aria-pressed="${n === st.sn && st.sd === d}">${stacked(n, d)}${dg.length > 1 ? `<small>${dg.join('+')}</small>` : ''}</button>`;
       }).join('') +
-      (custom ? `<button aria-pressed="true">${st.sn}/${st.sd}<small>${T('pers.')}</small></button>` : '');
+      (custom
+        ? `<button aria-label="${st.sn}/${st.sd}, ${T('pers.')}" aria-pressed="true">${stacked(st.sn, st.sd)}<small>${T('pers.')}</small></button>`
+        : '');
     $('mmark').innerHTML = MARKS.map(
       ([n, v]) =>
         `<button class="chip${TN(st.bpm) === n ? ' on' : ''}" data-m="${v}">${n} <span class="v">${v}</span></button>`,
@@ -4379,12 +4433,12 @@
     const name = TN(st.bpm),
       G = groupsNow(),
       read = [st.bpm, st.sn, st.sd, G, N.dot].join();
-    /* one glass, two pictures: the same light runs across both. y0: where this one begins */
-    const glass = (c, w, h, y0) => {
-      const g = c.createRadialGradient(w / 2, 250 - y0, 20, w / 2, 430 - y0, 640);
-      g.addColorStop(0, '#2c200e');
-      g.addColorStop(1, '#080604');
-      c.shadowBlur = 0;
+    /* one enamel plate, two pictures: the same shading runs across both. y0: where this one begins */
+    const enamel = (c, w, h, y0) => {
+      const g = c.createRadialGradient(w / 2, 420 - y0, 120, w / 2, 470 - y0, 760);
+      g.addColorStop(0, '#fffaf0');
+      g.addColorStop(0.55, '#f7edda');
+      g.addColorStop(1, '#dcc9a5');
       c.globalAlpha = 1;
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
@@ -4392,10 +4446,10 @@
     };
     if (name !== nScale) {
       nScale = name;
-      N.view.scale((c, w, h, at, pivot) => {
+      N.view.scale((c, w, h, at, pivot, wide) => {
         const x = w / 2;
-        glass(c, w, h, 0);
-        c.strokeStyle = 'rgba(255,190,100,.2)';
+        enamel(c, w, h, 0);
+        c.strokeStyle = 'rgba(60,38,20,.35)';
         c.lineWidth = 2;
         c.beginPath();
         c.moveTo(x, at(1.03));
@@ -4404,7 +4458,7 @@
         for (const b of TICKS) {
           const y = at(posOf(b)),
             big = NUMBERED.includes(b);
-          c.strokeStyle = big ? '#e0a650' : 'rgba(214,156,78,.5)';
+          c.strokeStyle = big ? '#2a1a10' : 'rgba(60,38,20,.6)';
           c.lineWidth = big ? 3 : 2;
           c.beginPath();
           c.moveTo(x - 18, y);
@@ -4414,9 +4468,9 @@
           c.stroke();
           if (!big) continue;
           c.textAlign = 'right';
-          c.fillStyle = '#eec07a';
-          c.font = `700 28px ${WFONT}`;
-          c.fillText(b, x - 54, y + 1);
+          c.fillStyle = '#24160d';
+          c.font = `700 29px ${WFONT}`;
+          c.fillText(b, x - 53, y + 1);
         }
         c.textAlign = 'left';
         const used = [];
@@ -4425,30 +4479,28 @@
             y = at((posOf(EDGES[k]) + posOf(EDGES[k + 1])) / 2);
           if (used.some((u) => Math.abs(u - y) < 28)) continue;
           used.push(y);
-          c.shadowColor = 'rgba(255,170,60,.8)';
-          c.shadowBlur = on ? 16 : 0;
-          c.fillStyle = on ? '#ffd48c' : 'rgba(214,166,98,.7)';
-          c.font = `${on ? 800 : 600} ${on ? 29 : 25}px ${WFONT}`;
-          c.fillText(TN(EDGES[k]), x + 56, y + 1);
+          c.fillStyle = on ? '#8c1d2c' : '#5e4836';
+          /* the current one is larger, as far as the plate allows */
+          const size = on ? 32 : 27,
+            room = wide(y - 10) - 54 - 12;
+          c.font = `italic 500 ${size}px ${WFONT}`;
+          c.font = `italic 500 ${Math.min(size, (size * room) / c.measureText(TN(EDGES[k])).width)}px ${WFONT}`;
+          c.fillText(TN(EDGES[k]), x + 54, y + 1);
         }
-        c.shadowBlur = 0;
       });
     }
     if (read !== nRead) {
       nRead = read;
       N.view.readout((c, w, h) => {
-        glass(c, w, h, 736);
+        enamel(c, w, h, 736);
         c.textAlign = 'center';
-        c.shadowColor = 'rgba(255,170,60,.75)';
-        c.shadowBlur = 26;
-        c.fillStyle = '#ffc266';
-        c.font = `800 146px ${WFONT}`;
-        c.fillText(st.bpm, w / 2, 78);
-        c.shadowBlur = 0;
-        c.fillStyle = '#dfae69';
-        c.font = `700 33px ${WFONT}`;
-        c.fillText(name + ' · ' + st.sn + '/' + st.sd, w / 2, 163);
-        /* the beats of the bar: a wider space before each group, the one playing lit */
+        c.fillStyle = '#1f130c';
+        c.font = `700 138px ${WFONT}`;
+        c.fillText(st.bpm, w / 2, 80);
+        c.fillStyle = '#5e4836';
+        c.font = `italic 500 35px ${WFONT}`;
+        c.fillText(name + '  ' + st.sn + '/' + st.sd, w / 2, 165);
+        /* the beats of the bar: a wider space before each group, the one playing in red */
         const room = Math.min(38, 470 / (st.sn + (G.length - 1) * 0.6)),
           r = Math.min(10, room * 0.27);
         let x = w / 2 - ((st.sn - 1 + (G.length - 1) * 0.6) * room) / 2,
@@ -4456,15 +4508,13 @@
         G.forEach((len, gi) => {
           for (let k = 0; k < len; k++, n++, x += room) {
             const on = n === N.dot;
-            c.shadowBlur = on ? 22 : 0;
-            c.fillStyle = on ? '#ffd48c' : k ? 'rgba(214,156,78,.3)' : 'rgba(224,166,80,.62)';
+            c.fillStyle = on ? '#b3202f' : k ? 'rgba(60,38,20,.34)' : 'rgba(60,38,20,.72)';
             c.beginPath();
-            c.arc(x, 208, on ? r * 1.35 : k ? r * 0.8 : r, 0, 7);
+            c.arc(x, 209, on ? r * 1.35 : k ? r * 0.8 : r, 0, 7);
             c.fill();
           }
           if (gi < G.length - 1) x += room * 0.6;
         });
-        c.shadowBlur = 0;
       });
     }
   }
@@ -4846,11 +4896,15 @@
   };
 
   /* ---------- settings, tabs ---------- */
+  /* the pitch a score or an instrument is written in */
+  const inKey = (k) =>
+    (st.names === 'it' ? { C: 'Do', Eb: 'Mi♭', Bb: 'Si♭', F: 'Fa' } : { C: 'C', Eb: 'E♭', Bb: 'B♭', F: 'F' })[k];
   function sync() {
     for (const [id, k] of [
       ['from', 'from'],
       ['names', 'names'],
       ['theme', 'theme'],
+      ['velvet', 'velvet'],
       ['fx', 'fx'],
       ['tone', 'tone'],
     ])
@@ -4862,10 +4916,12 @@
     $('tloop').setAttribute('aria-pressed', st.loop);
     if (st.theme === 'light' || st.theme === 'dark') document.documentElement.dataset.theme = st.theme;
     else delete document.documentElement.dataset.theme;
-    /* the browser bar follows a forced theme; in automatic mode the two media-tagged metas apply */
+    if (st.velvet === 'red') delete document.documentElement.dataset.velvet;
+    else document.documentElement.dataset.velvet = st.velvet;
+    /* the browser bar: two metas, one for each theme of the device; a forced theme overrides both */
     document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
-      m.dataset.auto ??= m.content;
-      m.content = st.theme === 'auto' ? m.dataset.auto : st.theme === 'dark' ? '#0c0d10' : '#f4f1ea';
+      const dark = st.theme === 'auto' ? m.media.includes('dark') : st.theme === 'dark';
+      m.content = BAR[st.velvet][dark ? 1 : 0];
     });
     $('lang')
       .querySelectorAll('button')
@@ -4873,13 +4929,10 @@
     document.documentElement.classList.toggle('lite', st.fx === 'lite' || (st.fx === 'auto' && LOWEND));
     /* the arrow is drawn: the bundled font has no → and the system one looks out of place */
     $('instlab').innerHTML =
-      esc(
-        (st.names === 'it' ? { C: 'Do', Eb: 'Mib', Bb: 'Sib', F: 'Fa' } : { C: 'C', Eb: 'E♭', Bb: 'B♭', F: 'F' })[
-          st.from
-        ],
-      ) +
+      esc(inKey(st.from)) +
       '<svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="→"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' +
       esc(T(SAX[st.sax].s));
+    $('qlab').textContent = T('Partitura in') + ' ' + inKey(st.from);
     tunerUi();
     kbRender();
     render();
@@ -4940,6 +4993,13 @@
     const b = e.target.closest('button');
     if (b) {
       st.theme = b.dataset.v;
+      sync();
+    }
+  };
+  $('velvet').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) {
+      st.velvet = b.dataset.v;
       sync();
     }
   };
@@ -5088,19 +5148,19 @@
     return `${(150 + r * Math.cos(a)).toFixed(1)} ${(158 + r * Math.sin(a)).toFixed(1)}`;
   };
   const tarc = (c0, c1, r) => `M${tpt(c0, r)}A${r} ${r} 0 0 1 ${tpt(c1, r)}`;
+  const REST = -61;
   $('tscale').innerHTML =
-    '<defs><linearGradient id="tarc" x1="0" x2="1"><stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s0"/></linearGradient>' +
-    '<filter id="tglow" filterUnits="userSpaceOnUse" x="0" y="-20" width="300" height="200"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
-    `<path class="arc" d="${tarc(-50, 50, 146)}"/><path class="glow" filter="url(#tglow)" d="${tarc(-5, 5, 146)}"/><path class="zone" d="${tarc(-5, 5, 146)}"/>` +
+    `<path class="arc" d="${tarc(-50, 50, 142)}"/><path class="glow" d="${tarc(-5, 5, 136)}"/><path class="zone" d="${tarc(-5, 5, 136)}"/>` +
     Array.from({ length: 21 }, (_, i) => {
       const c = (i - 10) * 5,
-        a = ((c * 1.1 - 90) * Math.PI) / 180,
-        big = i % 5 === 0,
-        r1 = 138,
-        r2 = big ? 122 : 129;
-      return `<line x1="${(150 + r1 * Math.cos(a)).toFixed(1)}" y1="${(158 + r1 * Math.sin(a)).toFixed(1)}" x2="${(150 + r2 * Math.cos(a)).toFixed(1)}" y2="${(158 + r2 * Math.sin(a)).toFixed(1)}" class="${c === 0 ? 'z' : big ? 'b' : ''}"/>${big && c ? `<text x="${(150 + 108 * Math.cos(a)).toFixed(1)}" y="${(162 + 108 * Math.sin(a)).toFixed(1)}">${c > 0 ? '+' + c : c}</text>` : ''}`;
+        big = i % 5 === 0;
+      return `<path class="${c === 0 ? 'z' : big ? 'b' : 't'}" d="M${tpt(c, 142)}L${tpt(c, big ? 125 : 133)}"/>${
+        big && c ? `<text x="${tpt(c, 108).replace(' ', '" y="')}">${c > 0 ? '+' : '−'}${Math.abs(c)}</text>` : ''
+      }`;
     }).join('') +
-    '<g class="needle" id="tneedle"><line x1="150" y1="158" x2="150" y2="30"/><circle cx="150" cy="158" r="7"/></g>';
+    `<text class="fs" x="${tpt(-38, 88).replace(' ', '" y="')}">♭</text><text class="fs" x="${tpt(38, 88).replace(' ', '" y="')}">♯</text>` +
+    `<circle class="pin" cx="${tpt(REST / 1.1 - 2.2, 120).replace(' ', '" cy="')}" r="2.6"/>` +
+    `<g class="needle" id="tneedle" style="transform:rotate(${REST}deg)"><path d="M148.9 158 149.6 26h.8l.7 132z"/></g>`;
   /* the black keys as players read them: C♯ E♭ F♯ A♭ B♭ on B♭, E♭ and F instruments, sharps on C instruments */
   const USUAL = [0, 1, 0, -1, 0, 0, 1, 0, -1, 0, -1, 0];
   const tunerName = (pc) => simple(pc, SAX[st.sax].k === 'C' ? 1 : USUAL[pc] || 1);
@@ -5115,10 +5175,10 @@
     if (!f) {
       tunerSay('');
       dial.classList.remove('ok', 'live');
-      /* at rest the needle is off (resting on the centre it would read "in tune") and the dial invites a note */
+      /* with no sound the needle falls back on its pin, like that of a real meter, and the dial invites a note */
       $('tnote').textContent = T('Suona una nota');
       $('tcents').textContent = tn.on ? T('Ti sto ascoltando…') : T("Avvia l'accordatore e suona una nota lunga.");
-      $('tneedle').style.transform = 'rotate(0deg)';
+      $('tneedle').style.transform = `rotate(${REST}deg)`;
       return;
     }
     const mc = 69 + 12 * Math.log2(f / st.ref),
@@ -5382,16 +5442,18 @@
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const light = () => document.documentElement.classList.contains('lite');
 
-  /* a brass note in real depth: the same drawing stacked in layers, each a little further back and darker */
+  /* the brass note of the icon in real depth: the same outline stacked in layers, each a little further back and
+     darker; the one in front has a lit edge */
+  const NOTE =
+    'M10.53 -9.12 -3.22 -10.91V5.9Q-3.22 8.82 -4.93 10.76Q-6.64 12.7 -9.51 12.7Q-12.37 12.7 -12.37 10.25Q-12.37 9.02 -11.7 7.92Q-11.04 6.82 -9.91 6.13Q-8.79 5.44 -7.46 5.44Q-6.18 5.44 -5.06 5.9V-15L12.37 -12.7V8.15Q12.37 10.25 11.45 11.81Q10.53 13.36 9.12 14.18Q7.72 15 6.13 15Q3.27 15 3.27 12.5Q3.27 10.45 4.8 9.07Q6.34 7.69 8.28 7.69Q9.45 7.69 10.53 8.15Z';
   function note3d(size) {
     const L = 9,
-      layer = (k) => {
-        const front = k === 0,
-          shade = Math.round(70 - k * 5),
-          stroke = front ? 'url(#n3g)' : `hsl(34 70% ${shade - 30}%)`,
-          dot = front ? 'url(#n3g)' : `hsl(32 72% ${shade - 32}%)`;
-        return `<svg viewBox="0 0 24 24" style="transform:translateZ(${-k * 1.15}px)">${front ? '<defs><linearGradient id="n3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".45" stop-color="#f4ae45"/><stop offset="1" stop-color="#b8681a"/></linearGradient></defs>' : ''}<path d="M9 18V5l12-2v13" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.3" fill="${dot}"/><circle cx="18" cy="16" r="3.3" fill="${dot}"/>${front ? '<path d="M9.6 6.2 20 4.4" stroke="#fff6e0" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/><circle cx="5" cy="17" r="1" fill="#fff" fill-opacity=".45"/>' : ''}</svg>`;
-      };
+      layer = (k) =>
+        `<svg viewBox="-16 -17 32 34" style="transform:translateZ(${(-k * size * 0.0105).toFixed(2)}px)">${
+          k
+            ? `<path d="${NOTE}" fill="hsl(33 62% ${40 - k * 2.6}%)" stroke="hsl(33 62% ${40 - k * 2.6}%)" stroke-width=".7" stroke-linejoin="round"/>`
+            : `<defs><linearGradient id="n3g" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#e6b95f"/><stop offset=".7" stop-color="#b9812f"/><stop offset="1" stop-color="#e9c274"/></linearGradient><linearGradient id="n3e" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fffbe9"/><stop offset=".5" stop-color="#fff0c4" stop-opacity=".35"/><stop offset="1" stop-color="#6d430f"/></linearGradient></defs><path d="${NOTE}" fill="url(#n3g)" stroke="url(#n3e)" stroke-width=".7" stroke-linejoin="round"/>`
+        }</svg>`;
     return `<div class="n3d" style="--s:${size}px" aria-hidden="true"><div class="n3d-r">${Array.from({ length: L }, (_, i) => layer(L - 1 - i)).join('')}</div><i class="n3d-sh"></i></div>`;
   }
   const iv = document.querySelector('#intro .intro-in');
@@ -5442,9 +5504,10 @@
     });
   }
 
-  /* the stage: light falling from above in slow rays, brass dust drifting at different depths.
-     One small WebGL shader at half resolution and 30 frames a second, paused when the page is hidden,
-     a single still frame with reduced motion, nothing at all in light mode or without WebGL. */
+  /* the ground: the velvet lining of an instrument case, hanging in soft folds under a lamp and swaying a little.
+     One small WebGL shader at half resolution and 30 frames a second, paused when the page is hidden, a single
+     still frame with reduced motion, nothing at all with light effects or without WebGL (the page has its own
+     velvet, still, in the stylesheet). */
   let stage = null;
   function stageBeat(v) {
     if (stage) stage.beat = Math.max(stage.beat, v);
@@ -5457,45 +5520,38 @@
     let gl = null;
     try {
       gl = cv.getContext('webgl', {
-        alpha: true,
-        premultipliedAlpha: true,
+        alpha: false,
         antialias: false,
         powerPreference: 'low-power',
       });
     } catch (e) {}
     if (!gl) return;
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    /* the dust is one speck per cell of three grids, near and far: fine points that shine only where the light falls.
-       The grain at the end hides the steps between nearly equal dark colours */
+    /* folds of different widths: a wave whose pace is bent by slow noise. Velvet is dark where it faces the light and
+       bright along the flanks, where its nap is seen sideways. The grain at the end hides the steps between nearly
+       equal dark colours */
     const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 R;uniform float T,B,D;uniform vec2 M;uniform vec3 A;
+uniform vec2 R;uniform float T,B;uniform vec2 M;uniform vec3 V,S;
 float h(float n){return fract(sin(n)*43758.5453);}
 float nz(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);float a=h(i.x+i.y*57.),b=h(i.x+1.+i.y*57.),c=h(i.x+(i.y+1.)*57.),d=h(i.x+1.+(i.y+1.)*57.);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
-float motes(vec2 p,float n,float v,float s){
- p=p*n+vec2(.35*sin(T*.05*v+s),-T*.05*v);
- vec2 i=floor(p);float r=h(i.x*12.99+i.y*78.23+s);
- if(r<.6)return 0.;
- vec2 o=.3*vec2(sin(T*.23*v+r*40.),cos(T*.19*v+r*70.));
- float d=length(fract(p)-.5-o)*R.y/n;
- return smoothstep(1.7,.2,d)*(.35+.65*sin(T*(.4+r)+r*50.)*sin(T*.31+r*20.))*(r-.5)*2.;}
 void main(){
- vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
- vec2 src=vec2(.06*sin(T*.11)+M.x*.05,.82);
- vec2 d=p-src;float ang=atan(d.x,-d.y);float dist=length(d);
- float cone=smoothstep(.66,.0,abs(ang-M.x*.04));
- float rays=.62+.38*nz(vec2(ang*7.,T*.1))*(.6+.8*nz(vec2(ang*17.-T*.04,3.)));
- float fall=exp(-dist*1.05);
- float L=cone*rays*fall;
- float dust=max(0.,motes(p+M*.012,9.,1.,1.)+.8*motes(p+M*.006,15.,.7,7.)+.6*motes(p,24.,.5,13.))*(.05+3.*cone*fall);
- float k=mix(.42,.95,D)*(.8+.45*B);
- vec3 col=A*L*k*.62+vec3(1.,.86,.62)*dust*mix(.3,.62,D);
- col=max(vec3(0.),col+(h(gl_FragCoord.x*.713+gl_FragCoord.y*1.917)-.5)*.007);
- float a=clamp(max(col.r,max(col.g,col.b)),0.,1.);
- gl_FragColor=vec4(col,a);
+ vec2 p=gl_FragCoord.xy/R.y;p.x-=.5*R.x/R.y;float y=1.-p.y;
+ float x=p.x+.010*sin(T*.21+p.x*2.3)*(.25+y)+.004*sin(T*.34-p.x*5.);
+ float a=x*21.+4.2*nz(vec2(x*2.3+9.,.35*y+T*.012))+1.3*nz(vec2(x*7.+3.,1.4*y+4.))+x*y*1.6;
+ float c=cos(a),s=sin(a);
+ /* the flank towards the lamp catches more of it than the other one */
+ float flank=smoothstep(.15,1.,abs(s))*(.72+.28*s*clamp((M.x*.35-p.x)*2.5,-1.,1.));
+ float fold=.50+.34*flank+.13*pow(max(c,0.),2.5)-.26*pow(max(-c,0.),1.7);
+ vec2 d=p-vec2(M.x*.10,1.06);d.x*=.72;
+ float lamp=exp(-dot(d,d)*1.55)*(1.+.16*B);
+ vec3 col=mix(S,V,clamp(lamp*1.08*(.45+fold),0.,1.15))*(.62+.62*fold);
+ col+=V*V*flank*lamp*.22;
+ col+=(h(gl_FragCoord.x*.713+gl_FragCoord.y*1.917)-.5)*.010;
+ gl_FragColor=vec4(max(col,vec3(0.)),1.);
 }`;
     const sh = (type, src) => {
       const s = gl.createShader(type);
@@ -5522,9 +5578,9 @@ void main(){
     const uR = U('R'),
       uT = U('T'),
       uB = U('B'),
-      uD = U('D'),
       uM = U('M'),
-      uA = U('A');
+      uV = U('V'),
+      uS = U('S');
     document.body.prepend(cv);
     stage = { beat: 0 };
     let mx = 0,
@@ -5556,19 +5612,23 @@ void main(){
       },
       { passive: true },
     );
-    let dark = 1;
+    /* the colours of the cloth come from the stylesheet: lit, and in the shade */
+    let lit = [0, 0, 0],
+      deep = lit;
+    const cloth = (name) => {
+      const n = parseInt(getComputedStyle(document.documentElement).getPropertyValue(name).trim().slice(1), 16);
+      return [n >> 16, (n >> 8) & 255, n & 255].map((x) => x / 255);
+    };
     const draw = (t) => {
       mx += (tx - mx) * 0.04;
       my += (ty - my) * 0.04;
       stage.beat *= 0.9;
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uR, cv.width, cv.height);
       gl.uniform1f(uT, t / 1000);
       gl.uniform1f(uB, stage.beat);
-      gl.uniform1f(uD, dark);
       gl.uniform2f(uM, mx, my);
-      gl.uniform3f(uA, 0.96, 0.68, 0.27);
+      gl.uniform3fv(uV, lit);
+      gl.uniform3fv(uS, deep);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const loop = (t) => {
@@ -5592,7 +5652,8 @@ void main(){
       draw(t);
     };
     const go = () => {
-      dark = getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 1 : 0;
+      lit = cloth('--velvet-lit');
+      deep = cloth('--velvet-deep');
       const want = q > 0 && !document.hidden && !calm() && !light();
       if (want && !run) {
         run = true;
@@ -5609,7 +5670,7 @@ void main(){
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', go);
     new MutationObserver(go).observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class', 'data-theme'],
+      attributeFilter: ['class', 'data-theme', 'data-velvet'],
     });
     cv.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
