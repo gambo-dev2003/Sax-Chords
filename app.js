@@ -3950,7 +3950,7 @@
     wh.setAttribute('aria-valuetext', name + ', ' + sig(K.f));
     $('ckey').innerHTML =
       `<p class="kfrom">${same ? T('Partitura già per il tuo strumento') : T('Brano in') + ' ' + esc(nm(K.score) + ' ' + mode) + ' · ' + esc(sig(K.scoreF))}</p>
- <div class="big">${esc(name)}</div><p class="ksig">${T('Armatura')}: <b>${esc(sig(K.f))}</b></p><p class="ksig">${T(K.minor ? 'Relativa maggiore' : 'Relativa minore')}: <b>${esc(nm(rel.tonic) + ' ' + modeName(rel.minor))}</b>${twin ? ` · = <b>${esc(nm(twin) + ' ' + mode)}</b>` : ''}</p>${sigStaff(K.f)}`;
+ <div class="big" style="--l:${(1.9 + 0.433 * name.length).toFixed(2)};--w:${(0.64 * mode.length).toFixed(2)}">${esc(name)}</div><p class="ksig">${T('Armatura')}: <b>${esc(sig(K.f))}</b></p><p class="ksig">${T(K.minor ? 'Relativa maggiore' : 'Relativa minore')}: <b>${esc(nm(rel.tonic) + ' ' + modeName(rel.minor))}</b>${twin ? ` · = <b>${esc(nm(twin) + ' ' + mode)}</b>` : ''}</p>${sigStaff(K.f)}`;
     cirNow = cirChords(K);
     $('cdia').innerHTML = cirNow
       .map(

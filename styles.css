@@ -2459,7 +2459,13 @@ details[open] > summary .ar {
 .cbar .ibtn[aria-pressed='false'] {
   color: var(--mute);
 }
+.ci {
+  container-type: inline-size;
+  margin-top: 7px;
+}
 .ckey {
+  /* the width of the staff */
+  --sw: clamp(116px, 15vw, 168px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -2478,11 +2484,17 @@ details[open] > summary .ar {
 .ckey .big {
   font-size: clamp(30px, 3.4vw, 42px);
 }
+@supports (font-size: 1cqw) {
+  /* the whole name on one line beside the staff. --l: its length in em */
+  .ckey .big {
+    font-size: clamp(30px, calc((100cqw - 73px - var(--sw)) / var(--l, 7)), 42px);
+  }
+}
 .ckey .ksig + .ksig {
   margin-top: 3px;
 }
 svg.staff.sg {
-  width: clamp(116px, 15vw, 168px);
+  width: var(--sw);
   height: auto;
 }
 .cblk {
@@ -2533,6 +2545,12 @@ svg.staff.sg {
   }
   .ckey .big {
     font-size: clamp(22px, 7vw, 30px);
+  }
+  @supports (font-size: 1cqw) {
+    /* on two lines if need be, but no word over the staff. --w: the longest word in em */
+    .ckey .big {
+      font-size: clamp(19px, min(7vw, calc((100cqw - 61px - var(--sw)) / var(--w, 5))), 30px);
+    }
   }
   .ckey .staff {
     grid-row: 2;
@@ -4458,6 +4476,9 @@ body.standing {
   .sigs small {
     font-size: 10px;
     letter-spacing: -0.04em;
+  }
+  .ckey {
+    --sw: 92px;
   }
   .mrow {
     gap: 4px;

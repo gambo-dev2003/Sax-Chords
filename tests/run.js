@@ -1667,6 +1667,29 @@ async function runSection([name, fn], page) {
         'Fa♯',
         'Sol♯',
       ]);
+      /* the longest names there are: on one line on a tablet, and no word over the staff on the smallest phone */
+      for (const [width, height, lines] of [
+        [1250, 640, 1],
+        [320, 640, 2],
+      ]) {
+        const p = await open({ viewport: { width, height } });
+        await fresh(p, { q: 'Am7 | D7', sax: 'tenor', from: 'C', names: 'it', fx: 'lite', cir: [7, 0] }, '#cerchio');
+        check(
+          `${width} px: the name of the key beside its staff`,
+          await p.$eval('#ckey .big', (e) => {
+            const words = document.createRange();
+            words.selectNodeContents(e);
+            const staff = document.querySelector('#ckey .staff').getBoundingClientRect();
+            return [
+              e.textContent,
+              Math.round(e.offsetHeight / parseFloat(getComputedStyle(e).lineHeight)),
+              words.getBoundingClientRect().right < staff.left,
+            ];
+          }),
+          ['Mi♭ maggiore', lines, true],
+        );
+        await p.context().close();
+      }
     });
 
     /* ---------- metronome in three dimensions ---------- */
